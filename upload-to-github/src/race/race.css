@@ -328,3 +328,29 @@ html.lenis, html.lenis body { height: auto; }
   background: radial-gradient(130% 120% at 50% 45%, transparent 58%, rgba(0,0,0,0.45));
 }
 @media (prefers-reduced-motion: reduce) { .gp-crt { opacity: 0.6; } }
+
+/* ======================================================================
+   MARIO PALETTE — bright Mushroom-Kingdom colours (classic SMB sky blue +
+   red / yellow / green) instead of the twilight navy. Appended last → wins.
+   ====================================================================== */
+.gp {
+  --bg: #5c94fc;    /* the classic Super Mario sky blue */
+  --bg2: #4a86f0;
+  --red: #e52521;   /* Mario red */
+  --yellow: #fbd000;/* coin yellow */
+  --green: #43b047; /* Luigi green */
+  --blue: #1f6fd0;
+  color: var(--ink);
+}
+/* a daytime sky has no starfield */
+.gp-circuit::before, .gp-grid::before, .gp-racers::before, .gp-finish::before { background-image: none; }
+/* dark body text for contrast on the bright blue */
+.gp p, .gp-leg p, .gp-still figcaption span, .gp-card p, .gp-finish p, .gp-grid__intro p,
+.gp-dist, .gp-foot, .gp-meter, .gp-meter span { color: #15151d; }
+.gp-dist b { color: #fff; }
+.gp-foot a:hover { color: #fff; }
+/* section eyebrows: red reads far better than yellow on blue */
+.gp .eyebrow, .gp-card__body .eyebrow { color: var(--red); }
+/* circuit labels + meter bar tuned for the blue ground */
+.gp-checkpoint text { fill: #15151d; }
+.gp-meter__bar { background: rgba(0,0,0,0.22); }

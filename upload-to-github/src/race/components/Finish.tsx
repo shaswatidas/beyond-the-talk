@@ -34,7 +34,7 @@ export function Finish() {
         </div>
       </section>
       <footer className="gp-foot">
-        <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', color: '#fff7e6' }}>
+        <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', color: '#15151d' }}>
           <Mark className="gp-flag" /> {raceBrand.wordmark}
         </span>
         <span>© {new Date().getFullYear()} · Original art for this concept</span>

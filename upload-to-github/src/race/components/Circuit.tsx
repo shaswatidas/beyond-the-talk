@@ -133,7 +133,7 @@ export function Circuit() {
                 d={d}
                 pathLength={1}
                 fill="none"
-                stroke={['#ff4d57', '#39a7ff', '#51d16b'][i % 3]}
+                stroke={['#e52521', '#fbd000', '#43b047'][i % 3]}
                 strokeWidth="7"
                 strokeLinecap="round"
                 strokeDasharray="1 1"
@@ -144,7 +144,7 @@ export function Circuit() {
             {/* start line */}
             <g transform={`translate(${START.x} ${START.y})`}>
               <circle r="9" fill="#fff7e6" stroke="#15151d" strokeWidth="3" />
-              <text x="0" y="34" textAnchor="middle" className="gp-checkpoint" fill="#fff7e6" fontFamily="'Share Tech Mono', monospace" fontSize="20">START</text>
+              <text x="0" y="34" textAnchor="middle" fill="#15151d" fontFamily="'Share Tech Mono', monospace" fontSize="20">START</text>
             </g>
             {/* finish */}
             <g transform={`translate(${FINISH.x} ${FINISH.y})`}>
@@ -159,7 +159,7 @@ export function Circuit() {
                 </g>
               </g>
               <circle r="9" fill="#ffd23f" stroke="#15151d" strokeWidth="3" />
-              <text x="0" y="34" textAnchor="middle" fill="#fff7e6" fontFamily="'Share Tech Mono', monospace" fontSize="20">FINISH</text>
+              <text x="0" y="34" textAnchor="middle" fill="#15151d" fontFamily="'Share Tech Mono', monospace" fontSize="20">FINISH</text>
             </g>
 
             {/* checkpoints = sessions */}
