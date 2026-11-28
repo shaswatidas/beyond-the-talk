@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Beyond the Talk - Overworld preview</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&family=Silkscreen:wght@400;700&display=swap"/>
+<style>
+:root{
+ --bg:#0b0917; --bg2:#12102a; --night:#1a1536; --panel:#161231;
+ --green:#4ee66e; --pink:#ff4fa3; --cyan:#46e0ff; --gold:#ffd23f;
+ --cream:#f3ead0; --ink:#17122a;
+ --emerald:#2fbf6e; --sapphire:#3a8ad6; --amethyst:#a06bff; --ruby:#e5455b; --amber:#ff9e2c;
+ --d:'Press Start 2P',monospace; --u:'Silkscreen',monospace; --b:'VT323',monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--cream);font-family:var(--b);overflow-x:hidden}
+img,svg{display:block}
+a{color:inherit}
+.vignette{position:fixed;inset:0;pointer-events:none;z-index:40;background:radial-gradient(120% 120% at 50% 40%,transparent 60%,rgba(0,0,0,.55))}
+
+/* HUD */
+.hud{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:space-between;align-items:center;
+ padding:12px 18px;font-family:var(--u);font-size:12px;letter-spacing:1px;
+ background:linear-gradient(#0b0917ee,transparent)}
+.hud .l{color:var(--green)}
+.hud .r{display:flex;align-items:center;gap:14px;color:var(--pink)}
+.hud .coins{color:var(--gold)}
+.bar{width:120px;height:12px;border:2px solid var(--cream);padding:1px}
+.bar i{display:block;height:100%;width:30%;background:var(--green);transition:width .4s}
+
+/* generic */
+.twinkle{animation:tw 2.6s ease-in-out infinite}
+@keyframes tw{0%,100%{opacity:.25}50%{opacity:1}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes bob2{0%,100%{transform:translateY(-6px)}50%{transform:translateY(4px)}}
+@keyframes sway{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+@keyframes flick{0%,100%{opacity:1;transform:scaleY(1)}50%{opacity:.7;transform:scaleY(.86)}}
+@keyframes smoke{0%{opacity:.6;transform:translateY(0) scale(1)}100%{opacity:0;transform:translateY(-60px) scale(1.8)}}
+@keyframes shimmer{0%,100%{opacity:.3}50%{opacity:.9}}
+@keyframes drift{from{transform:translateX(-140px)}to{transform:translateX(120vw)}}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 3px #0b0917,0 0 18px rgba(78,230,110,.45),inset 0 0 26px rgba(78,230,110,.06)}50%{box-shadow:0 0 0 3px #0b0917,0 0 34px rgba(78,230,110,.8),inset 0 0 30px rgba(78,230,110,.12)}}
+@keyframes startpulse{0%,100%{transform:translateY(0);box-shadow:0 0 14px rgba(78,230,110,.6)}50%{transform:translateY(-3px);box-shadow:0 0 26px rgba(78,230,110,.95)}}
+@keyframes nodepulse{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+@keyframes beacon{0%,100%{opacity:.25}50%{opacity:1}}
+@keyframes firefly{0%{opacity:0;transform:translate(0,0)}20%{opacity:1}100%{opacity:0;transform:translate(14px,-120px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+
+/* ---------------- HERO ---------------- */
+.hero{position:relative;height:100vh;min-height:620px;overflow:hidden}
+.sky{position:absolute;inset:0;background:linear-gradient(#0b0917,#15123a 60%,#241a46)}
+#stars{position:absolute;inset:0}
+#stars i{position:absolute;background:#fff;border-radius:1px}
+.moon{position:absolute;top:8%;right:10%;width:70px;height:70px}
+.cloud{position:absolute;opacity:.8;animation:drift linear infinite}
+.fly{position:absolute;bottom:22%;width:5px;height:5px;border-radius:50%;background:var(--cyan);box-shadow:0 0 8px var(--cyan);animation:firefly 6s ease-in infinite}
+.silh{position:absolute;left:0;right:0;bottom:0}
+.framewrap{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;z-index:5}
+.frame{position:relative;width:min(900px,90vw);height:min(360px,54vh);border:3px solid var(--green);border-radius:18px;
+ background:linear-gradient(#0e0b22aa,#0b0917cc);animation:pulse 3.2s ease-in-out infinite;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.kick{font-family:var(--d);font-size:clamp(8px,1.2vw,12px);color:var(--gold);text-shadow:2px 2px 0 #000;margin-bottom:14px}
+.title{font-family:var(--d);text-align:center;line-height:1.5;font-size:clamp(22px,5vw,46px);color:var(--green);
+ text-shadow:4px 0 0 var(--pink),-3px 0 0 var(--cyan),5px 6px 0 rgba(0,0,0,.6);animation:tw 4s ease-in-out infinite}
+.start{margin-top:22px;font-family:var(--d);font-size:clamp(10px,1.6vw,15px);color:#0b0917;background:var(--green);
+ border:3px solid #0b0917;padding:12px 22px;border-radius:6px;cursor:pointer;animation:startpulse 1.6s ease-in-out infinite}
+.hero-fg{position:absolute;left:0;right:0;bottom:0;height:40%;z-index:6;pointer-events:none}
+.hero .ground{position:absolute;left:0;right:0;bottom:0;height:70px;background:
+ linear-gradient(#1c2a1b,#111c10);border-top:3px solid #2e4a2b}
+.torch{position:absolute;bottom:52px;width:16px}
+.torch .flame{animation:flick .5s ease-in-out infinite;transform-origin:bottom center}
+.hero-char{position:absolute;bottom:46px;left:7%;z-index:7;animation:bob 2.4s ease-in-out infinite}
+.wisp{position:absolute;bottom:150px;left:14%;z-index:7;width:22px;height:22px;border-radius:50%;
+ background:radial-gradient(#cffcff,#46e0ff 60%,transparent);animation:bob2 2.8s ease-in-out infinite}
+.coinf{position:absolute;z-index:6;animation:bob 2s ease-in-out infinite}
+.hint{position:absolute;bottom:92px;left:50%;transform:translateX(-50%);z-index:8;font-family:var(--u);font-size:11px;color:var(--cyan);text-align:center}
+.hint .ar{display:block;margin-top:6px;animation:bob 1.2s infinite}
+
+/* marquee */
+.mq{position:relative;z-index:8;background:var(--night);border-top:2px solid var(--pink);border-bottom:2px solid var(--pink);
+ overflow:hidden;white-space:nowrap;font-family:var(--u);font-size:12px;letter-spacing:2px;color:var(--pink);padding:7px 0}
+.mq .run{display:inline-block;animation:marq 16s linear infinite}
+.mq b{color:var(--gold)}
+@keyframes marq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ---------------- MAP ---------------- */
+.map{position:relative;min-height:1700px;padding:70px 0 90px;overflow:hidden;background:
+ radial-gradient(1200px 600px at 20% 10%, #1a1140, transparent),
+ radial-gradient(1000px 700px at 85% 55%, #0f2140, transparent),
+ radial-gradient(900px 600px at 40% 90%, #16203a, transparent), var(--bg)}
+#mapstars{position:absolute;inset:0}
+#mapstars i{position:absolute;background:#fff;border-radius:1px}
+.map h2{font-family:var(--d);text-align:center;font-size:clamp(14px,3vw,24px);color:var(--cyan);
+ text-shadow:3px 3px 0 #000;margin:0 0 6px}
+.map .sub{text-align:center;font-family:var(--u);font-size:12px;color:#b9aee0;margin-bottom:10px}
+.world{position:relative;max-width:1000px;margin:0 auto}
+.world svg.track{width:100%;height:auto;position:relative;z-index:2}
+.deco{position:absolute;z-index:3}
+.hero-token{position:absolute;z-index:6;width:42px;transform:translate(-50%,-80%)}
+.foglayer{position:absolute;left:0;right:0;bottom:0;height:150px;z-index:5;pointer-events:none;background:linear-gradient(transparent,#0b0917)}
+.region-tag{position:absolute;z-index:4;font-family:var(--u);font-size:11px;letter-spacing:1px;
+ padding:4px 8px;border:2px solid #0b0917;border-radius:4px}
+.win{position:absolute;z-index:7;width:230px;border:3px solid var(--ink);border-radius:4px;background:var(--cream);color:var(--ink);box-shadow:6px 6px 0 rgba(0,0,0,.5)}
+.win .tb{background:var(--pink);border-bottom:3px solid var(--ink);display:flex;align-items:center;gap:6px;padding:5px 8px;font-family:var(--u);font-size:10px;color:#fff}
+.win .tb .dot{width:9px;height:9px;border:2px solid var(--ink);background:#fff}
+.win .bd{padding:11px}
+.win h4{font-family:var(--d);font-size:9px;color:var(--pink);margin:0 0 8px}
+.win p{font-family:var(--b);font-size:17px;line-height:1.1;margin:0;color:#2a2016}
+.win .q{font-style:italic;color:#4a3a22;margin-top:6px}
+.foot{text-align:center;font-family:var(--u);font-size:11px;color:#6f6796;padding:26px 16px 10px}
+.foot b{color:var(--gold)}
+</style>
+</head>
+<body>
+<div class="vignette"></div>
+
+<div class="hud">
+ <div class="l">&#9656; QUEST LOG &nbsp; LVL 01</div>
+ <div class="r"><span class="coins">&#9679; <span id="coins">0</span></span> PLAYER 01 <span class="bar"><i id="xp"></i></span></div>
+</div>
+
+<!-- ================= HERO ================= -->
+<section class="hero">
+ <div class="sky"></div>
+ <div id="stars"></div>
+ <svg class="moon" viewBox="0 0 70 70"><circle cx="35" cy="35" r="30" fill="#f3ead0"/><circle cx="46" cy="27" r="24" fill="#15123a"/><circle cx="24" cy="30" r="3" fill="#dccf9f"/><circle cx="30" cy="44" r="4" fill="#dccf9f"/></svg>
+
+ <svg class="cloud" style="top:16%;animation-duration:46s" width="150" height="40" viewBox="0 0 150 40"><g fill="#2b2550"><rect x="20" y="14" width="110" height="18"/><rect x="40" y="6" width="70" height="12"/></g></svg>
+ <svg class="cloud" style="top:30%;animation-duration:64s;animation-delay:-20s;opacity:.5" width="120" height="34" viewBox="0 0 150 40"><g fill="#241f48"><rect x="20" y="14" width="110" height="18"/><rect x="40" y="6" width="70" height="12"/></g></svg>
+
+ <!-- parallax silhouettes -->
+ <svg class="silh" data-depth="0.15" height="220" viewBox="0 0 1200 220" preserveAspectRatio="none">
+   <path d="M0 220 L120 120 L240 200 L360 90 L520 200 L680 120 L820 210 L1000 100 L1200 190 L1200 220Z" fill="#171140"/>
+   <!-- distant castle -->
+   <g fill="#1d1650"><rect x="880" y="70" width="90" height="120"/><rect x="872" y="60" width="14" height="18"/><rect x="900" y="52" width="14" height="26"/><rect x="928" y="60" width="14" height="18"/><rect x="956" y="56" width="14" height="22"/><rect x="916" y="96" width="18" height="30" fill="#2a1f66"/></g>
+ </svg>
+ <svg class="silh" data-depth="0.3" height="160" viewBox="0 0 1200 160" preserveAspectRatio="none">
+   <path d="M0 160 L160 70 L300 150 L470 60 L650 150 L820 80 L1000 150 L1200 90 L1200 160Z" fill="#20184f"/>
+ </svg>
+
+ <div class="hero .ground"></div>
+ <div class="ground"></div>
+
+ <!-- torches -->
+ <svg class="torch" style="left:3%" viewBox="0 0 16 60"><rect x="6" y="18" width="4" height="40" fill="#4a3526"/><g class="flame"><ellipse cx="8" cy="12" rx="6" ry="11" fill="#ff9e2c"/><ellipse cx="8" cy="14" rx="3.4" ry="7" fill="#ffd23f"/></g></svg>
+ <svg class="torch" style="right:3%" viewBox="0 0 16 60"><rect x="6" y="18" width="4" height="40" fill="#4a3526"/><g class="flame" style="animation-delay:.2s"><ellipse cx="8" cy="12" rx="6" ry="11" fill="#ff9e2c"/><ellipse cx="8" cy="14" rx="3.4" ry="7" fill="#ffd23f"/></g></svg>
+
+ <!-- floating coins/gems -->
+ <svg class="coinf" style="left:24%;bottom:150px" width="26" height="26" viewBox="0 0 26 26"><circle cx="13" cy="13" r="11" fill="#ffd23f" stroke="#b8860b" stroke-width="2"/><rect x="11" y="6" width="4" height="14" fill="#b8860b"/></svg>
+ <svg class="coinf" style="right:26%;bottom:180px;animation-delay:.6s" width="22" height="22" viewBox="0 0 26 26"><path d="M13 3l8 7-4 13H9L5 10z" fill="#a06bff" stroke="#0b0917" stroke-width="2"/></svg>
+
+ <!-- original hero + companion -->
+ <svg class="hero-char" width="90" height="118" viewBox="0 0 48 60" shape-rendering="crispEdges">
+   <path d="M12 30 h24 v18 l-4 6 h-16 l-4 -6 z" fill="#2f8f7a"/>
+   <path d="M12 30 h24 v5 h-24z" fill="#3fae95"/>
+   <path d="M12 44 h24 v4 h-24z" fill="#236b5c"/>
+   <rect x="15" y="52" width="7" height="6" fill="#4a3526"/><rect x="26" y="52" width="7" height="6" fill="#4a3526"/>
+   <rect x="30" y="34" width="9" height="10" fill="#8a5a2a" stroke="#4a3526"/>
+   <circle cx="24" cy="20" r="11" fill="#e8b98a"/>
+   <path d="M13 18 a11 11 0 0 1 22 0 l-2 -1 -18 0z" fill="#3a2518"/>
+   <path d="M12 20 a12 12 0 0 1 24 0 l-3 -3 -18 0z" fill="#255f52"/>
+   <rect x="19" y="20" width="3" height="3" fill="#201018"/><rect x="26" y="20" width="3" height="3" fill="#201018"/>
+   <rect x="21" y="25" width="6" height="2" fill="#c98f63"/>
+   <rect x="38" y="14" width="3" height="42" fill="#6a4a2a"/>
+   <circle cx="39.5" cy="12" r="5.5" fill="#ffd23f" stroke="#b8860b"/>
+   <circle cx="39.5" cy="12" r="2.5" fill="#fff6c8"/>
+ </svg>
+ <div class="wisp"></div>
+
+ <div class="framewrap"><div class="frame">
+   <div class="kick">2026 &#9654; THE JOURNEY BEGINS</div>
+   <div class="title">BEYOND<br/>THE TALK</div>
+   <div class="start">&#9654; START QUEST</div>
+ </div></div>
+
+ <div class="hint">pick your explorer &#183; scroll to set off<span class="ar">&#9660;</span></div>
+</section>
+
+<div class="mq"><span class="run" id="marq"></span></div>
+
+<!-- ================= MAP ================= -->
+<section class="map">
+ <div id="mapstars"></div>
+ <h2>THE WORLD MAP</h2>
+ <p class="sub">each stop is a session. reach it, meet the guide, clear the quest, earn a relic.</p>
+
+ <div class="world" id="world">
+   <!-- region tags -->
+   <div class="region-tag" style="top:70px;left:4%;background:#13351f;color:#7ee6a0;border-color:#0b0917">GREENWOOD</div>
+   <div class="region-tag" style="top:560px;right:5%;background:#10294a;color:#7fc8ff">LAKE REACH</div>
+   <div class="region-tag" style="top:1080px;left:4%;background:#2a1030;color:#ff9ad6">EMBER PEAK</div>
+
+   <!-- the winding path -->
+   <svg class="track" viewBox="0 0 1000 1500" preserveAspectRatio="xMidYMid meet">
+     <path id="mappath" d="M120 60 C 420 90 520 240 520 360 S 180 520 180 660 S 760 760 760 900 S 260 1040 300 1200 S 760 1280 820 1440"
+           fill="none" stroke="#0e0b22" stroke-width="40"/>
+     <path d="M120 60 C 420 90 520 240 520 360 S 180 520 180 660 S 760 760 760 900 S 260 1040 300 1200 S 760 1280 820 1440"
+           fill="none" stroke="#efe7d0" stroke-width="30" stroke-linecap="round"/>
+     <path d="M120 60 C 420 90 520 240 520 360 S 180 520 180 660 S 760 760 760 900 S 260 1040 300 1200 S 760 1280 820 1440"
+           fill="none" stroke="#c9b584" stroke-width="30" stroke-dasharray="2 26" stroke-linecap="round"/>
+
+     <!-- START -->
+     <g transform="translate(120 60)"><rect x="-30" y="-16" width="60" height="26" rx="13" fill="#4ee66e" stroke="#0b0917" stroke-width="3"/><text x="0" y="3" text-anchor="middle" font-family="Silkscreen" font-size="12" fill="#0b0917">START</text></g>
+
+     <!-- node 1 : LaunchLab -->
+     <g transform="translate(520 360)"><circle r="26" fill="#12102a" stroke="#ffd23f" stroke-width="4"/><text x="0" y="6" text-anchor="middle" font-family="'Press Start 2P'" font-size="13" fill="#ffd23f">01</text><rect x="-70" y="30" width="140" height="26" rx="5" fill="#ff9e2c" stroke="#0b0917" stroke-width="3"/><text x="0" y="48" text-anchor="middle" font-family="Silkscreen" font-size="12" fill="#0b0917">LAUNCHLAB</text></g>
+
+     <!-- node 2 : Signal Tower -->
+     <g transform="translate(760 900)"><circle r="26" fill="#12102a" stroke="#46e0ff" stroke-width="4"/><text x="0" y="6" text-anchor="middle" font-family="'Press Start 2P'" font-size="13" fill="#46e0ff">02</text><rect x="-78" y="30" width="156" height="26" rx="5" fill="#3a8ad6" stroke="#0b0917" stroke-width="3"/><text x="0" y="48" text-anchor="middle" font-family="Silkscreen" font-size="12" fill="#fff">SIGNAL TOWER</text></g>
+
+     <!-- locked node 3 -->
+     <g transform="translate(300 1200)" opacity="0.8"><circle r="24" fill="#12102a" stroke="#6f6796" stroke-width="4"/><text x="0" y="6" text-anchor="middle" font-family="'Press Start 2P'" font-size="12" fill="#6f6796">03</text><text x="0" y="46" text-anchor="middle" font-family="Silkscreen" font-size="11" fill="#6f6796">&#128274; LOCKED</text></g>
+
+     <!-- FINISH -->
+     <g transform="translate(820 1440)"><circle r="22" fill="#12102a" stroke="#ff4fa3" stroke-width="4"/><text x="0" y="5" text-anchor="middle" font-family="Silkscreen" font-size="11" fill="#ff4fa3">HALL</text></g>
+
+     <!-- collectibles on path -->
+     <g class="spin"><circle cx="330" cy="150" r="10" fill="#ffd23f" stroke="#b8860b" stroke-width="2"/><rect cx="330" x="328" y="142" width="4" height="16" fill="#b8860b"/></g>
+     <circle cx="340" cy="560" r="9" fill="#ffd23f" stroke="#b8860b" stroke-width="2"/>
+     <path d="M560 760 l7 6 -3 11 -8 0 -3 -11z" fill="#a06bff" stroke="#0b0917" stroke-width="1.5"/>
+     <circle cx="520" cy="1120" r="9" fill="#ffd23f" stroke="#b8860b" stroke-width="2"/>
+   </svg>
+
+   <!-- the travelling hero token -->
+   <svg class="hero-token" id="token" viewBox="0 0 48 60"><path d="M14 30 h20 v16 l-3 6 h-14 l-3 -6z" fill="#2f8f7a"/><circle cx="24" cy="20" r="10" fill="#e8b98a"/><path d="M14 19 a10 10 0 0 1 20 0 l-2 -2 -16 0z" fill="#255f52"/><rect x="20" y="20" width="3" height="3" fill="#201018"/><rect x="26" y="20" width="3" height="3" fill="#201018"/></svg>
+
+   <!-- ======= DECOR (animated) ======= -->
+   <!-- trees -->
+   <svg class="deco" style="top:120px;left:12%;animation:sway 4s ease-in-out infinite;transform-origin:bottom center" width="60" height="78" viewBox="0 0 60 78"><rect x="26" y="52" width="8" height="26" fill="#6a4a2a"/><rect x="8" y="16" width="44" height="40" rx="8" fill="#2fae5a"/><rect x="16" y="4" width="28" height="22" rx="8" fill="#3ec36a"/></svg>
+   <svg class="deco" style="top:260px;right:14%;animation:sway 5s ease-in-out infinite .4s;transform-origin:bottom center" width="52" height="68" viewBox="0 0 60 78"><rect x="26" y="52" width="8" height="26" fill="#6a4a2a"/><rect x="8" y="16" width="44" height="40" rx="8" fill="#2a9e50"/><rect x="16" y="4" width="28" height="22" rx="8" fill="#37b561"/></svg>
+   <svg class="deco" style="top:1040px;left:16%;animation:sway 4.6s ease-in-out infinite .2s;transform-origin:bottom center" width="48" height="64" viewBox="0 0 60 78"><rect x="26" y="52" width="8" height="26" fill="#6a4a2a"/><rect x="8" y="16" width="44" height="40" rx="8" fill="#2a9e50"/></svg>
+
+   <!-- beacon tower near node 2 -->
+   <svg class="deco" style="top:770px;left:70%" width="80" height="150" viewBox="0 0 80 150">
+     <rect x="24" y="40" width="32" height="104" fill="#5a5570" stroke="#2a2740" stroke-width="3"/>
+     <rect x="24" y="40" width="32" height="10" fill="#6f6a88"/>
+     <rect x="18" y="26" width="44" height="18" fill="#46405f" stroke="#2a2740" stroke-width="3"/>
+     <rect x="32" y="70" width="16" height="22" fill="#12102a"/>
+     <circle cx="40" cy="20" r="9" fill="#46e0ff" style="animation:beacon 1.4s ease-in-out infinite"/>
+     <circle cx="40" cy="20" r="18" fill="#46e0ff" opacity=".25" style="animation:beacon 1.4s ease-in-out infinite"/>
+   </svg>
+
+   <!-- forge with smoke near node 1 -->
+   <svg class="deco" style="top:300px;left:60%" width="90" height="90" viewBox="0 0 90 90">
+     <rect x="14" y="46" width="62" height="40" fill="#7a4a2a" stroke="#3a2516" stroke-width="3"/>
+     <path d="M8 48 L45 20 L82 48 Z" fill="#8a5a34" stroke="#3a2516" stroke-width="3"/>
+     <rect x="54" y="30" width="12" height="20" fill="#5a3a22" stroke="#3a2516" stroke-width="2"/>
+     <rect x="34" y="60" width="20" height="26" fill="#ffb703"/><rect x="38" y="66" width="12" height="20" fill="#ff7a2c"/>
+   </svg>
+   <span class="deco" style="top:296px;left:calc(60% + 56px)">
+     <svg width="40" height="70" viewBox="0 0 40 70"><circle cx="12" cy="56" r="7" fill="#9a93b0" style="animation:smoke 3s linear infinite"/><circle cx="20" cy="56" r="8" fill="#8a84a6" style="animation:smoke 3s linear infinite 1s"/><circle cx="14" cy="56" r="6" fill="#aaa3c0" style="animation:smoke 3s linear infinite 2s"/></svg>
+   </span>
+
+   <!-- lake + bridge + shimmer -->
+   <svg class="deco" style="top:600px;left:8%" width="260" height="130" viewBox="0 0 260 130">
+     <ellipse cx="130" cy="70" rx="120" ry="48" fill="#1f5f8f"/>
+     <ellipse cx="130" cy="64" rx="120" ry="48" fill="#2f7fb8"/>
+     <rect x="40" y="58" width="28" height="4" fill="#bfe3ff" style="animation:shimmer 2.4s ease-in-out infinite"/>
+     <rect x="150" y="80" width="34" height="4" fill="#bfe3ff" style="animation:shimmer 2.4s ease-in-out infinite .8s"/>
+     <rect x="100" y="44" width="22" height="4" fill="#bfe3ff" style="animation:shimmer 2.4s ease-in-out infinite 1.4s"/>
+     <g stroke="#6a4a2a" stroke-width="5"><line x1="70" y1="40" x2="190" y2="40"/><line x1="70" y1="52" x2="190" y2="52"/></g>
+     <g stroke="#5a3a22" stroke-width="3"><line x1="86" y1="40" x2="86" y2="52"/><line x1="120" y1="40" x2="120" y2="52"/><line x1="154" y1="40" x2="154" y2="52"/></g>
+   </svg>
+
+   <!-- banners -->
+   <svg class="deco" style="top:470px;left:46%;animation:sway 3.6s ease-in-out infinite;transform-origin:top center" width="30" height="70" viewBox="0 0 30 70"><rect x="13" y="0" width="3" height="70" fill="#4a3526"/><path d="M16 4 h12 l-4 8 4 8 h-12z" fill="#e5455b" stroke="#0b0917" stroke-width="1.5"/></svg>
+   <svg class="deco" style="top:1200px;right:22%;animation:sway 4.2s ease-in-out infinite .3s;transform-origin:top center" width="30" height="70" viewBox="0 0 30 70"><rect x="13" y="0" width="3" height="70" fill="#4a3526"/><path d="M16 4 h12 l-4 8 4 8 h-12z" fill="#a06bff" stroke="#0b0917" stroke-width="1.5"/></svg>
+
+   <!-- little creature (original slime) bobbing -->
+   <svg class="deco" style="top:930px;left:20%;animation:bob 2.2s ease-in-out infinite" width="46" height="40" viewBox="0 0 46 40"><path d="M4 34 q0 -26 19 -26 t19 26 z" fill="#5ad67a" stroke="#1d6b34" stroke-width="3"/><circle cx="16" cy="24" r="3" fill="#0b2a12"/><circle cx="30" cy="24" r="3" fill="#0b2a12"/><path d="M18 30 q5 4 10 0" fill="none" stroke="#1d6b34" stroke-width="2"/></svg>
+   <!-- chest -->
+   <svg class="deco" style="top:1260px;left:40%;animation:bob2 3s ease-in-out infinite" width="44" height="40" viewBox="0 0 44 40"><rect x="6" y="16" width="32" height="20" fill="#8a5a2a" stroke="#3a2516" stroke-width="3"/><path d="M6 16 q16 -12 32 0" fill="#9a6a34" stroke="#3a2516" stroke-width="3"/><rect x="19" y="20" width="6" height="8" fill="#ffd23f"/></svg>
+   <!-- bird -->
+   <svg class="deco" style="top:200px;left:50%;animation:drift 30s linear infinite" width="26" height="14" viewBox="0 0 26 14"><path d="M1 10 q6 -9 12 0 q6 -9 12 0" fill="none" stroke="#cdbffb" stroke-width="2"/></svg>
+
+   <!-- guide window popups -->
+   <div class="win" style="top:330px;left:4%"><div class="tb"><span class="dot"></span> GUIDE.EXE</div><div class="bd"><h4>Build the Launchpad</h4><p>The maker here shows you how an idea becomes a live site.</p><p class="q">"You don't need to know everything to begin."</p></div></div>
+   <div class="win" style="top:1240px;right:6%"><div class="tb"><span class="dot"></span> GUIDE.EXE</div><div class="bd"><h4>Assemble the Guild</h4><p>Six roles, one workflow. Put them in the right order to ship.</p><p class="q">"It starts with one big idea."</p></div></div>
+
+   <div class="foglayer"></div>
+ </div>
+
+ <p class="foot">Live animated preview &#9679; original art &#9679; <b>this is a mock of the overworld + map</b> &#9679; the real build wires it into your site and the per-session quests</p>
+</section>
+
+<script>
+(function(){
+  // starfields
+  function stars(el,n){ if(!el) return; let h='';
+    for(let i=0;i<n;i++){ const s=(Math.random()*2+1).toFixed(1); const d=(Math.random()*3).toFixed(2);
+      h+='<i class="twinkle" style="left:'+(Math.random()*100).toFixed(2)+'%;top:'+(Math.random()*100).toFixed(2)+'%;width:'+s+'px;height:'+s+'px;animation-delay:'+d+'s"></i>'; }
+    el.innerHTML=h; }
+  stars(document.getElementById('stars'),120);
+  stars(document.getElementById('mapstars'),90);
+
+  // fireflies
+  const hero=document.querySelector('.hero');
+  for(let i=0;i<7;i++){ const f=document.createElement('div'); f.className='fly';
+    f.style.left=(10+Math.random()*80)+'%'; f.style.animationDelay=(Math.random()*6)+'s'; hero.appendChild(f); }
+
+  // shooting star
+  function shoot(){ const s=document.createElement('div'); s.style.cssText='position:absolute;z-index:2;left:'+(40+Math.random()*50)+'%;top:'+(5+Math.random()*25)+'%;width:90px;height:2px;background:linear-gradient(90deg,#fff,transparent);transform:rotate(22deg);opacity:0';
+    hero.appendChild(s); s.animate([{opacity:0,transform:'translate(0,0) rotate(22deg)'},{opacity:1,offset:.2},{opacity:0,transform:'translate(-180px,70px) rotate(22deg)'}],{duration:1100,easing:'ease-in'});
+    setTimeout(()=>s.remove(),1200); }
+  setInterval(shoot, 4200); setTimeout(shoot,1200);
+
+  // marquee content
+  const run=document.getElementById('marq'); let m='';
+  for(let i=0;i<12;i++){ m+='THE QUEST <b>&#9733;</b> '; } run.innerHTML=m+m;
+
+  // HUD counters animate in
+  setTimeout(()=>{ document.getElementById('xp').style.width='42%'; },400);
+  let c=0; const coinEl=document.getElementById('coins');
+  const ci=setInterval(()=>{ c+=3; if(c>=128){c=128;clearInterval(ci);} coinEl.textContent=c; }, 40);
+
+  // scroll parallax + hero travels the map path
+  const path=document.getElementById('mappath');
+  const token=document.getElementById('token');
+  const world=document.getElementById('world');
+  const silhs=document.querySelectorAll('.silh');
+  const len = path?path.getTotalLength():0;
+  function onScroll(){
+    const y=window.scrollY;
+    silhs.forEach(s=>{ const d=parseFloat(s.dataset.depth||'0.2'); s.style.transform='translateY('+(y*d)+'px)'; });
+    if(path&&token&&world){
+      const r=world.getBoundingClientRect();
+      const vh=window.innerHeight;
+      const prog=Math.min(1,Math.max(0,(vh - r.top)/(r.height + vh*0.4)));
+      const pt=path.getPointAtLength(len*prog);
+      // map svg user units (1000x1500) to rendered size
+      const svg=document.querySelector('svg.track');
+      const sb=svg.getBoundingClientRect();
+      token.style.left=(pt.x/1000*sb.width)+'px';
+      token.style.top=(pt.y/1500*sb.height)+'px';
+    }
+  }
+  window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+})();
+</script>
+</body>
+</html>
