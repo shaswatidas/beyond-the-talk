@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import type { Racer } from '../characters';
 import { sortedSessions } from '../../content/sessions';
 import { hrefs } from '../../lib/router';
 import { raceCircuit } from '../content';
@@ -30,7 +31,7 @@ const LEGS = [
   `M770 430 C 900 490, 1000 320, 1110 235`,
 ];
 
-export function Circuit() {
+export function Circuit({ racer }: { racer: Racer }) {
   const rootRef = useRef<HTMLElement>(null);
   const legRefs = useRef<SVGPathElement[]>([]);
   const kartRef = useRef<SVGGElement>(null);
@@ -167,12 +168,12 @@ export function Circuit() {
 
             {/* the kart riding the live leg */}
             <g ref={kartRef} transform={`translate(${START.x} ${START.y})`}>
-              <circle r="16" fill="#ffd23f" opacity="0.25" />
+              <circle r="16" fill={racer.accent} opacity="0.3" />
               <g transform="translate(-13 -9)">
-                <rect x="0" y="6" width="26" height="9" rx="4" fill="#ff4d57" stroke="#15151d" strokeWidth="1.5" />
+                <rect x="0" y="6" width="26" height="9" rx="4" fill={racer.helmet} stroke="#15151d" strokeWidth="1.5" />
                 <circle cx="6" cy="16" r="4.5" fill="#15151d" />
                 <circle cx="20" cy="16" r="4.5" fill="#15151d" />
-                <circle cx="13" cy="4" r="5" fill="#3fe0d0" stroke="#15151d" strokeWidth="1.5" />
+                <circle cx="13" cy="4" r="5" fill={racer.accent} stroke="#15151d" strokeWidth="1.5" />
               </g>
             </g>
           </svg>

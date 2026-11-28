@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import type { Racer } from '../characters';
 import { raceHero } from '../content';
 import { clamp, easeOutCubic, lerp, pinProgress, range } from '../engine/math';
 import { onFrame } from '../engine/scroll';
@@ -20,7 +21,7 @@ type LayerName = 'sky' | 'sun' | 'hills' | 'arch' | 'kart' | 'ground';
 const ORDER: LayerName[] = ['sky', 'sun', 'hills', 'arch', 'kart', 'ground'];
 type Mote = { x: number; y: number; r: number; s: number; a: number };
 
-export function StartLine() {
+export function StartLine({ racer }: { racer: Racer }) {
   const rootRef = useRef<HTMLElement>(null);
   const layerRefs = useRef<Partial<Record<LayerName, HTMLDivElement>>>({});
   const veilRef = useRef<HTMLDivElement>(null);
@@ -148,11 +149,23 @@ export function StartLine() {
         {ORDER.slice(0, 3).map(layer)}
 
         <div ref={titleRef} className="gp-title" style={{ opacity: 0 }}>
-          <h1 className="chunk">{raceHero.title}</h1>
-          <p className="kicker">{raceHero.kicker}</p>
+          <div className="gp-title__plate">
+            <h1 className="chunk">{raceHero.title}</h1>
+            <p className="kicker">{raceHero.kicker}</p>
+            <p className="gp-title__start">▶ Push start · scroll</p>
+          </div>
         </div>
 
         {ORDER.slice(3).map(layer)}
+
+        {/* decorative sprites to fill the sky */}
+        <div className="gp-props" aria-hidden="true">
+          <ItemBox className="gp-prop gp-prop--a" accent={racer.accent} />
+          <Coin className="gp-prop gp-prop--b" />
+          <ItemBox className="gp-prop gp-prop--c" accent={racer.accent} />
+          <Coin className="gp-prop gp-prop--d" />
+          <Coin className="gp-prop gp-prop--e" />
+        </div>
 
         <div ref={veilRef} aria-hidden="true" className="gp-veil">
           <div className="gp-veil__inner">
@@ -177,5 +190,27 @@ export function StartLine() {
         </div>
       </div>
     </section>
+  );
+}
+
+/** An original glowing item cube (not a ? block) with a star. */
+function ItemBox({ className, accent }: { className?: string; accent: string }) {
+  return (
+    <svg viewBox="0 0 48 48" className={className} aria-hidden="true">
+      <rect x="6" y="6" width="36" height="36" rx="7" fill={accent} stroke="#15151d" strokeWidth="3" />
+      <rect x="6" y="6" width="36" height="12" rx="7" fill="#ffffff" opacity="0.35" />
+      <path d="M24 15 l3 6.5 7 0.6 -5.2 4.7 1.6 7 -6.4 -3.7 -6.4 3.7 1.6 -7 -5.2 -4.7 7 -0.6 z" fill="#15151d" />
+    </svg>
+  );
+}
+
+/** A spinning gold coin. */
+function Coin({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 40 40" className={className} aria-hidden="true">
+      <circle cx="20" cy="20" r="16" fill="#ffd23f" stroke="#15151d" strokeWidth="3" />
+      <circle cx="20" cy="20" r="10" fill="none" stroke="#b8860b" strokeWidth="2" />
+      <rect x="18" y="13" width="4" height="14" rx="1" fill="#b8860b" />
+    </svg>
   );
 }

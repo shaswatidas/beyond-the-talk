@@ -381,3 +381,78 @@ html.lenis, html.lenis body { height: auto; }
 .gp-cart__list li span { color: var(--red); }
 .gp-cart__foot { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; margin-top: 1.5rem; }
 @media (prefers-reduced-motion: reduce) { .gp-cart__fold { transition: none; } }
+
+/* ======================================================================
+   Character select, guide mascot, hero title plate + props.
+   ====================================================================== */
+
+/* --- Character select boot screen --- */
+.gp-select {
+  position: fixed; inset: 0; z-index: 100; display: grid; place-items: center;
+  padding: 1.2rem; overflow: auto;
+  background: linear-gradient(180deg, #2f8fe6 0%, #5c94fc 60%, #4a86f0 100%);
+}
+.gp-select__crt {
+  position: absolute; inset: 0; pointer-events: none;
+  background: repeating-linear-gradient(to bottom, rgba(0,0,0,0.16) 0 2px, rgba(0,0,0,0) 2px 4px);
+}
+.gp-select__inner { position: relative; width: min(56rem, 100%); text-align: center; color: #fff; }
+.gp-select__kicker { font-family: var(--mono); font-size: 0.6rem; letter-spacing: 0.1em; color: var(--yellow); text-transform: uppercase; }
+.gp-select__title { font-size: clamp(1.1rem, 4vw, 2.6rem); margin: 0.8rem 0 1.6rem; }
+.gp-select__grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(0.7rem, 1.6vw, 1.1rem); }
+@media (max-width: 560px) { .gp-select__grid { grid-template-columns: repeat(2, 1fr); } }
+.gp-racer-tile {
+  width: 100%; display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+  padding: 0.9rem 0.5rem; cursor: pointer; background: var(--cream);
+  border: 4px solid var(--ink); box-shadow: 5px 5px 0 var(--ink);
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+.gp-racer-tile:hover { transform: translateY(-3px); }
+.gp-racer-tile.is-active { border-color: var(--hel); box-shadow: 0 0 0 4px var(--hel), 7px 7px 0 var(--ink); transform: translateY(-4px); }
+.gp-racer-tile__face { image-rendering: auto; }
+.gp-racer-tile__name { font-family: var(--display); font-size: 0.72rem; color: var(--ink); }
+.gp-select__bay {
+  display: inline-flex; align-items: center; gap: 1rem; margin: 1.6rem auto 1.2rem;
+  padding: 0.7rem 1.2rem; background: rgba(0,0,0,0.25); border: 3px solid var(--ink);
+  box-shadow: 4px 4px 0 var(--ink);
+}
+.gp-select__bay > div { text-align: left; }
+.gp-select__picked { font-family: var(--display); font-size: 0.95rem; color: #fff; text-shadow: 2px 2px 0 var(--ink); margin: 0; }
+.gp-select__tag { font-family: var(--ui); font-size: 1.1rem; color: var(--yellow); margin: 0.2rem 0 0; }
+.gp-select__start { font-size: 0.85rem !important; padding: 0.9rem 1.6rem !important; animation: gp-blink 1.1s steps(1) infinite; }
+.gp-select__hint { font-family: var(--ui); font-size: 1.1rem; color: #eaf3ff; margin-top: 1rem; }
+@keyframes gp-blink { 0%, 60% { opacity: 1; } 61%, 100% { opacity: 0.55; } }
+
+/* --- Guide mascot --- */
+.gp-guide { position: fixed; left: clamp(0.8rem, 2vw, 1.4rem); bottom: clamp(0.8rem, 2vw, 1.4rem); z-index: 55; display: flex; align-items: flex-end; gap: 0.5rem; pointer-events: none; }
+.gp-guide__racer { flex: none; filter: drop-shadow(3px 3px 0 rgba(0,0,0,0.3)); animation: gp-bob 1.8s ease-in-out infinite; }
+.gp-guide__bubble {
+  max-width: 14rem; background: var(--cream); color: var(--ink); border: 3px solid var(--ink);
+  box-shadow: 4px 4px 0 var(--ink); padding: 0.5rem 0.7rem; font-family: var(--ui); font-size: 1.05rem; line-height: 1.1;
+  position: relative; animation: gp-pop 0.3s ease;
+}
+.gp-guide__bubble::after { content: ''; position: absolute; left: -9px; bottom: 10px; width: 0; height: 0; border: 7px solid transparent; border-right-color: var(--ink); }
+@keyframes gp-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+@keyframes gp-pop { from { transform: scale(0.85); opacity: 0; } }
+@media (max-width: 560px) { .gp-guide__bubble { display: none; } }
+@media (prefers-reduced-motion: reduce) { .gp-guide__racer { animation: none; } }
+
+/* --- Hero title plate + blinking start --- */
+.gp-title__plate {
+  display: inline-block; padding: clamp(0.9rem, 2vw, 1.7rem) clamp(1.3rem, 3vw, 2.6rem);
+  background: rgba(8, 11, 28, 0.78); border: 4px solid #15151d; border-radius: 6px;
+  box-shadow: 6px 6px 0 rgba(0, 0, 0, 0.35);
+}
+.gp-title__start { margin: 0.9rem 0 0; font-family: var(--display); font-size: clamp(0.55rem, 1.3vw, 0.8rem); color: var(--yellow); text-shadow: 2px 2px 0 var(--ink); animation: gp-blink 1.1s steps(1) infinite; }
+
+/* --- Hero decorative props --- */
+.gp-props { position: absolute; inset: 0; pointer-events: none; }
+.gp-prop { position: absolute; width: clamp(30px, 4vw, 54px); filter: drop-shadow(2px 3px 0 rgba(0,0,0,0.25)); }
+.gp-prop--a { top: 20%; left: 8%; animation: gp-float 3.4s ease-in-out infinite; }
+.gp-prop--b { top: 30%; left: 20%; animation: gp-spin 2.6s linear infinite; }
+.gp-prop--c { top: 16%; right: 10%; animation: gp-float 3s ease-in-out infinite 0.4s; }
+.gp-prop--d { top: 40%; right: 20%; animation: gp-spin 2.2s linear infinite; }
+.gp-prop--e { bottom: 32%; left: 46%; animation: gp-spin 3s linear infinite; }
+@keyframes gp-float { 0%, 100% { transform: translateY(0) rotate(-4deg); } 50% { transform: translateY(-14px) rotate(4deg); } }
+@keyframes gp-spin { to { transform: rotateY(360deg); } }
+@media (prefers-reduced-motion: reduce) { .gp-prop { animation: none !important; } }
