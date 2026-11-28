@@ -1,0 +1,181 @@
+/* ======================================================================
+   Retro Mario skin for the session pages. Scoped under .gp-session so it
+   overrides the editorial global.css by specificity. Fonts load in index.html.
+   ====================================================================== */
+
+.gp-session {
+  --blue: #5c94fc;
+  --blue2: #4a86f0;
+  --blued: #3a6fd0;
+  --cream: #fff7e6;
+  --ink: #15151d;
+  --red: #e52521;
+  --yellow: #ffd23f;
+  --green: #43b047;
+  --display: 'Press Start 2P', monospace;
+  --ui: 'VT323', monospace;
+
+  font-family: var(--ui);
+  color: var(--ink);
+  background: var(--blue);
+  min-height: 100vh;
+}
+/* keep the page background blue behind every session section */
+body:has(.gp-session) { background: #5c94fc; }
+.gp-session img { image-rendering: pixelated; }
+
+/* CRT overlay */
+.gp-session__crt {
+  position: fixed; inset: 0; z-index: 80; pointer-events: none;
+  background: repeating-linear-gradient(to bottom, rgba(0,0,0,0.15) 0 2px, rgba(0,0,0,0) 2px 4px);
+}
+
+/* top bar */
+.gp-session__bar {
+  position: relative; z-index: 40;
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  padding: 0.8rem clamp(1rem, 5vw, 3rem);
+  background: #3a6fd0; border-bottom: 4px solid var(--ink);
+}
+.gp-session__brand { display: inline-flex; align-items: center; gap: 0.5rem; text-decoration: none; }
+.gp-session__brand svg { width: 28px; height: 28px; }
+.gp-session__brand span { font-family: var(--display); font-size: 0.7rem; color: #fff; text-shadow: 2px 2px 0 var(--ink); }
+.gp-session__back { font-family: var(--display); font-size: 0.55rem; color: var(--yellow); text-decoration: none; text-shadow: 2px 2px 0 var(--ink); }
+.gp-session__back:hover { color: #fff; }
+
+/* ---- grounds flattened to Mario blue bands ---- */
+.gp-session .ground { background: var(--blue); color: var(--ink); }
+.gp-session .ground--oat { background: var(--blue2); }
+.gp-session .ground--wine { background: var(--blued); color: var(--cream); }
+.gp-session .ground--bordeaux { background: var(--blued); color: #fff; }
+.gp-session .frame { grid-template-columns: 1fr; }
+.gp-session .rail { display: none; }
+.gp-session .frame__content { max-width: 70rem; }
+
+/* ---- typography ---- */
+.gp-session h1, .gp-session h2, .gp-session h3,
+.gp-session .display-2, .gp-session .script-title, .gp-session .opener__title {
+  font-family: var(--display) !important;
+  color: #fff;
+  text-shadow: 3px 3px 0 var(--ink);
+  line-height: 1.4;
+  letter-spacing: 0;
+}
+.gp-session .opener__title { font-size: clamp(1.1rem, 3.4vw, 2.3rem); }
+.gp-session .display-2, .gp-session h2 { font-size: clamp(1rem, 2.8vw, 1.9rem); }
+.gp-session h3 { font-size: clamp(0.8rem, 1.8vw, 1.1rem); }
+.gp-session .script { font-family: var(--display); font-style: normal; color: var(--yellow); }
+.gp-session p, .gp-session li { font-family: var(--ui); font-size: 1.3rem; line-height: 1.2; letter-spacing: 0.01em; }
+.gp-session .eyebrow {
+  font-family: var(--display) !important; font-size: 0.6rem !important; letter-spacing: 0 !important;
+  text-transform: uppercase; color: var(--red) !important;
+}
+.gp-session .ground--wine .eyebrow, .gp-session .ground--bordeaux .eyebrow { color: var(--yellow) !important; }
+
+/* ghost numerals → pixel outline */
+.gp-session .ghost, .gp-session .deck__ghost, .gp-session .idea__ghost {
+  font-family: var(--display) !important; color: transparent;
+  -webkit-text-stroke: 3px rgba(255,255,255,0.4); paint-order: stroke;
+}
+
+/* ---- opener ---- */
+.gp-session .back-link { font-family: var(--display); font-size: 0.55rem; color: var(--yellow); text-decoration: none; }
+.gp-session .opener__topic { color: #eaf3ff; }
+.gp-session .opener__date { font-family: var(--display); font-size: 0.55rem; color: #cfe0ff; }
+
+/* ---- brief ---- */
+.gp-session .brief__part {
+  background: var(--cream); color: var(--ink); border: 4px solid var(--ink);
+  box-shadow: 6px 6px 0 var(--ink); padding: clamp(1rem, 2.4vw, 1.6rem); border-radius: 0;
+}
+.gp-session .brief__number {
+  font-family: var(--display); background: var(--red); color: #fff; border: 3px solid var(--ink);
+  border-radius: 0; box-shadow: 3px 3px 0 var(--ink);
+}
+.gp-session .brief__title { color: var(--ink); text-shadow: none; }
+.gp-session .brief__part p { color: #3a2f26; }
+
+/* callout */
+.gp-session .callout {
+  background: var(--yellow) !important; color: var(--ink) !important; border: 4px solid var(--ink);
+  box-shadow: 8px 8px 0 var(--ink); border-radius: 0;
+}
+.gp-session .callout .eyebrow { color: var(--red) !important; }
+.gp-session .callout__text { color: var(--ink); }
+
+/* ---- takeaway ---- */
+.gp-session .glyph { color: var(--yellow); }
+.gp-session .takeaway__statement { font-family: var(--ui); font-size: clamp(1.6rem, 3.6vw, 2.6rem); line-height: 1.1; color: #fff; }
+.gp-session .takeaway__invite { color: #eaf3ff; }
+.gp-session .takeaway__invite a, .gp-session a.text-button, .gp-session .continue a { color: var(--yellow); }
+
+/* ---- buttons ---- */
+.gp-session .button {
+  font-family: var(--display) !important; font-size: 0.6rem !important; letter-spacing: 0;
+  border-radius: 0 !important; border: 3px solid var(--ink) !important; box-shadow: 4px 4px 0 var(--ink);
+  padding: 0.75rem 1rem; transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+.gp-session .button:hover { transform: translate(-2px,-2px); box-shadow: 6px 6px 0 var(--ink); }
+.gp-session .button:active { transform: translate(2px,2px); box-shadow: 2px 2px 0 var(--ink); }
+.gp-session .button--primary { background: var(--red) !important; color: #fff !important; }
+.gp-session .button--secondary { background: var(--cream) !important; color: var(--ink) !important; }
+.gp-session .button--quiet { background: var(--cream) !important; color: var(--ink) !important; box-shadow: 3px 3px 0 var(--ink); }
+.gp-session .text-button { font-family: var(--display); font-size: 0.55rem; }
+
+/* ---- slide viewer ---- */
+.gp-session .deck__frame, .gp-session .deck__plate {
+  border: 4px solid var(--ink) !important; border-radius: 0 !important; box-shadow: 8px 8px 0 var(--ink);
+}
+.gp-session .deck__title { font-family: var(--display); font-size: 0.8rem; color: #fff; text-shadow: 2px 2px 0 var(--ink); }
+.gp-session .deck__count, .gp-session .deck__jump, .gp-session .deck__caption { font-family: var(--ui); font-size: 1.15rem; }
+
+/* ---- speakers ---- */
+.gp-session .speaker {
+  background: var(--cream); color: var(--ink); border: 4px solid var(--ink); box-shadow: 6px 6px 0 var(--ink); border-radius: 0;
+}
+.gp-session .speaker__name { font-family: var(--display); font-size: 0.72rem; color: var(--ink); }
+.gp-session .speaker img, .gp-session .portrait__initial {
+  border: 3px solid var(--ink) !important; border-radius: 0 !important;
+}
+.gp-session .portrait__initial { background: var(--yellow); color: var(--ink); font-family: var(--display); }
+
+/* ---- ideas ---- */
+.gp-session .idea {
+  background: var(--cream); color: var(--ink); border: 4px solid var(--ink); box-shadow: 6px 6px 0 var(--ink); border-radius: 0;
+}
+.gp-session .idea__title { color: var(--ink); text-shadow: none; font-size: clamp(0.8rem,1.8vw,1.1rem); }
+.gp-session .idea__body { color: #3a2f26; }
+
+/* ---- reflection ---- */
+.gp-session .dropcap::first-letter { font-family: var(--display); color: var(--red); }
+.gp-session .eclipse { stroke: rgba(255,255,255,0.4); }
+.gp-session .reflection__body p { color: #eaf3ff; }
+
+/* ---- the games (challenge + flashcards) ---- */
+.gp-session .panel, .gp-session .completion, .gp-session .challenge__preview {
+  background: var(--cream) !important; color: var(--ink) !important; border: 4px solid var(--ink) !important;
+  box-shadow: 6px 6px 0 var(--ink); border-radius: 0 !important;
+}
+.gp-session .panel__title, .gp-session .challenge__title { font-family: var(--display) !important; color: var(--ink) !important; text-shadow: none; }
+.gp-session .panel__label, .gp-session .stepper__label { font-family: var(--display) !important; font-size: 0.55rem !important; color: var(--red) !important; }
+.gp-session .progress { background: rgba(0,0,0,0.2); border-radius: 0; }
+.gp-session .progress__fill { background: var(--green); border-radius: 0; }
+.gp-session .stepper__marker { border-radius: 0 !important; border: 3px solid var(--ink) !important; font-family: var(--display); }
+.gp-session .flashcard__face { border-radius: 0 !important; border: 4px solid var(--ink) !important; }
+.gp-session .flashcard__face--front { background: var(--cream) !important; }
+.gp-session .flashcard__face--back { background: var(--blued) !important; color: #fff !important; }
+.gp-session .flashcard__term, .gp-session .flashcard__def { color: inherit; }
+.gp-session .flashcards__counter { font-family: var(--display); font-size: 0.6rem; }
+
+/* ---- continue / footer ---- */
+.gp-session .continue__label { font-family: var(--display); font-size: 0.6rem; color: #fff; }
+.gp-session__foot {
+  display: flex; flex-wrap: wrap; gap: 0.6rem 1.4rem; align-items: center; justify-content: space-between;
+  padding: 1.4rem clamp(1rem, 5vw, 3rem); background: #3a6fd0; border-top: 4px solid var(--ink);
+  font-family: var(--display); font-size: 0.55rem; color: #cfe0ff;
+}
+.gp-session__foot a { color: var(--yellow); text-decoration: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .gp-session__bar { top: 0; }
+}

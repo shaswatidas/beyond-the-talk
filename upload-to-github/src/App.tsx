@@ -56,14 +56,14 @@ export function App() {
       <a className="skip-link" href="#main-content" onClick={skipToContent}>
         Skip to content
       </a>
-      {/* The race home carries its own chrome; the editorial header/footer stay on the session pages. */}
-      {!isHome && <Header route={route} sessions={sortedSessions} />}
+      {/* The race home and the session pages each carry their own retro chrome. */}
+      {route.name === 'notFound' && <Header route={route} sessions={sortedSessions} />}
       <main id="main-content" tabIndex={-1}>
         {isHome && <RaceHome />}
         {session && <SessionPage key={session.id} session={session} />}
         {route.name === 'notFound' && <NotFound />}
       </main>
-      {!isHome && <Footer />}
+      {route.name === 'notFound' && <Footer />}
     </>
   );
 }

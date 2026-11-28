@@ -7,6 +7,8 @@ import { LearningPoints } from '../components/LearningPoints';
 import { ActivityRenderer } from '../activities/registry';
 import { SlideViewer } from '../components/SlideViewer';
 import { Flourish, Ghost, Section } from '../components/Section';
+import { Mark } from '../race/components/RaceChrome';
+import '../race/session.css';
 
 function formatDate(iso: string): string {
   const date = new Date(`${iso}T12:00:00`);
@@ -41,7 +43,18 @@ export function SessionPage({ session }: { session: Session }) {
   };
 
   return (
-    <article className="session">
+    <div className="gp-session">
+      <div className="gp-session__crt" aria-hidden="true" />
+      <header className="gp-session__bar">
+        <a className="gp-session__brand" href={hrefs.home}>
+          <Mark />
+          <span>Beyond the Talk</span>
+        </a>
+        <a className="gp-session__back" href={hrefs.sessions}>
+          <span aria-hidden="true">←</span> All sessions
+        </a>
+      </header>
+      <article className="session">
       <Section ground="bordeaux" rail={`Session ${number}`} className="opener" labelledBy="page-title">
         <Ghost className="opener__ghost">{number}</Ghost>
         <a className="back-link" href={hrefs.sessions}>
@@ -174,6 +187,13 @@ export function SessionPage({ session }: { session: Session }) {
           </div>
         </nav>
       </Section>
-    </article>
+      </article>
+      <footer className="gp-session__foot">
+        <span>Beyond the Talk · Grand Prix</span>
+        <a href={hrefs.home}>
+          <span aria-hidden="true">↑</span> Back to the start line
+        </a>
+      </footer>
+    </div>
   );
 }
