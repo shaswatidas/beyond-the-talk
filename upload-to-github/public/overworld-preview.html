@@ -7,8 +7,10 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&family=Silkscreen:wght@400;700&display=swap"/>
 <style>
 :root{
- --bg:#0b0917; --bg2:#12102a; --night:#1a1536; --panel:#161231;
- --green:#4ee66e; --pink:#ff4fa3; --cyan:#46e0ff; --gold:#ffd23f;
+ --bg:#1a1030; --bg2:#241440; --night:#2e1838; --panel:#241433;
+ --green:#46e0ff; /* repurposed: primary neon is now cyan for the sunset */
+ --pink:#ff4fa3; --cyan:#46e0ff; --gold:#ffd23f;
+ --sun:#ff9e4a; --sun2:#ffd27a;
  --cream:#f3ead0; --ink:#17122a;
  --emerald:#2fbf6e; --sapphire:#3a8ad6; --amethyst:#a06bff; --ruby:#e5455b; --amber:#ff9e2c;
  --d:'Press Start 2P',monospace; --u:'Silkscreen',monospace; --b:'VT323',monospace;
@@ -23,11 +25,11 @@ a{color:inherit}
 .hud{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:space-between;align-items:center;
  padding:12px 18px;font-family:var(--u);font-size:12px;letter-spacing:1px;
  background:linear-gradient(#0b0917ee,transparent)}
-.hud .l{color:var(--green)}
+.hud .l{color:var(--gold)}
 .hud .r{display:flex;align-items:center;gap:14px;color:var(--pink)}
 .hud .coins{color:var(--gold)}
 .bar{width:120px;height:12px;border:2px solid var(--cream);padding:1px}
-.bar i{display:block;height:100%;width:30%;background:var(--green);transition:width .4s}
+.bar i{display:block;height:100%;width:30%;background:var(--gold);transition:width .4s}
 
 /* generic */
 .twinkle{animation:tw 2.6s ease-in-out infinite}
@@ -39,8 +41,9 @@ a{color:inherit}
 @keyframes smoke{0%{opacity:.6;transform:translateY(0) scale(1)}100%{opacity:0;transform:translateY(-60px) scale(1.8)}}
 @keyframes shimmer{0%,100%{opacity:.3}50%{opacity:.9}}
 @keyframes drift{from{transform:translateX(-140px)}to{transform:translateX(120vw)}}
-@keyframes pulse{0%,100%{box-shadow:0 0 0 3px #0b0917,0 0 18px rgba(78,230,110,.45),inset 0 0 26px rgba(78,230,110,.06)}50%{box-shadow:0 0 0 3px #0b0917,0 0 34px rgba(78,230,110,.8),inset 0 0 30px rgba(78,230,110,.12)}}
-@keyframes startpulse{0%,100%{transform:translateY(0);box-shadow:0 0 14px rgba(78,230,110,.6)}50%{transform:translateY(-3px);box-shadow:0 0 26px rgba(78,230,110,.95)}}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 3px #1a1030,0 0 18px rgba(70,224,255,.45),inset 0 0 26px rgba(70,224,255,.06)}50%{box-shadow:0 0 0 3px #1a1030,0 0 34px rgba(70,224,255,.85),inset 0 0 30px rgba(70,224,255,.12)}}
+@keyframes startpulse{0%,100%{transform:translateY(0);box-shadow:0 0 14px rgba(255,178,74,.65)}50%{transform:translateY(-3px);box-shadow:0 0 28px rgba(255,178,74,.98)}}
+@keyframes sunbob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
 @keyframes nodepulse{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
 @keyframes beacon{0%,100%{opacity:.25}50%{opacity:1}}
 @keyframes firefly{0%{opacity:0;transform:translate(0,0)}20%{opacity:1}100%{opacity:0;transform:translate(14px,-120px)}}
@@ -48,24 +51,27 @@ a{color:inherit}
 
 /* ---------------- HERO ---------------- */
 .hero{position:relative;height:100vh;min-height:620px;overflow:hidden}
-.sky{position:absolute;inset:0;background:linear-gradient(#0b0917,#15123a 60%,#241a46)}
+.sky{position:absolute;inset:0;background:linear-gradient(#2a1a4a 0%,#4a1f5e 24%,#8a2d64 44%,#c53f54 62%,#ec6a39 80%,#ffab4e 93%,#ffd98a 100%)}
 #stars{position:absolute;inset:0}
 #stars i{position:absolute;background:#fff;border-radius:1px}
-.moon{position:absolute;top:8%;right:10%;width:70px;height:70px}
-.cloud{position:absolute;opacity:.8;animation:drift linear infinite}
-.fly{position:absolute;bottom:22%;width:5px;height:5px;border-radius:50%;background:var(--cyan);box-shadow:0 0 8px var(--cyan);animation:firefly 6s ease-in infinite}
+.sun{position:absolute;bottom:16%;left:50%;transform:translateX(-50%);width:230px;height:230px;z-index:1;animation:sunbob 6s ease-in-out infinite}
+.sunglow{position:absolute;bottom:2%;left:50%;transform:translateX(-50%);width:640px;height:420px;z-index:0;pointer-events:none;
+ background:radial-gradient(60% 70% at 50% 60%, rgba(255,180,90,.55), rgba(255,120,70,.18) 45%, transparent 70%)}
+.cloud{position:absolute;opacity:.85;animation:drift linear infinite}
+.fly{position:absolute;bottom:22%;width:5px;height:5px;border-radius:50%;background:var(--sun2);box-shadow:0 0 8px var(--sun);animation:firefly 6s ease-in infinite}
+.bird{position:absolute;z-index:2;animation:drift linear infinite}
 .silh{position:absolute;left:0;right:0;bottom:0}
 .framewrap{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;z-index:5}
-.frame{position:relative;width:min(900px,90vw);height:min(360px,54vh);border:3px solid var(--green);border-radius:18px;
- background:linear-gradient(#0e0b22aa,#0b0917cc);animation:pulse 3.2s ease-in-out infinite;display:flex;flex-direction:column;align-items:center;justify-content:center}
-.kick{font-family:var(--d);font-size:clamp(8px,1.2vw,12px);color:var(--gold);text-shadow:2px 2px 0 #000;margin-bottom:14px}
-.title{font-family:var(--d);text-align:center;line-height:1.5;font-size:clamp(22px,5vw,46px);color:var(--green);
- text-shadow:4px 0 0 var(--pink),-3px 0 0 var(--cyan),5px 6px 0 rgba(0,0,0,.6);animation:tw 4s ease-in-out infinite}
-.start{margin-top:22px;font-family:var(--d);font-size:clamp(10px,1.6vw,15px);color:#0b0917;background:var(--green);
- border:3px solid #0b0917;padding:12px 22px;border-radius:6px;cursor:pointer;animation:startpulse 1.6s ease-in-out infinite}
+.frame{position:relative;width:min(900px,90vw);height:min(360px,54vh);border:3px solid var(--cyan);border-radius:18px;
+ background:linear-gradient(rgba(42,20,64,.62),rgba(26,16,48,.78));animation:pulse 3.2s ease-in-out infinite;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.kick{font-family:var(--d);font-size:clamp(8px,1.2vw,12px);color:var(--gold);text-shadow:2px 2px 0 #3a1a2a;margin-bottom:14px}
+.title{font-family:var(--d);text-align:center;line-height:1.5;font-size:clamp(22px,5vw,46px);color:#fff2cf;
+ text-shadow:4px 0 0 var(--pink),-3px 0 0 var(--cyan),5px 6px 0 rgba(40,10,30,.6);animation:tw 4s ease-in-out infinite}
+.start{margin-top:22px;font-family:var(--d);font-size:clamp(10px,1.6vw,15px);color:#3a1a0e;background:var(--gold);
+ border:3px solid #3a1a0e;padding:12px 22px;border-radius:6px;cursor:pointer;animation:startpulse 1.6s ease-in-out infinite}
 .hero-fg{position:absolute;left:0;right:0;bottom:0;height:40%;z-index:6;pointer-events:none}
 .hero .ground{position:absolute;left:0;right:0;bottom:0;height:70px;background:
- linear-gradient(#1c2a1b,#111c10);border-top:3px solid #2e4a2b}
+ linear-gradient(#3a2240,#201030);border-top:3px solid #5a2f4a}
 .torch{position:absolute;bottom:52px;width:16px}
 .torch .flame{animation:flick .5s ease-in-out infinite;transform-origin:bottom center}
 .hero-char{position:absolute;bottom:46px;left:7%;z-index:7;animation:bob 2.4s ease-in-out infinite}
@@ -84,9 +90,10 @@ a{color:inherit}
 
 /* ---------------- MAP ---------------- */
 .map{position:relative;min-height:1700px;padding:70px 0 90px;overflow:hidden;background:
- radial-gradient(1200px 600px at 20% 10%, #1a1140, transparent),
- radial-gradient(1000px 700px at 85% 55%, #0f2140, transparent),
- radial-gradient(900px 600px at 40% 90%, #16203a, transparent), var(--bg)}
+ radial-gradient(1300px 650px at 50% -5%, #b5503f, transparent 60%),
+ radial-gradient(1100px 520px at 18% 18%, #5a2150, transparent),
+ radial-gradient(1000px 700px at 85% 60%, #6a2a44, transparent),
+ radial-gradient(900px 600px at 45% 95%, #3a1c44, transparent), var(--bg)}
 #mapstars{position:absolute;inset:0}
 #mapstars i{position:absolute;background:#fff;border-radius:1px}
 .map h2{font-family:var(--d);text-align:center;font-size:clamp(14px,3vw,24px);color:var(--cyan);
@@ -96,7 +103,7 @@ a{color:inherit}
 .world svg.track{width:100%;height:auto;position:relative;z-index:2}
 .deco{position:absolute;z-index:3}
 .hero-token{position:absolute;z-index:6;width:42px;transform:translate(-50%,-80%)}
-.foglayer{position:absolute;left:0;right:0;bottom:0;height:150px;z-index:5;pointer-events:none;background:linear-gradient(transparent,#0b0917)}
+.foglayer{position:absolute;left:0;right:0;bottom:0;height:150px;z-index:5;pointer-events:none;background:linear-gradient(transparent,#1a1030)}
 .region-tag{position:absolute;z-index:4;font-family:var(--u);font-size:11px;letter-spacing:1px;
  padding:4px 8px;border:2px solid #0b0917;border-radius:4px}
 .win{position:absolute;z-index:7;width:230px;border:3px solid var(--ink);border-radius:4px;background:var(--cream);color:var(--ink);box-shadow:6px 6px 0 rgba(0,0,0,.5)}
@@ -122,19 +129,30 @@ a{color:inherit}
 <section class="hero">
  <div class="sky"></div>
  <div id="stars"></div>
- <svg class="moon" viewBox="0 0 70 70"><circle cx="35" cy="35" r="30" fill="#f3ead0"/><circle cx="46" cy="27" r="24" fill="#15123a"/><circle cx="24" cy="30" r="3" fill="#dccf9f"/><circle cx="30" cy="44" r="4" fill="#dccf9f"/></svg>
+ <div class="sunglow"></div>
+ <svg class="sun" viewBox="0 0 100 100">
+   <defs><linearGradient id="sg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe79a"/><stop offset="0.55" stop-color="#ffb24a"/><stop offset="1" stop-color="#ff7236"/></linearGradient></defs>
+   <circle cx="50" cy="50" r="40" fill="url(#sg)"/>
+   <g><rect x="7" y="56" width="86" height="4" fill="#c53f54" opacity=".5"/><rect x="11" y="64" width="78" height="5" fill="#8a2d64" opacity=".5"/><rect x="17" y="73" width="66" height="5" fill="#5a1f5a" opacity=".5"/></g>
+ </svg>
 
- <svg class="cloud" style="top:16%;animation-duration:46s" width="150" height="40" viewBox="0 0 150 40"><g fill="#2b2550"><rect x="20" y="14" width="110" height="18"/><rect x="40" y="6" width="70" height="12"/></g></svg>
- <svg class="cloud" style="top:30%;animation-duration:64s;animation-delay:-20s;opacity:.5" width="120" height="34" viewBox="0 0 150 40"><g fill="#241f48"><rect x="20" y="14" width="110" height="18"/><rect x="40" y="6" width="70" height="12"/></g></svg>
+ <svg class="cloud" style="top:20%;animation-duration:52s" width="170" height="44" viewBox="0 0 170 44"><g fill="#9a3f66"><rect x="20" y="16" width="130" height="18"/><rect x="44" y="8" width="84" height="12"/></g><rect x="20" y="30" width="130" height="4" fill="#ffae6a" opacity=".55"/></svg>
+ <svg class="cloud" style="top:33%;animation-duration:72s;animation-delay:-24s;opacity:.6" width="130" height="36" viewBox="0 0 170 44"><g fill="#6a2a58"><rect x="20" y="16" width="130" height="18"/><rect x="44" y="8" width="84" height="12"/></g></svg>
+ <svg class="cloud" style="top:12%;animation-duration:88s;animation-delay:-10s;opacity:.45" width="110" height="30" viewBox="0 0 170 44"><g fill="#4a2150"><rect x="20" y="16" width="130" height="18"/><rect x="44" y="8" width="84" height="12"/></g></svg>
+
+ <!-- drifting birds -->
+ <svg class="bird" style="top:26%;animation-duration:34s" width="24" height="12" viewBox="0 0 24 12"><path d="M1 9 q5 -8 11 0 q5 -8 11 0" fill="none" stroke="#3a1838" stroke-width="2"/></svg>
+ <svg class="bird" style="top:30%;animation-duration:40s;animation-delay:-14s" width="18" height="9" viewBox="0 0 24 12"><path d="M1 9 q5 -8 11 0 q5 -8 11 0" fill="none" stroke="#3a1838" stroke-width="2"/></svg>
+ <svg class="bird" style="top:23%;animation-duration:30s;animation-delay:-22s" width="20" height="10" viewBox="0 0 24 12"><path d="M1 9 q5 -8 11 0 q5 -8 11 0" fill="none" stroke="#2e1430" stroke-width="2"/></svg>
 
  <!-- parallax silhouettes -->
  <svg class="silh" data-depth="0.15" height="220" viewBox="0 0 1200 220" preserveAspectRatio="none">
-   <path d="M0 220 L120 120 L240 200 L360 90 L520 200 L680 120 L820 210 L1000 100 L1200 190 L1200 220Z" fill="#171140"/>
+   <path d="M0 220 L120 120 L240 200 L360 90 L520 200 L680 120 L820 210 L1000 100 L1200 190 L1200 220Z" fill="#2a1240"/>
    <!-- distant castle -->
-   <g fill="#1d1650"><rect x="880" y="70" width="90" height="120"/><rect x="872" y="60" width="14" height="18"/><rect x="900" y="52" width="14" height="26"/><rect x="928" y="60" width="14" height="18"/><rect x="956" y="56" width="14" height="22"/><rect x="916" y="96" width="18" height="30" fill="#2a1f66"/></g>
+   <g fill="#2a1240"><rect x="880" y="70" width="90" height="120"/><rect x="872" y="60" width="14" height="18"/><rect x="900" y="52" width="14" height="26"/><rect x="928" y="60" width="14" height="18"/><rect x="956" y="56" width="14" height="22"/><rect x="916" y="96" width="18" height="30" fill="#ffb24a" opacity=".85"/></g>
  </svg>
  <svg class="silh" data-depth="0.3" height="160" viewBox="0 0 1200 160" preserveAspectRatio="none">
-   <path d="M0 160 L160 70 L300 150 L470 60 L650 150 L820 80 L1000 150 L1200 90 L1200 160Z" fill="#20184f"/>
+   <path d="M0 160 L160 70 L300 150 L470 60 L650 150 L820 80 L1000 150 L1200 90 L1200 160Z" fill="#190b2c"/>
  </svg>
 
  <div class="hero .ground"></div>
@@ -199,7 +217,7 @@ a{color:inherit}
            fill="none" stroke="#c9b584" stroke-width="30" stroke-dasharray="2 26" stroke-linecap="round"/>
 
      <!-- START -->
-     <g transform="translate(120 60)"><rect x="-30" y="-16" width="60" height="26" rx="13" fill="#4ee66e" stroke="#0b0917" stroke-width="3"/><text x="0" y="3" text-anchor="middle" font-family="Silkscreen" font-size="12" fill="#0b0917">START</text></g>
+     <g transform="translate(120 60)"><rect x="-30" y="-16" width="60" height="26" rx="13" fill="#ffd23f" stroke="#3a1a0e" stroke-width="3"/><text x="0" y="3" text-anchor="middle" font-family="Silkscreen" font-size="12" fill="#3a1a0e">START</text></g>
 
      <!-- node 1 : LaunchLab -->
      <g transform="translate(520 360)"><circle r="26" fill="#12102a" stroke="#ffd23f" stroke-width="4"/><text x="0" y="6" text-anchor="middle" font-family="'Press Start 2P'" font-size="13" fill="#ffd23f">01</text><rect x="-70" y="30" width="140" height="26" rx="5" fill="#ff9e2c" stroke="#0b0917" stroke-width="3"/><text x="0" y="48" text-anchor="middle" font-family="Silkscreen" font-size="12" fill="#0b0917">LAUNCHLAB</text></g>
@@ -284,24 +302,19 @@ a{color:inherit}
 
 <script>
 (function(){
-  // starfields
-  function stars(el,n){ if(!el) return; let h='';
-    for(let i=0;i<n;i++){ const s=(Math.random()*2+1).toFixed(1); const d=(Math.random()*3).toFixed(2);
-      h+='<i class="twinkle" style="left:'+(Math.random()*100).toFixed(2)+'%;top:'+(Math.random()*100).toFixed(2)+'%;width:'+s+'px;height:'+s+'px;animation-delay:'+d+'s"></i>'; }
+  // starfields (confined to the darker upper sky so they fade into the sunset)
+  function stars(el,n,maxTop){ if(!el) return; let h=''; maxTop = maxTop||100;
+    for(let i=0;i<n;i++){ const s=(Math.random()*1.8+1).toFixed(1); const d=(Math.random()*3).toFixed(2);
+      const top=(Math.random()*maxTop).toFixed(2); const op=(0.3+Math.random()*0.5*(1-top/maxTop)).toFixed(2);
+      h+='<i class="twinkle" style="left:'+(Math.random()*100).toFixed(2)+'%;top:'+top+'%;width:'+s+'px;height:'+s+'px;opacity:'+op+';animation-delay:'+d+'s"></i>'; }
     el.innerHTML=h; }
-  stars(document.getElementById('stars'),120);
-  stars(document.getElementById('mapstars'),90);
+  stars(document.getElementById('stars'),64,40);
+  stars(document.getElementById('mapstars'),70,100);
 
-  // fireflies
+  // rising embers off the horizon
   const hero=document.querySelector('.hero');
-  for(let i=0;i<7;i++){ const f=document.createElement('div'); f.className='fly';
-    f.style.left=(10+Math.random()*80)+'%'; f.style.animationDelay=(Math.random()*6)+'s'; hero.appendChild(f); }
-
-  // shooting star
-  function shoot(){ const s=document.createElement('div'); s.style.cssText='position:absolute;z-index:2;left:'+(40+Math.random()*50)+'%;top:'+(5+Math.random()*25)+'%;width:90px;height:2px;background:linear-gradient(90deg,#fff,transparent);transform:rotate(22deg);opacity:0';
-    hero.appendChild(s); s.animate([{opacity:0,transform:'translate(0,0) rotate(22deg)'},{opacity:1,offset:.2},{opacity:0,transform:'translate(-180px,70px) rotate(22deg)'}],{duration:1100,easing:'ease-in'});
-    setTimeout(()=>s.remove(),1200); }
-  setInterval(shoot, 4200); setTimeout(shoot,1200);
+  for(let i=0;i<8;i++){ const f=document.createElement('div'); f.className='fly';
+    f.style.left=(8+Math.random()*84)+'%'; f.style.animationDelay=(Math.random()*6)+'s'; hero.appendChild(f); }
 
   // marquee content
   const run=document.getElementById('marq'); let m='';
