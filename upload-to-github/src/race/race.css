@@ -354,3 +354,30 @@ html.lenis, html.lenis body { height: auto; }
 /* circuit labels + meter bar tuned for the blue ground */
 .gp-checkpoint text { fill: #15151d; }
 .gp-meter__bar { background: rgba(0,0,0,0.22); }
+
+/* ======================================================================
+   Session COVER cartridges that unfold open (accordion).
+   ====================================================================== */
+.gp-cards { grid-template-columns: 1fr; gap: clamp(1rem, 2.5vw, 1.6rem); max-width: 62rem; }
+.gp-cart { border: 4px solid var(--ink); background: var(--cream); box-shadow: 8px 8px 0 var(--ink); overflow: hidden; }
+.gp-cart__cover { position: relative; display: block; width: 100%; padding: 0; border: 0; background: #0a0a12; cursor: pointer; overflow: hidden; height: clamp(170px, 26vw, 300px); font: inherit; }
+.gp-cart__cover img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.4s ease; }
+.gp-cart:hover .gp-cart__cover img { transform: scale(1.05); }
+.gp-cart__scrim { position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,0.78), rgba(0,0,0,0.05) 55%); }
+.gp-cart .gp-card__pos { z-index: 2; }
+.gp-cart__cap { position: absolute; left: 0; right: 0; bottom: 0; display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem; padding: clamp(0.8rem, 2vw, 1.4rem); }
+.gp-cart__title { font-family: var(--display); color: #fff; text-shadow: 3px 3px 0 var(--ink); font-size: clamp(0.9rem, 2.3vw, 1.6rem); line-height: 1.35; }
+.gp-cart__hint { font-family: var(--display); font-size: 0.55rem; color: var(--yellow); white-space: nowrap; text-shadow: 2px 2px 0 var(--ink); }
+.gp-cart__fold { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.45s cubic-bezier(0.2, 0.7, 0.1, 1); }
+.gp-cart.is-open .gp-cart__fold { grid-template-rows: 1fr; }
+.gp-cart__inner { overflow: hidden; }
+.gp-cart__pad { padding: clamp(1.1rem, 2.6vw, 1.9rem); border-top: 4px solid var(--ink); color: var(--ink); }
+.gp-cart__pad .eyebrow { color: var(--red); }
+.gp-cart__face { width: 2rem; height: 2rem; border-radius: 50%; background: var(--yellow); border: 2px solid var(--ink); display: grid; place-items: center; font-family: var(--display); font-size: 0.6rem; color: var(--ink); }
+.gp-cart__takeaway { font-family: var(--ui); font-size: 1.5rem; line-height: 1.15; color: #15151d; margin: 1rem 0 0; }
+.gp-cart__sub { font-family: var(--display); font-size: 0.55rem; text-transform: uppercase; color: var(--red); margin: 1.3rem 0 0.6rem; }
+.gp-cart__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.4rem; }
+.gp-cart__list li { font-family: var(--ui); font-size: 1.25rem; line-height: 1.2; color: #15151d; }
+.gp-cart__list li span { color: var(--red); }
+.gp-cart__foot { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; margin-top: 1.5rem; }
+@media (prefers-reduced-motion: reduce) { .gp-cart__fold { transition: none; } }

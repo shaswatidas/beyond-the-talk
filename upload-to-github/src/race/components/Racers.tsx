@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { sortedSessions, sessionNumber } from '../../content/sessions';
 import { hrefs } from '../../lib/router';
 import { raceRacers } from '../content';
@@ -8,7 +9,7 @@ const gameLabel: Record<string, string> = {
   flashcards: 'Flip-card deck inside',
 };
 
-/** Pixelated (retro) versions of covers and speaker faces, keyed by the original path. */
+/** Pixelated (retro) versions of covers and speaker faces. */
 const pxCover: Record<string, string> = {
   launchlab: '/race/px/cover-launchlab.png',
   'ai-marketing-team': '/race/px/cover-ai-marketing.png',
@@ -18,9 +19,15 @@ const pxFace: Record<string, string> = {
   '/images/nick-goh.jpg': '/race/px/nick.png',
 };
 
-/** The starting grid: one card per session, clickable into its page (where its game lives). */
+/**
+ * The starting grid: each session is a COVER cartridge. Click a cover and the
+ * session unfolds open (accordion) to reveal the details; "Enter the session"
+ * opens the full page, where its mini-game lives.
+ */
 export function Racers() {
   const ref = useReveals<HTMLElement>();
+  const [open, setOpen] = useState<string | null>(null);
+
   return (
     <section ref={ref} id="sessions" aria-labelledby="sessions-title" className="gp-racers">
       <div className="gp-head" data-reveal>
@@ -34,63 +41,60 @@ export function Racers() {
       <ol className="gp-cards">
         {sortedSessions.map((session, i) => {
           const number = sessionNumber(session);
+          const isOpen = open === session.id;
           const lead = session.speakers[0];
           const names =
-            session.speakers.length > 1
-              ? `${lead.name} +${session.speakers.length - 1}`
-              : lead.name;
+            session.speakers.length > 1 ? `${lead.name} +${session.speakers.length - 1}` : lead.name;
           const game = gameLabel[session.activity.type] ?? 'Mini-game inside';
+          const panelId = `race-panel-${session.id}`;
           return (
-            <li key={session.id} data-reveal style={{ transitionDelay: `${i * 120}ms` }}>
-              <a className="gp-card" href={hrefs.session(session.id)} aria-label={`Enter ${session.title}`}>
-                <div className="gp-card__cover">
-                  {session.coverImage && <img src={pxCover[session.id] ?? session.coverImage} alt="" loading="lazy" decoding="async" />}
-                  <svg className="gp-card__rings" viewBox="0 0 200 200" aria-hidden="true">
-                    {[0, 1, 2].map((k) => (
-                      <circle key={k} cx="150" cy="50" r={30 + k * 20} fill="none" stroke="currentColor" strokeWidth="3" />
-                    ))}
-                  </svg>
-                  <span className="gp-card__pos">{number}</span>
-                </div>
-                <div className="gp-card__body">
-                  <p className="eyebrow">{session.collectionContext}</p>
-                  <h3>{session.title}</h3>
-                  <div className="gp-card__speaker">
-                    {lead.image ? (
-                      <img src={(lead.image && pxFace[lead.image]) ?? lead.image} alt="" loading="lazy" />
-                    ) : (
-                      <span aria-hidden="true" style={{ width: '2rem', height: '2rem', borderRadius: '50%', background: '#ffd23f', border: '2px solid #15151d', display: 'grid', placeItems: 'center', fontFamily: 'var(--display)', fontSize: '0.8rem', color: '#15151d' }}>
-                        {lead.initials}
-                      </span>
-                    )}
-                    <span>{names}</span>
+            <li key={session.id} className={`gp-cart${isOpen ? ' is-open' : ''}`} data-reveal style={{ transitionDelay: `${i * 100}ms` }}>
+              <button
+                type="button"
+                className="gp-cart__cover"
+                aria-expanded={isOpen}
+                aria-controls={panelId}
+                onClick={() => setOpen(isOpen ? null : session.id)}
+              >
+                {session.coverImage && <img src={pxCover[session.id] ?? session.coverImage} alt="" loading="lazy" decoding="async" />}
+                <span className="gp-cart__scrim" aria-hidden="true" />
+                <span className="gp-card__pos">{number}</span>
+                <span className="gp-cart__cap">
+                  <span className="gp-cart__title">{session.title}</span>
+                  <span className="gp-cart__hint">{isOpen ? '▲ Close' : '▶ Press to open'}</span>
+                </span>
+              </button>
+
+              <div className="gp-cart__fold" id={panelId} role="region" aria-label={session.title}>
+                <div className="gp-cart__inner">
+                  <div className="gp-cart__pad">
+                    <p className="eyebrow">{session.collectionContext}</p>
+                    <div className="gp-card__speaker">
+                      {lead.image ? (
+                        <img src={(lead.image && pxFace[lead.image]) ?? lead.image} alt="" loading="lazy" />
+                      ) : (
+                        <span aria-hidden="true" className="gp-cart__face">{lead.initials}</span>
+                      )}
+                      <span>{names}</span>
+                    </div>
+                    <p className="gp-cart__takeaway">“{session.takeaway}”</p>
+                    <p className="gp-cart__sub">In this session</p>
+                    <ul className="gp-cart__list">
+                      {session.learningPoints.map((pt) => (
+                        <li key={pt.title}><span aria-hidden="true">▸</span> {pt.title}</li>
+                      ))}
+                    </ul>
+                    <div className="gp-cart__foot">
+                      <a className="pill pill--red" href={hrefs.session(session.id)}>Enter the session →</a>
+                      <span className="gp-card__game">{game}</span>
+                    </div>
                   </div>
-                  <p>{session.previewSummary}</p>
-                  <span className="gp-card__game" aria-hidden="true">
-                    <Controller /> {game}
-                  </span>
-                  <span className="gp-card__go">
-                    <span className="pill pill--blue">Enter the session →</span>
-                  </span>
                 </div>
-              </a>
+              </div>
             </li>
           );
         })}
       </ol>
     </section>
-  );
-}
-
-function Controller() {
-  return (
-    <svg width="16" height="12" viewBox="0 0 24 18" aria-hidden="true">
-      <rect x="1" y="4" width="22" height="12" rx="6" fill="none" stroke="currentColor" strokeWidth="1.6" />
-      <line x1="7" y1="10" x2="7" y2="10" stroke="currentColor" strokeWidth="3" strokeLinecap="round" />
-      <line x1="5" y1="10" x2="9" y2="10" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
-      <line x1="7" y1="8" x2="7" y2="12" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
-      <circle cx="16" cy="9" r="1.4" fill="currentColor" />
-      <circle cx="19" cy="11" r="1.4" fill="currentColor" />
-    </svg>
   );
 }
