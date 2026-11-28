@@ -4,7 +4,7 @@ import { focusElement, hrefs, useRoute } from './lib/router';
 import type { Route } from './lib/router';
 import { Header } from './components/Header';
 import { Footer } from './components/Footer';
-import { HomePage } from './pages/HomePage';
+import { RaceHome } from './race/RaceHome';
 import { SessionPage } from './pages/SessionPage';
 
 const sessionIds = sortedSessions.map((session) => session.id);
@@ -49,19 +49,21 @@ export function App() {
   };
 
   const session = route.name === 'session' ? findSession(route.id) : undefined;
+  const isHome = route.name === 'home';
 
   return (
     <>
       <a className="skip-link" href="#main-content" onClick={skipToContent}>
         Skip to content
       </a>
-      <Header route={route} sessions={sortedSessions} />
+      {/* The race home carries its own chrome; the editorial header/footer stay on the session pages. */}
+      {!isHome && <Header route={route} sessions={sortedSessions} />}
       <main id="main-content" tabIndex={-1}>
-        {route.name === 'home' && <HomePage sessions={sortedSessions} />}
+        {isHome && <RaceHome />}
         {session && <SessionPage key={session.id} session={session} />}
         {route.name === 'notFound' && <NotFound />}
       </main>
-      <Footer />
+      {!isHome && <Footer />}
     </>
   );
 }

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+  <!-- Rainbow arch. Concentric top arcs centred well below the frame (800,1200). -->
+  <g fill="none" stroke-linecap="round" opacity="0.92">
+    <path d="M-108 957 A940 940 0 0 1 1708 957" stroke="#ff3b3b" stroke-width="34"/>
+    <path d="M-75 965 A906 906 0 0 1 1675 965" stroke="#ff8a2b" stroke-width="34"/>
+    <path d="M-43 974 A872 872 0 0 1 1643 974" stroke="#ffd23f" stroke-width="34"/>
+    <path d="M-10 983 A838 838 0 0 1 1610 983" stroke="#51d16b" stroke-width="34"/>
+    <path d="M23 992 A804 804 0 0 1 1577 992" stroke="#36a3ff" stroke-width="34"/>
+    <path d="M56 1001 A770 770 0 0 1 1544 1001" stroke="#8a5cff" stroke-width="34"/>
+  </g>
+  <!-- a few stars tucked under the arch -->
+  <g fill="#fff6c8">
+    <path d="M250 300 l9 20 22 2 -16 15 5 22 -20 -11 -20 11 5 -22 -16 -15 22 -2 z" opacity="0.9"/>
+    <path d="M1330 320 l7 15 17 2 -12 11 4 17 -16 -9 -16 9 4 -17 -12 -11 17 -2 z" opacity="0.8"/>
+  </g>
+</svg>

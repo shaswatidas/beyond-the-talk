@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="body" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ff5a52"/>
+      <stop offset="1" stop-color="#e01f2d"/>
+    </linearGradient>
+    <linearGradient id="helm" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3fe0d0"/>
+      <stop offset="1" stop-color="#18a79a"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(800 520)">
+    <!-- ground shadow -->
+    <ellipse cx="0" cy="186" rx="250" ry="30" fill="#16110f" opacity="0.22"/>
+
+    <!-- wheels -->
+    <g>
+      <circle cx="-150" cy="150" r="64" fill="#1c1c22"/>
+      <circle cx="-150" cy="150" r="30" fill="#e9e9f0"/>
+      <circle cx="-150" cy="150" r="12" fill="#b9bcc9"/>
+      <circle cx="158" cy="152" r="60" fill="#1c1c22"/>
+      <circle cx="158" cy="152" r="28" fill="#e9e9f0"/>
+      <circle cx="158" cy="152" r="11" fill="#b9bcc9"/>
+    </g>
+
+    <!-- rear spoiler -->
+    <rect x="-212" y="36" width="20" height="86" rx="8" fill="#2b2b34"/>
+    <rect x="-236" y="30" width="78" height="16" rx="8" fill="#ffd23f"/>
+
+    <!-- chassis -->
+    <path d="M-196 150
+             C-210 150 -214 120 -200 104
+             L-188 74
+             C-182 60 -168 54 -150 54
+             L-70 54
+             C-52 24 -8 14 34 20
+             L70 70
+             L196 96
+             C222 104 228 132 206 148
+             C196 156 -186 156 -196 150 Z" fill="url(#body)"/>
+    <!-- side pod stripe -->
+    <path d="M-150 120 L120 120 L150 140 L-170 140 Z" fill="#ffffff" opacity="0.85"/>
+    <!-- number roundel -->
+    <circle cx="20" cy="112" r="26" fill="#ffffff"/>
+    <path d="M20 92 l6 13 14 1 -10 10 3 14 -13 -7 -13 7 3 -14 -10 -10 14 -1 z" fill="#ffb703"/>
+    <!-- nose headlight -->
+    <circle cx="186" cy="104" r="10" fill="#fff3b0"/>
+
+    <!-- driver: seat, body, helmet -->
+    <path d="M-96 56 C-104 6 -96 -16 -70 -16 L-30 -16 C-16 -16 -14 8 -22 40 Z" fill="#2b2b34"/>
+    <path d="M-78 24 C-80 -20 -58 -44 -26 -40 C-2 -36 6 -8 -2 24 Z" fill="#ff8a2b"/>
+    <!-- hands on wheel -->
+    <circle cx="18" cy="26" r="12" fill="#2b2b34"/>
+    <rect x="2" y="18" width="40" height="12" rx="6" fill="#2b2b34" transform="rotate(20 22 24)"/>
+    <!-- helmet -->
+    <circle cx="-40" cy="-58" r="42" fill="url(#helm)"/>
+    <path d="M-78 -54 a42 42 0 0 1 72 -22 l-6 20 -56 10 Z" fill="#0f6f67" opacity="0.5"/>
+    <path d="M-74 -52 q34 -26 66 -6 l-2 22 -62 6 Z" fill="#bff7f0"/>
+    <path d="M-40 -100 l6 14 15 1 -11 10 3 15 -13 -8 -13 8 3 -15 -11 -10 15 -1 z" fill="#ffd23f"/>
+  </g>
+</svg>
