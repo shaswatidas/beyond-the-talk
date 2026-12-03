@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" shape-rendering="crispEdges">
+  <!-- flat 16-bit sky bands -->
+  <rect width="1600" height="250" fill="#2f8fe6"/>
+  <rect y="250" width="1600" height="150" fill="#49a6f2"/>
+  <rect y="400" width="1600" height="140" fill="#72c3f7"/>
+  <rect y="540" width="1600" height="360" fill="#9ad8fb"/>
+  <!-- blocky pixel clouds -->
+  <g fill="#ffffff">
+    <g>
+      <rect x="150" y="190" width="260" height="44"/>
+      <rect x="196" y="160" width="170" height="30"/>
+      <rect x="120" y="234" width="320" height="30"/>
+    </g>
+    <g>
+      <rect x="1120" y="150" width="300" height="44"/>
+      <rect x="1170" y="120" width="190" height="30"/>
+      <rect x="1090" y="194" width="360" height="30"/>
+    </g>
+  </g>
+  <g fill="#ffffff">
+    <rect x="560" y="110" width="12" height="12"/>
+    <rect x="980" y="300" width="12" height="12"/>
+    <rect x="1500" y="120" width="12" height="12"/>
+    <rect x="140" y="340" width="12" height="12"/>
+  </g>
+</svg>
