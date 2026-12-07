@@ -84,13 +84,13 @@ h1,h2,h3,.pix{font-family:var(--pix);font-weight:600;letter-spacing:.02em}
    repeating-linear-gradient(90deg,transparent 0 118px,rgba(0,0,0,.28) 118px 120px),
    linear-gradient(var(--wood),var(--wood2));border-top:4px solid var(--ink)}
 .topline{font-family:var(--pix);font-size:.84rem;letter-spacing:.24em;text-transform:uppercase;color:var(--mustard);display:flex;gap:18px;align-items:center;margin-bottom:22px;z-index:3}
-.marquee{position:relative;z-index:3;background:var(--ink);padding:26px clamp(22px,5vw,64px) 22px;text-align:center;max-width:94vw;
+.marquee{position:relative;z-index:3;background:var(--ink);padding:26px clamp(22px,5vw,64px) 22px;text-align:center;max-width:min(94vw,900px);
   box-shadow:-6px 0 0 0 var(--mustard),6px 0 0 0 var(--mustard),0 -6px 0 0 var(--mustard),0 6px 0 0 var(--mustard),14px 14px 0 0 rgba(0,0,0,.35)}
 .marquee .bulbs{position:absolute;left:12px;right:12px;height:8px;background:radial-gradient(circle,#FFE49B 3px,transparent 3.5px) 0 0/22px 8px;animation:bulbs 1.2s steps(2) infinite}
 .marquee .bulbs.t{top:6px}.marquee .bulbs.b{bottom:6px;animation-delay:.6s}
 @keyframes bulbs{50%{opacity:.35}}
 .marquee .dots{margin-bottom:12px}
-.marquee h1{margin:0;font-size:clamp(2.5rem,8.4vw,6.4rem);line-height:.98;color:var(--cream);text-transform:uppercase;letter-spacing:.03em;text-shadow:5px 5px 0 var(--brick),9px 9px 0 rgba(0,0,0,.35)}
+.marquee h1{margin:0;font-size:clamp(2.2rem,7.4vw,5.4rem);line-height:.98;color:var(--cream);text-transform:uppercase;letter-spacing:.03em;text-shadow:5px 5px 0 var(--brick),9px 9px 0 rgba(0,0,0,.35)}
 .marquee h1 span{display:inline-block;animation:letterBob 3.2s steps(8) infinite}
 @keyframes letterBob{0%,88%,100%{transform:translateY(0)}94%{transform:translateY(-8px)}}
 .marquee p{margin:14px 0 0;font-family:var(--pix);letter-spacing:.3em;font-size:.86rem;text-transform:uppercase;color:var(--mustard)}
@@ -167,6 +167,21 @@ h1,h2,h3,.pix{font-family:var(--pix);font-weight:600;letter-spacing:.02em}
 .polaroid img{aspect-ratio:1;object-fit:cover;width:100%}
 .about h2{font-size:clamp(2rem,4vw,3rem);margin:.3em 0 .5em;color:var(--brick);line-height:1.1}
 .about p{font-size:1.05rem;line-height:1.75;max-width:40em}
+
+/* ---------- STICKER WALL ---------- */
+.wall{background:var(--cream);color:var(--ink);padding:90px 0 80px;border-top:6px solid var(--ink);background-image:radial-gradient(rgba(42,26,18,.09) 2px,transparent 2.5px);background-size:26px 26px}
+.wall .head{text-align:center;margin-bottom:46px}
+.wall h2{font-size:clamp(2rem,4.6vw,3.4rem);margin:.35em 0 .2em;text-transform:uppercase;color:var(--brick);text-shadow:4px 4px 0 var(--paper2)}
+.wall .head p{color:var(--muted);max-width:34em;margin:0 auto}
+.stickers{display:flex;flex-wrap:wrap;justify-content:center;gap:26px 22px;max-width:1100px;margin:0 auto;padding:0 24px}
+.stk{width:128px;text-align:center;transform:rotate(var(--r,0deg));transition:transform .2s steps(3);animation:stkBob 4s steps(8) infinite;animation-delay:var(--d,0s)}
+.stk:hover{transform:rotate(0deg) translateY(-8px) scale(1.08);animation-play-state:paused}
+@keyframes stkBob{0%,70%,100%{translate:0 0}80%{translate:0 -6px}}
+.stk .card{background:#fff;padding:12px 8px 8px;box-shadow:-3px 0 0 0 var(--ink),3px 0 0 0 var(--ink),0 -3px 0 0 var(--ink),0 3px 0 0 var(--ink),6px 6px 0 0 rgba(42,26,18,.22)}
+.stk svg{width:100%;height:84px;display:block}
+.stk small{display:block;margin-top:8px;font-family:var(--pix);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.fount path.jet{animation:jet 1.2s steps(3) infinite}.fount path.jet:nth-child(2){animation-delay:.3s}.fount path.jet:nth-child(3){animation-delay:.6s}
+@keyframes jet{50%{transform:translateY(-4px)}}
 
 /* ---------- PLAYER SELECT ---------- */
 #pick{background:var(--cream);padding:120px 0 90px;background-image:linear-gradient(rgba(42,26,18,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(42,26,18,.05) 1px,transparent 1px);background-size:32px 32px}
@@ -663,6 +678,29 @@ window.addEventListener('hashchange', route);
     m.onclick = ()=>{ state.char=c.id; save(); enter(); };
     couch.insertBefore(m, couch.querySelector('.seat'));
   });
+
+  /* sticker wall: props from the reference sheets, drawn as original art */
+  const O='#2A1A12', sw='stroke="#2A1A12" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"';
+  const umb=(c1,c2)=>`<svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="32" fill="${c1}" ${sw}/><path d="M40 8 V72 M8 40 H72 M17 17 L63 63 M63 17 L17 63" stroke="${O}" stroke-width="2"/><path d="M40 8 L56 15 L40 40 L24 15z M40 72 L24 65 L40 40 L56 65z" fill="${c2}" opacity=".55"/><circle cx="40" cy="40" r="4" fill="${O}"/></svg>`;
+  const STK=[
+   ['Fountain',`<svg class="fount" viewBox="0 0 80 80"><path d="M8 62 Q40 80 72 62 L68 52 L12 52z" fill="#9AA0A8" ${sw}/><rect x="34" y="34" width="12" height="20" fill="#B7BCC4" ${sw}/><path class="jet" d="M40 34 Q26 10 14 24" fill="none" stroke="#3F6FB5" stroke-width="5" stroke-linecap="round"/><path class="jet" d="M40 34 V8" fill="none" stroke="#3F6FB5" stroke-width="5" stroke-linecap="round"/><path class="jet" d="M40 34 Q54 10 66 24" fill="none" stroke="#3F6FB5" stroke-width="5" stroke-linecap="round"/></svg>`],
+   ['Chick and Duck',`<svg viewBox="0 0 80 80"><path d="M10 52 Q10 30 34 30 Q44 18 52 28 L52 34 Q66 36 68 52 Q60 66 34 64 Q12 64 10 52z" fill="#fff" ${sw}/><path d="M52 24 q-2 -10 6 -10 q6 2 2 10" fill="#fff" ${sw}/><path d="M60 22 l10 3 l-10 4z" fill="#E8833A" ${sw}/><circle cx="55" cy="20" r="1.8" fill="${O}"/><path d="M28 66 v10 M40 66 v10" stroke="#E8833A" stroke-width="4" stroke-linecap="round"/><circle cx="16" cy="66" r="7" fill="#FFD84D" ${sw}/><path d="M9 66 l-5 2 l5 2z" fill="#E8833A" ${sw}/></svg>`],
+   ['Marcel',`<svg viewBox="0 0 80 80"><circle cx="16" cy="32" r="9" fill="#8B5E3C" ${sw}/><circle cx="64" cy="32" r="9" fill="#8B5E3C" ${sw}/><circle cx="40" cy="38" r="26" fill="#8B5E3C" ${sw}/><ellipse cx="40" cy="44" rx="17" ry="16" fill="#EAD2A8" ${sw}/><circle cx="33" cy="38" r="3" fill="${O}"/><circle cx="47" cy="38" r="3" fill="${O}"/><ellipse cx="40" cy="48" rx="6" ry="4" fill="#C9966A"/><path d="M34 56 Q40 60 46 56" fill="none" stroke="${O}" stroke-width="2.5" stroke-linecap="round"/></svg>`],
+   ['Hot potato',`<svg viewBox="0 0 80 80"><path d="M14 44 Q10 16 40 14 Q72 14 68 46 Q64 70 38 68 Q16 66 14 44z" fill="#B58A56" ${sw}/><circle cx="30" cy="34" r="2.5" fill="#8A6538"/><circle cx="50" cy="28" r="2.5" fill="#8A6538"/><circle cx="46" cy="50" r="2.5" fill="#8A6538"/><circle cx="26" cy="52" r="2.5" fill="#8A6538"/><g class="steam" fill="none" stroke="#C0443B" stroke-width="3" stroke-linecap="round"><path d="M28 12 q-5 -6 0 -10"/><path d="M42 10 q-5 -6 0 -10"/><path d="M56 12 q-5 -6 0 -10"/></g></svg>`],
+   ['Red umbrella',umb('#C0443B','#fff')],
+   ['Blue umbrella',umb('#3F6FB5','#fff')],
+   ['Yellow umbrella',umb('#E3B642','#fff')],
+   ['Rowboat',`<svg viewBox="0 0 80 80"><path d="M4 40 L76 40 Q70 70 40 70 Q10 70 4 40z" fill="#A8683A" ${sw}/><path d="M10 48 Q40 58 70 48" fill="none" stroke="#7B4A27" stroke-width="3"/><path d="M26 56 L66 14" stroke="${O}" stroke-width="7" stroke-linecap="round"/><path d="M26 56 L66 14" stroke="#D9A33B" stroke-width="3" stroke-linecap="round"/><ellipse cx="68" cy="12" rx="6" ry="9" transform="rotate(40 68 12)" fill="#D9A33B" ${sw}/></svg>`],
+   ['Union flag',`<svg viewBox="0 0 80 80"><rect x="6" y="18" width="68" height="44" fill="#2B4C9B" ${sw}/><path d="M6 18 L74 62 M74 18 L6 62" stroke="#fff" stroke-width="9"/><path d="M6 18 L74 62 M74 18 L6 62" stroke="#C0443B" stroke-width="3"/><path d="M40 18 V62 M6 40 H74" stroke="#fff" stroke-width="15"/><path d="M40 18 V62 M6 40 H74" stroke="#C0443B" stroke-width="8"/><rect x="6" y="18" width="68" height="44" fill="none" ${sw}/></svg>`],
+   ['Old TV',`<svg viewBox="0 0 80 80"><rect x="8" y="16" width="64" height="48" rx="5" fill="#3F6FB5" ${sw}/><rect x="14" y="22" width="40" height="36" rx="3" fill="#9AA0A8" ${sw}/><circle cx="63" cy="30" r="4" fill="#F1E5C8" ${sw}/><circle cx="63" cy="44" r="4" fill="#F1E5C8" ${sw}/><path d="M24 16 L16 4 M50 16 L58 4" stroke="${O}" stroke-width="3" stroke-linecap="round"/></svg>`],
+   ['Football',`<svg viewBox="0 0 80 80"><ellipse cx="40" cy="42" rx="34" ry="20" transform="rotate(-18 40 42)" fill="#9A5B2E" ${sw}/><path d="M24 54 L56 30 M34 38 l6 8 M42 33 l6 8 M26 46 l6 8" stroke="#F8EFD9" stroke-width="3" stroke-linecap="round"/></svg>`],
+   ['Pizza',`<svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="32" fill="#E8B84A" ${sw}/><circle cx="40" cy="40" r="26" fill="#D9552E"/><path d="M40 14 V66 M14 40 H66 M21 21 L59 59 M59 21 L21 59" stroke="#E8B84A" stroke-width="2"/><circle cx="30" cy="30" r="4" fill="#9A3E2C"/><circle cx="52" cy="32" r="4" fill="#9A3E2C"/><circle cx="48" cy="52" r="4" fill="#9A3E2C"/><circle cx="28" cy="50" r="4" fill="#9A3E2C"/></svg>`],
+   ['Chef whites',`<svg viewBox="0 0 80 80"><path d="M20 46 Q10 22 28 18 Q34 6 46 12 Q64 8 62 30 Q70 44 56 48 L56 60 L24 60z" fill="#fff" ${sw}/><path d="M24 54 H56" stroke="${O}" stroke-width="3"/><path d="M34 22 V50 M46 22 V50" stroke="#CFCFD6" stroke-width="2"/></svg>`],
+   ['Mrs. Whiskerson',`<svg viewBox="0 0 80 80"><path d="M18 24 L22 6 L34 18z M62 24 L58 6 L46 18z" fill="#E8833A" ${sw}/><ellipse cx="40" cy="42" rx="26" ry="24" fill="#E8833A" ${sw}/><ellipse cx="40" cy="52" rx="13" ry="10" fill="#F8EFD9"/><circle cx="30" cy="38" r="5" fill="#fff" ${sw}/><circle cx="50" cy="38" r="5" fill="#fff" ${sw}/><circle cx="30" cy="39" r="1.8" fill="${O}"/><circle cx="50" cy="39" r="1.8" fill="${O}"/><path d="M37 48 h6 l-3 4z" fill="#C0443B"/><path d="M8 46 l14 3 M8 54 l14 -2 M72 46 l-14 3 M72 54 l-14 -2" stroke="${O}" stroke-width="2"/></svg>`]
+  ];
+  const wall=document.createElement('section'); wall.className='wall';
+  wall.innerHTML=`<div class="head"><span class="tag">Collect them all</span><h2>The sticker wall</h2><p>Little things from the show that every friend would recognise. Hover to give one a poke.</p></div><div class="stickers">${STK.map(([n,svg],i)=>`<div class="stk" style="--r:${((i*37)%9)-4}deg;--d:${(i*.37).toFixed(2)}s"><div class="card">${svg}</div><small>${n}</small></div>`).join('')}</div>`;
+  document.querySelector('#home').appendChild(wall);
   const a = document.createElement('section'); a.id='about-strip';
   a.innerHTML = `<div class="wrap about">
     <figure class="polaroid"><img src="/images/shaswati-das.jpg" alt="Shaswati Das"></figure>
