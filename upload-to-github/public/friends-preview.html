@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Beyond the Talk - Guest lecture lessons, played as a game</title>
+<title>Beyond the Talk - Every guest lecture, turned into a level</title>
 <meta name="description" content="An interactive, game-style website that turns the key lessons from guest lectures into levels you can play, explore and collect.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -94,6 +94,7 @@ h1,h2,h3,.pix{font-family:var(--pix);font-weight:600;letter-spacing:.02em}
 .marquee h1{margin:0;font-size:clamp(2.2rem,7.4vw,5.4rem);line-height:.98;color:var(--cream);text-transform:uppercase;letter-spacing:.03em;text-shadow:5px 5px 0 var(--brick),9px 9px 0 rgba(0,0,0,.35)}
 .marquee h1 span{display:inline-block;animation:letterBob 3.2s steps(8) infinite}
 @keyframes letterBob{0%,88%,100%{transform:translateY(0)}94%{transform:translateY(-8px)}}
+.marquee .sub2{display:block;margin-top:8px;color:var(--cream);letter-spacing:.42em;font-size:.74rem;opacity:.8}
 .marquee p{margin:14px 0 0;font-family:var(--pix);letter-spacing:.3em;font-size:.86rem;text-transform:uppercase;color:var(--mustard)}
 .stagerow{position:relative;z-index:3;display:flex;align-items:flex-end;justify-content:center;gap:clamp(8px,3vw,48px);width:min(1180px,100%);margin-top:auto;padding-top:34px}
 .couchwrap{position:relative;width:min(700px,60vw);flex:0 0 auto;padding-top:46px}
@@ -468,7 +469,7 @@ footer b{font-family:var(--pix);color:var(--mustard);font-size:1.3rem;letter-spa
     <div class="marquee" role="banner">
       <span class="bulbs t"></span><span class="bulbs b"></span>
       <h1 id="bigTitle" aria-label="Beyond the Talk">Beyond the Talk</h1>
-      <p>An interactive game of guest-lecture lessons</p>
+      <p>Every guest lecture, turned into a level<span class="sub2">Play · Explore · Collect</span></p>
     </div>
 
     <div class="stagerow">
