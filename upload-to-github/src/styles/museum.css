@@ -474,7 +474,7 @@ main:focus {
   --sw: max(100vw, 177.78vh);
   --sh: max(100vh, 56.25vw);
 }
-/* Lettering mounted on the attic like cast bronze letters on a real museum: dark, heavy, lit from below. */
+/* Halo-lit lettering: dark cast letters stood off the stone with warm light spilling out behind them. */
 .ext-title__name,
 .ext-title__sub {
   position: absolute;
@@ -484,31 +484,52 @@ main:focus {
   margin: 0;
 }
 .ext-title__name {
-  top: 14.5%;
+  top: 14.4%;
+  padding: 0.14em 0.5em 0.12em 0.6em;
   font-family: var(--serif);
-  font-size: min(calc(var(--sh) * 0.052), 6.4vw);
-  font-weight: 700;
+  font-size: min(calc(var(--sh) * 0.05), 6.4vw);
+  font-variation-settings: 'opsz' 6;
+  font-weight: 800;
   line-height: 1;
-  letter-spacing: 0.14em;
-  padding-left: 0.14em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: #2a1d10;
-  background: linear-gradient(180deg, #4a3520 0%, #22170c 55%, #3a2914 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  filter: drop-shadow(0 0.04em 0 rgba(255, 236, 200, 0.55)) drop-shadow(0.03em 0.08em 0.06em rgba(30, 18, 6, 0.55));
+  color: #1a120a;
+  text-shadow:
+    0 0 0.05em rgba(255, 222, 150, 1),
+    0 0 0.16em rgba(255, 190, 100, 0.95),
+    0 0 0.4em rgba(255, 170, 80, 0.75),
+    0 0 0.9em rgba(255, 150, 60, 0.45);
+}
+/* A recessed stone panel behind the letters, so the halo has something darker to glow against. */
+.ext-title__name::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(180deg, rgba(78, 58, 36, 0.5), rgba(60, 44, 26, 0.38));
+  box-shadow: inset 0 0.08em 0.14em rgba(30, 20, 10, 0.6), inset 0 -0.04em 0.06em rgba(255, 236, 200, 0.35), 0 0.03em 0 rgba(255, 240, 210, 0.5);
+  pointer-events: none;
 }
 .ext-title__sub {
-  top: 24%;
-  padding-left: 0.5em;
+  top: 23.9%;
+  display: flex;
+  align-items: center;
+  gap: 1em;
   font-family: var(--sans);
-  font-size: min(calc(var(--sh) * 0.017), 3vw);
+  font-size: min(calc(var(--sh) * 0.018), 3vw);
   font-weight: 800;
-  letter-spacing: 0.5em;
+  letter-spacing: 0.42em;
   text-transform: uppercase;
-  color: #2e2114;
-  text-shadow: 0 0.08em 0 rgba(255, 236, 200, 0.5);
+  color: #24180c;
+  text-shadow: 0 0 0.3em rgba(255, 200, 120, 0.85), 0 0 0.8em rgba(255, 180, 90, 0.45);
+}
+.ext-title__sub::before,
+.ext-title__sub::after {
+  content: '';
+  width: 3.2em;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #b8873a 30%, #e7c579 50%, #b8873a 70%, transparent);
+  box-shadow: 0 0 6px rgba(255, 200, 120, 0.7);
 }
 .ext-guard {
   position: absolute;
