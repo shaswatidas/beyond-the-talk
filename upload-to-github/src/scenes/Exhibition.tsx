@@ -14,6 +14,13 @@ import { hrefs } from '../museum/routes';
  * One exhibition room, built from the exhibition data. The same structure serves every lecture;
  * the palette, artwork and installation make each room its own.
  */
+/** Each open room's photograph and where its central canvas sits in it (percent of the photo). */
+const ROOM_PHOTOS: Record<string, { src: string; canvas: { left: string; top: string; width: string; height: string } }> = {
+  launchlab: { src: '/museum/room-01.jpg', canvas: { left: '40.6%', top: '32.5%', width: '18.9%', height: '24.1%' } },
+  'ai-marketing-team': { src: '/museum/room-02.jpg', canvas: { left: '39.2%', top: '27.3%', width: '21.5%', height: '27.4%' } },
+};
+const roomPhoto = (id: string) => ROOM_PHOTOS[id] ?? ROOM_PHOTOS.launchlab;
+
 export function Exhibition({ id }: { id: string }) {
   const exhibition = findExhibition(id)!;
   const { state, dispatch } = useMuseum();
@@ -75,6 +82,17 @@ export function Exhibition({ id }: { id: string }) {
 
   return (
     <main id="main" className="room" style={style}>
+      {/* The room itself: a photographed gallery with the exhibition image hung in the central frame. */}
+      <div className="room__view" aria-hidden="true">
+        <div className="photo-stage">
+          <img className="photo-stage__img" src={roomPhoto(exhibition.id).src} alt="" decoding="async" fetchPriority="high" />
+          {session.coverImage && (
+            <span className="room__canvas" style={roomPhoto(exhibition.id).canvas}>
+              <img src={session.coverImage} alt="" decoding="async" />
+            </span>
+          )}
+        </div>
+      </div>
       <ReturnBar />
 
       {/* A. Exhibition introduction */}
@@ -105,14 +123,6 @@ export function Exhibition({ id }: { id: string }) {
             </div>
           </dl>
         </div>
-        {session.coverImage && (
-          <figure className="room__artwork">
-            <div className="room__artwork-frame">
-              <img src={session.coverImage} alt={`Exhibition artwork for ${exhibition.title}`} decoding="async" />
-            </div>
-            <figcaption>Exhibition image · topic photograph</figcaption>
-          </figure>
-        )}
       </header>
 
       <div className="room__body">

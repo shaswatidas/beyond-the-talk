@@ -17,22 +17,41 @@ import { hrefs } from '../museum/routes';
  */
 
 const WORLD_H = 900;
-const DOOR_START = 1650;
-const DOOR_GAP = 1050;
-const END_X = DOOR_START + DOOR_GAP * exhibitions.length + 150;
-const WORLD_W = END_X + 1000;
+const BAY = 1600; // each photographed bay is 16:9, shown 900 units tall
+const END_W = 1800; // the end wall photograph is 2:1
+const STEP = BAY - 220; // neighbouring photographs overlap and cross-fade by 220 units
 const GUIDE_SCREEN = 0.3;
-const FOREGROUND = 1.32;
 
-const doorX = (index: number) => DOOR_START + index * DOOR_GAP;
+/** Where things sit inside each photograph, as fractions of its width and height. Tuned to the images in public/museum. */
+export const PHOTO = {
+  doorArch: { x: 0.355, y: 0.22, w: 0.29, h: 0.58 },
+  frameCanvas: { x: 0.427, y: 0.318, w: 0.148, h: 0.362 },
+  floorY: 0.93,
+  endArches: [
+    { x: 0.075, y: 0.3, w: 0.105, h: 0.38 },
+    { x: 0.815, y: 0.3, w: 0.11, h: 0.38 },
+  ],
+  endCanvas: { x: 0.446, y: 0.363, w: 0.111, h: 0.212 },
+};
+
+// Layout: an introduction bay, then for each exhibition its doorway and a bay hung with its image, then the end wall.
+const doorX = (index: number) => STEP + index * 2 * STEP;
+const pictureX = (index: number) => doorX(index) + STEP;
+const END_X = STEP * (1 + 2 * exhibitions.length);
+const WORLD_W = END_X + END_W;
+
+const rect = (r: { x: number; y: number; w: number; h: number }, width: number) => ({
+  left: `${r.x * width}px`,
+  top: `${r.y * WORLD_H}px`,
+  width: `${r.w * width}px`,
+  height: `${r.h * WORLD_H}px`,
+});
 
 export function Corridor() {
   const { state, dispatch, calm } = useMuseum();
   const { speak, line } = useGuideVoice();
   const sectionRef = useRef<HTMLElement>(null);
   const wallRef = useRef<HTMLDivElement>(null);
-  const foreRef = useRef<HTMLDivElement>(null);
-  const floorRef = useRef<HTMLDivElement>(null);
   const phaseRef = useRef(0);
   const [size, setSize] = useState({ s: 1, vw: 1200, vh: 900 });
   const [walk, setWalk] = useState<{ moving: boolean; facing: 1 | -1 }>({ moving: false, facing: 1 });
@@ -94,13 +113,11 @@ export function Corridor() {
         }
         lastCam = cam;
         wallRef.current?.style.setProperty('transform', `translate3d(${-cam}px,0,0)`);
-        floorRef.current?.style.setProperty('background-position', `${-cam}px 0`);
-        foreRef.current?.style.setProperty('transform', `translate3d(${-cam * FOREGROUND}px,0,0)`);
         const guideX = cam + (size.vw / size.s) * GUIDE_SCREEN;
         let found: number | null = null;
         exhibitions.forEach((_, index) => {
-          const dx = doorX(index) + 150 - guideX;
-          if (dx > -220 && dx < 380) found = index;
+          const dx = doorX(index) + BAY / 2 - guideX;
+          if (dx > -420 && dx < 520) found = index;
         });
         if (found !== nearIndex) {
           nearIndex = found;
@@ -125,7 +142,7 @@ export function Corridor() {
   const focusDoor = (index: number) => {
     const section = sectionRef.current;
     if (!section) return;
-    const cam = doorX(index) + 130 - (size.vw / size.s) * 0.55;
+    const cam = doorX(index) + BAY / 2 - (size.vw / size.s) * 0.5;
     window.scrollTo({ top: section.offsetTop + Math.max(0, cam * size.s), behavior: calm ? 'auto' : 'smooth' });
   };
 
@@ -138,29 +155,25 @@ export function Corridor() {
       <section ref={sectionRef} className="corridor" style={{ height: `${distance + size.vh}px` }} aria-label="Gallery corridor. Scroll to walk; use Tab to move between entrances.">
         <div className="corridor__stage">
           <div className="corridor__world" style={{ width: `${WORLD_W}px`, height: `${WORLD_H}px`, transform: `scale(${size.s})` }}>
-            <div className="corridor__floor" ref={floorRef} aria-hidden="true" />
             <div className="corridor__wall" ref={wallRef}>
-              <div className="corridor__ceiling" aria-hidden="true">
-                {Array.from({ length: Math.ceil(WORLD_W / 350) }, (_, index) => (
-                  <span key={index} className="spot" style={{ left: `${index * 350 + 170}px` }} />
-                ))}
-              </div>
-
-              <div className="wall-text" style={{ left: '620px' }}>
-                <p className="wall-text__eyebrow">Gallery I</p>
-                <p className="wall-text__title">Guest Lectures</p>
-                <p className="wall-text__body">
-                  Each room off this corridor holds one conversation: what a speaker shared, what the curator took from it, and an
-                  installation to try for yourself.
-                </p>
-                <p className="wall-text__hint" aria-hidden="true">Scroll to walk the corridor</p>
+              <div className="bay" style={{ left: 0 }}>
+                <img className="bay__photo" src="/museum/corridor-frame.jpg" alt="" decoding="async" />
+                <div className="bay__canvas wall-text" style={rect(PHOTO.frameCanvas, BAY)}>
+                  <p className="wall-text__eyebrow">Gallery I</p>
+                  <p className="wall-text__title">Guest Lectures</p>
+                  <p className="wall-text__body">
+                    Each room off this corridor holds one conversation: what a speaker shared, what the curator took from it, and an
+                    installation to try for yourself.
+                  </p>
+                  <p className="wall-text__hint" aria-hidden="true">Scroll to walk</p>
+                </div>
               </div>
 
               {exhibitions.map((exhibition, index) => (
                 <Entrance
                   key={exhibition.id}
                   exhibition={exhibition}
-                  x={doorX(index)}
+                  index={index}
                   near={near === index}
                   visited={state.visited.includes(exhibition.id)}
                   completed={state.completed.includes(exhibition.id)}
@@ -170,17 +183,15 @@ export function Corridor() {
                 />
               ))}
 
-              <div className="end-wall" style={{ left: `${END_X}px` }}>
-                <p className="end-wall__sign">Continue</p>
-                <a className="end-door" href={hrefs.collection} onClick={remember}>
-                  <span className="end-door__opening" aria-hidden="true" />
+              <div className="bay bay--end" style={{ left: `${END_X}px`, width: `${END_W}px` }}>
+                <img className="bay__photo" src="/museum/corridor-end.jpg" alt="" decoding="async" />
+                <a className="end-door" style={rect(PHOTO.endArches[0], END_W)} href={hrefs.collection} onClick={remember}>
                   <span className="end-door__label">Your Collection</span>
                 </a>
-                <a className="end-door end-door--studio" href={hrefs.studio} onClick={remember}>
-                  <span className="end-door__opening" aria-hidden="true" />
+                <a className="end-door" style={rect(PHOTO.endArches[1], END_W)} href={hrefs.studio} onClick={remember}>
                   <span className="end-door__label">The Curator&apos;s Studio</span>
                 </a>
-                <a className="end-plan" href={hrefs.plan} onClick={remember}>
+                <a className="bay__canvas end-plan" style={rect(PHOTO.endCanvas, END_W)} href={hrefs.plan} onClick={remember}>
                   <span className="end-plan__drawing" aria-hidden="true" />
                   Floor plan
                 </a>
@@ -188,22 +199,10 @@ export function Corridor() {
             </div>
 
             {guide && state.prefs.guideVisible && (
-              <div className="corridor__guide" style={{ left: `${(size.vw / size.s) * GUIDE_SCREEN - 70}px` }}>
+              <div className="corridor__guide" style={{ left: `${(size.vw / size.s) * GUIDE_SCREEN - 70}px`, top: `${PHOTO.floorY * WORLD_H - 300}px` }}>
                 <GuideFigure guide={guide.id} state={guideState} phaseRef={phaseRef} facing={walk.facing} calm={calm} />
               </div>
             )}
-
-            <div className="corridor__fore" ref={foreRef} aria-hidden="true">
-              {Array.from({ length: Math.ceil((WORLD_W * FOREGROUND) / 1050) }, (_, index) => (
-                <span key={index} className="column" style={{ left: `${index * 1050 + 1220}px` }}>
-                  <span className="column__capital" />
-                  <span className="column__base" />
-                </span>
-              ))}
-              {exhibitions.map((exhibition, index) => (
-                <span key={exhibition.id} className="bench" style={{ left: `${doorX(index) * FOREGROUND - 420}px` }} />
-              ))}
-            </div>
           </div>
           {nearExhibition && (
             <div className="nearby" aria-hidden="true">
@@ -242,7 +241,7 @@ export function Corridor() {
 
 function Entrance({
   exhibition,
-  x,
+  index,
   near,
   visited,
   completed,
@@ -251,7 +250,7 @@ function Entrance({
   onEnter,
 }: {
   exhibition: Exhibition;
-  x: number;
+  index: number;
   near: boolean;
   visited: boolean;
   completed: boolean;
@@ -262,62 +261,55 @@ function Entrance({
   const open = exhibition.status === 'open';
   const status = completed ? 'Installation completed' : visited ? 'Visited' : open ? 'Not yet visited' : 'In preparation';
   const style = {
-    left: `${x}px`,
     ['--accent' as string]: exhibition.palette.accent,
     ['--room' as string]: exhibition.palette.wall,
     ['--deep' as string]: exhibition.palette.deep,
   };
   const cover = exhibition.session?.coverImage;
   return (
-    <div className={`entrance${near ? ' is-near' : ''}${open ? '' : ' entrance--closed'}`} style={style}>
-      <div className="entrance__painting" aria-hidden="true">
-        <span className="entrance__light" />
-        <span className="entrance__frame">{cover ? <img src={cover} alt="" decoding="async" /> : <span className="entrance__empty" />}</span>
-      </div>
-      <span className="entrance__col entrance__col--left" aria-hidden="true" />
-      <span className="entrance__col entrance__col--right" aria-hidden="true" />
-      <span className="entrance__lintel" aria-hidden="true" />
-      <p className="entrance__number" aria-hidden="true">{exhibition.number}</p>
-      <span className="entrance__pool" aria-hidden="true" />
-      <a className="entrance__door" href={hrefs.exhibition(exhibition.id)} onFocus={onFocus} onClick={onEnter} aria-describedby={`plaque-${exhibition.id}`}>
-        <span className="entrance__opening" aria-hidden="true">
-          <span className="proom">
-            <span className="proom__face proom__back">
-              {cover ? <span className="proom__painting"><img src={cover} alt="" decoding="async" /></span> : <span className="proom__painting proom__painting--empty" />}
+    <>
+      <div className={`bay entrance${near ? ' is-near' : ''}${open ? '' : ' entrance--closed'}`} style={{ left: `${doorX(index)}px`, ...style }}>
+        <img className="bay__photo" src="/museum/corridor-door.jpg" alt="" decoding="async" />
+        <a
+          className="entrance__door"
+          style={rect(PHOTO.doorArch, BAY)}
+          href={hrefs.exhibition(exhibition.id)}
+          onFocus={onFocus}
+          onClick={onEnter}
+          aria-describedby={`plaque-${exhibition.id}`}
+        >
+          <span className="entrance__glow" aria-hidden="true" />
+          {!open && <span className="entrance__rope" aria-hidden="true" />}
+          <span className="entrance__sign">
+            <span className="entrance__number">{exhibition.number}</span>
+            <span className="entrance__name">
+              <span className="visually-hidden">Exhibition {exhibition.number}: </span>
+              {exhibition.title}
             </span>
-            <span className="proom__face proom__left">
-              <span className="proom__frame" />
-              <span className="proom__frame" />
-            </span>
-            <span className="proom__face proom__right">
-              <span className="proom__frame" />
-              <span className="proom__frame" />
-            </span>
-            <span className="proom__face proom__ceiling" />
-            <span className="proom__face proom__floor" />
           </span>
-          {!open && <span className="entrance__drape" />}
-        </span>
-        <span className="entrance__sign">
-          <span className="visually-hidden">Exhibition {exhibition.number}: </span>
-          {exhibition.title}
-        </span>
-      </a>
-      <div className="entrance__plaque" id={`plaque-${exhibition.id}`}>
-        <p className="entrance__eyebrow">Exhibition {exhibition.number}{exhibition.organisation ? ` · ${exhibition.organisation}` : ''}</p>
-        <p className="entrance__title">{exhibition.title}</p>
-        {exhibition.speakerNames.length > 0 && <p className="entrance__speakers">{exhibition.speakerNames.join(', ')}</p>}
-        <p className="entrance__desc">{exhibition.teaser}</p>
-        <dl className="entrance__facts">
-          {open && (
-            <>
-              <div><dt>Time</dt><dd>About {exhibition.minutes} min</dd></div>
-              <div><dt>Points</dt><dd>{exhibition.game ? `${earned} of ${exhibition.game.max}` : 'None'}</dd></div>
-            </>
-          )}
-          <div><dt>Status</dt><dd>{status}</dd></div>
-        </dl>
+        </a>
+        <div className="entrance__plaque" id={`plaque-${exhibition.id}`}>
+          <p className="entrance__eyebrow">Exhibition {exhibition.number}{exhibition.organisation ? ` · ${exhibition.organisation}` : ''}</p>
+          <p className="entrance__title">{exhibition.title}</p>
+          {exhibition.speakerNames.length > 0 && <p className="entrance__speakers">{exhibition.speakerNames.join(', ')}</p>}
+          <p className="entrance__desc">{exhibition.teaser}</p>
+          <dl className="entrance__facts">
+            {open && (
+              <>
+                <div><dt>Time</dt><dd>About {exhibition.minutes} min</dd></div>
+                <div><dt>Points</dt><dd>{exhibition.game ? `${earned} of ${exhibition.game.max}` : 'None'}</dd></div>
+              </>
+            )}
+            <div><dt>Status</dt><dd>{status}</dd></div>
+          </dl>
+        </div>
       </div>
-    </div>
+      <div className="bay" style={{ left: `${pictureX(index)}px` }} aria-hidden="true">
+        <img className="bay__photo" src="/museum/corridor-frame.jpg" alt="" decoding="async" />
+        <div className="bay__canvas bay__painting" style={rect(PHOTO.frameCanvas, BAY)}>
+          {cover ? <img src={cover} alt="" decoding="async" /> : <span className="bay__blank">Exhibition {exhibition.number}<br />In preparation</span>}
+        </div>
+      </div>
+    </>
   );
 }

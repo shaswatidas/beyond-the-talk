@@ -1,5 +1,4 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { Facade } from '../components/Facade';
 import { exhibitions } from '../museum/exhibitions';
 import { guides } from '../museum/guides';
 import { useMuseum } from '../museum/MuseumProvider';
@@ -13,19 +12,12 @@ import { go, hrefs } from '../museum/routes';
 export function Exterior() {
   const { state, calm } = useMuseum();
   const [phase, setPhase] = useState<'idle' | 'opening' | 'travelling' | 'arriving'>('idle');
-  const [narrow, setNarrow] = useState(() => window.innerWidth / window.innerHeight < 0.9);
   const cameraRef = useRef<HTMLDivElement>(null);
-  const doorwayRef = useRef<SVGRectElement>(null);
+  const doorwayRef = useRef<HTMLSpanElement>(null);
   const timers = useRef<number[]>([]);
   const destination = state.guide ? hrefs.gallery : hrefs.reception;
   const returning = state.guide ? guides[state.guide] : null;
   const showing = exhibitions.filter((exhibition) => exhibition.status === 'open');
-
-  useEffect(() => {
-    const onResize = () => setNarrow(window.innerWidth / window.innerHeight < 0.9);
-    window.addEventListener('resize', onResize);
-    return () => window.removeEventListener('resize', onResize);
-  }, []);
 
   const arrive = useCallback(() => {
     timers.current.forEach((id) => window.clearTimeout(id));
@@ -68,19 +60,25 @@ export function Exterior() {
     <main className={`exterior is-${phase}`} id="main">
       <h1 className="visually-hidden">Beyond the Talk. A Museum of Learning. Conversations end. Curiosity continues.</h1>
       <div className="ext-camera" ref={cameraRef}>
-        <Facade
-          ref={doorwayRef}
-          banners={showing}
-          narrow={narrow}
-          enter={
-            <div className="ext-enter-wrap">
-              <button type="button" className="ext-enter" onClick={enter} disabled={phase !== 'idle'}>
-                <span className="ext-enter__small">{returning ? `${returning.name} is waiting` : 'Admission free'}</span>
-                <span className="ext-enter__label">Enter the Museum</span>
-              </button>
-            </div>
-          }
-        />
+        <div className="photo-stage">
+          <img className="photo-stage__img" src="/museum/facade.jpg" alt="" decoding="async" fetchPriority="high" />
+          <span className="ext-doorway" ref={doorwayRef} aria-hidden="true" />
+          <span className="ext-title__name" aria-hidden="true">Beyond the Talk</span>
+          <span className="ext-title__sub" aria-hidden="true">A Museum of Learning</span>
+          {showing.slice(0, 2).map((exhibition, index) => (
+            <span key={exhibition.id} className={`ext-banner ext-banner--${index + 1}`} aria-hidden="true">
+              <span className="ext-banner__num">{exhibition.number}</span>
+              <span className="ext-banner__text">Now showing · {exhibition.session?.navLabel ?? exhibition.organisation}</span>
+            </span>
+          ))}
+          <p className="ext-tagline" aria-hidden="true">Conversations end. Curiosity continues.</p>
+        </div>
+      </div>
+      <div className="ext-enter-wrap">
+        <button type="button" className="ext-enter" onClick={enter} disabled={phase !== 'idle'}>
+          <span className="ext-enter__small">{returning ? `${returning.name} is waiting` : 'Admission free'}</span>
+          <span className="ext-enter__label">Enter the Museum</span>
+        </button>
       </div>
 
       <nav className="ext-direct" aria-label="Skip the entrance">

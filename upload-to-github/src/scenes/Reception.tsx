@@ -45,16 +45,31 @@ export function Reception() {
 
   return (
     <main className="atrium" id="main">
-      <div className="atrium__ceiling" aria-hidden="true">
-        <div className="atrium__laylight" />
-        <div className="atrium__cornice" />
-      </div>
-      <div className="atrium__arch" aria-hidden="true">
-        <span className="atrium__pilaster atrium__pilaster--left" />
-        <span className="atrium__pilaster atrium__pilaster--right" />
-      </div>
-      <div className="atrium__wall">
-        <header className="atrium__head">
+      <section className="salon" aria-label="The Gallery of Guides">
+        <div className="photo-stage salon__stage">
+          <img className="photo-stage__img" src="/museum/reception.jpg" alt="" decoding="async" fetchPriority="high" />
+          {guideList.map((guide, index) => {
+            const isChosen = chosen === guide.id;
+            const emptied = isChosen && (stepping || Boolean(state.admittedOn) || issued);
+            return (
+              <div
+                key={guide.id}
+                className={`salon__canvas salon__canvas--${index + 1}${hovered === guide.id ? ' is-hovered' : ''}${chosen && !isChosen ? ' is-other' : ''}`}
+                style={{ ['--ground' as string]: guide.colours.ground, ['--ground-deep' as string]: guide.colours.groundDeep }}
+                onMouseEnter={() => setHovered(guide.id)}
+                onMouseLeave={() => setHovered(null)}
+                aria-hidden="true"
+              >
+                <div className="portrait__paint" />
+                <div className={`portrait__sitter${emptied ? ' is-gone' : ''}`}>
+                  <GuideFigure guide={guide.id} state={portraitState(guide.id)} calm={calm} shadow={false} />
+                </div>
+                {emptied && <p className="portrait__absent">{guide.name} is walking with you</p>}
+              </div>
+            );
+          })}
+        </div>
+        <header className="salon__head">
           <p className="eyebrow">Reception · The Gallery of Guides</p>
           <h1 className="atrium__title">Who will walk with you?</h1>
           <p className="atrium__lede">
@@ -62,30 +77,20 @@ export function Reception() {
             frame and stay with you for the rest of your visit.
           </p>
         </header>
+      </section>
 
+      <div className="atrium__wall">
+        <p className="portrait__tag">The guide figures are placeholders while the illustrated portraits are commissioned.</p>
         <ul className="portraits">
           {guideList.map((guide) => {
             const isChosen = chosen === guide.id;
-            const emptied = isChosen && (stepping || Boolean(state.admittedOn) || issued);
             return (
               <li
                 key={guide.id}
-                className={`portrait${isChosen ? ' is-chosen' : ''}${chosen && !isChosen ? ' is-other' : ''}${isChosen && stepping ? ' is-stepping' : ''}`}
-                style={{ ['--ground' as string]: guide.colours.ground, ['--ground-deep' as string]: guide.colours.groundDeep }}
+                className={`portrait${isChosen ? ' is-chosen' : ''}${chosen && !isChosen ? ' is-other' : ''}`}
                 onMouseEnter={() => setHovered(guide.id)}
                 onMouseLeave={() => setHovered(null)}
               >
-                <div className="portrait__lamp" aria-hidden="true" />
-                <div className="portrait__frame">
-                  <div className="portrait__canvas">
-                    <div className="portrait__paint" aria-hidden="true" />
-                    <div className={`portrait__sitter${emptied ? ' is-gone' : ''}`}>
-                      <GuideFigure guide={guide.id} state={portraitState(guide.id)} calm={calm} shadow={false} />
-                    </div>
-                    {emptied && <p className="portrait__absent">{guide.name} is walking with you</p>}
-                    <span className="portrait__tag">Placeholder figure · portrait in commission</span>
-                  </div>
-                </div>
                 <div className="plaque">
                   <p className="plaque__num">Guide {guide.number}</p>
                   <h2 className="plaque__name">
