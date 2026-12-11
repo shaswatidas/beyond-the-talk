@@ -86,10 +86,10 @@ export function Exterior() {
               <span className={`ext-guard__bubble ext-guard__bubble--${guard.side}`} aria-hidden="true">{guard.line}</span>
             </button>
           ))}
-          <p className="ext-tagline" aria-hidden="true">Conversations end. Curiosity continues.</p>
         </div>
       </div>
       <div className="ext-enter-wrap">
+        <p className="ext-tagline" aria-hidden="true">Conversations end. Curiosity continues.</p>
         <button type="button" className="ext-enter" onClick={enter} disabled={phase !== 'idle'}>
           <span className="ext-enter__small">{returning ? `${returning.name} is waiting` : 'Admission free'}</span>
           <span className="ext-enter__label">Enter the Museum</span>

@@ -472,23 +472,25 @@ main:focus {
 /* Sizes in units of the photo stage's width, so lettering stays fixed to the stone. */
 .exterior {
   --sw: max(100vw, 177.78vh);
+  --sh: max(100vh, 56.25vw);
 }
 /* Lettering mounted on the attic like cast bronze letters on a real museum: dark, heavy, lit from below. */
 .ext-title__name,
 .ext-title__sub {
   position: absolute;
   left: 50%;
-  transform: translateX(-50%);
+  transform: translate(-50%, -50%);
   white-space: nowrap;
   margin: 0;
 }
 .ext-title__name {
-  top: 11.4%;
+  top: 14.5%;
   font-family: var(--serif);
-  font-size: min(calc(var(--sw) * 0.036), 6.4vw);
+  font-size: min(calc(var(--sh) * 0.052), 6.4vw);
   font-weight: 700;
   line-height: 1;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.14em;
+  padding-left: 0.14em;
   text-transform: uppercase;
   color: #2a1d10;
   background: linear-gradient(180deg, #4a3520 0%, #22170c 55%, #3a2914 100%);
@@ -498,9 +500,10 @@ main:focus {
   filter: drop-shadow(0 0.04em 0 rgba(255, 236, 200, 0.55)) drop-shadow(0.03em 0.08em 0.06em rgba(30, 18, 6, 0.55));
 }
 .ext-title__sub {
-  top: 22.6%;
+  top: 24%;
+  padding-left: 0.5em;
   font-family: var(--sans);
-  font-size: calc(var(--sw) * 0.0105);
+  font-size: min(calc(var(--sh) * 0.017), 3vw);
   font-weight: 800;
   letter-spacing: 0.5em;
   text-transform: uppercase;
@@ -568,25 +571,25 @@ main:focus {
   transform: none;
 }
 .ext-tagline {
-  position: absolute;
-  left: 50%;
-  top: 72.5%;
-  transform: translateX(-50%);
-  margin: 0;
+  margin: 0 0 16px;
   white-space: nowrap;
+  text-align: center;
   font-family: var(--serif);
   font-style: italic;
-  font-size: calc(var(--sw) * 0.011);
-  letter-spacing: 0.14em;
+  font-size: clamp(14px, 1.5vw, 22px);
+  letter-spacing: 0.12em;
   color: #fbf0d8;
-  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.7);
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8);
 }
 .ext-enter-wrap {
   position: absolute;
   z-index: 4;
   left: 50%;
-  bottom: 64px;
+  bottom: 60px;
   transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 .ext-enter {
   display: flex;
