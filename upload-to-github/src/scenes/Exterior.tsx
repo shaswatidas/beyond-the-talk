@@ -68,8 +68,10 @@ export function Exterior() {
         <div className="photo-stage">
           <img className="photo-stage__img" src="/museum/facade.jpg" alt="" decoding="async" fetchPriority="high" />
           <span className="ext-doorway" ref={doorwayRef} aria-hidden="true" />
-          <span className="ext-title__name" aria-hidden="true">Beyond the Talk</span>
-          <span className="ext-title__sub" aria-hidden="true">A Museum of Learning</span>
+          <span className="ext-sign" aria-hidden="true">
+            <span className="ext-title__name">Beyond the Talk</span>
+            <span className="ext-title__sub">A Museum of Learning</span>
+          </span>
           {GUARDS.map((guard) => (
             <button
               key={guard.id}
