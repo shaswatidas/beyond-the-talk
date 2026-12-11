@@ -1,22 +1,32 @@
 import { describe, expect, it } from 'vitest';
-import { parseHash } from './router';
+import { parseHash } from '../museum/routes';
 import { createProgressStore } from './storage';
 import { sessions } from '../content/sessions';
 
 const ids = ['launchlab'];
 
 describe('hash routes', () => {
-  it('parses known routes', () => {
-    expect(parseHash('', ids)).toEqual({ name: 'home', section: 'top' });
-    expect(parseHash('#home', ids)).toEqual({ name: 'home', section: 'top' });
-    expect(parseHash('#sessions', ids)).toEqual({ name: 'home', section: 'sessions' });
-    expect(parseHash('#about', ids)).toEqual({ name: 'home', section: 'about' });
-    expect(parseHash('#session/launchlab', ids)).toEqual({ name: 'session', id: 'launchlab' });
-    expect(parseHash('#/session/LaunchLab/', ids)).toEqual({ name: 'session', id: 'launchlab' });
+  it('parses museum routes', () => {
+    expect(parseHash('', ids)).toEqual({ name: 'entrance' });
+    expect(parseHash('#entrance', ids)).toEqual({ name: 'entrance' });
+    expect(parseHash('#reception', ids)).toEqual({ name: 'reception' });
+    expect(parseHash('#gallery', ids)).toEqual({ name: 'gallery' });
+    expect(parseHash('#plan', ids)).toEqual({ name: 'plan' });
+    expect(parseHash('#collection', ids)).toEqual({ name: 'collection' });
+    expect(parseHash('#studio', ids)).toEqual({ name: 'studio' });
+    expect(parseHash('#exhibition/launchlab', ids)).toEqual({ name: 'exhibition', id: 'launchlab' });
+    expect(parseHash('#/exhibition/LaunchLab/', ids)).toEqual({ name: 'exhibition', id: 'launchlab' });
   });
 
-  it('treats unknown sessions as not found', () => {
-    expect(parseHash('#session/unknown', ids).name).toBe('notFound');
+  it('keeps links from the earlier journal working', () => {
+    expect(parseHash('#home', ids)).toEqual({ name: 'entrance' });
+    expect(parseHash('#sessions', ids)).toEqual({ name: 'gallery' });
+    expect(parseHash('#about', ids)).toEqual({ name: 'studio' });
+    expect(parseHash('#session/launchlab', ids)).toEqual({ name: 'exhibition', id: 'launchlab' });
+  });
+
+  it('treats unknown rooms as not found', () => {
+    expect(parseHash('#exhibition/unknown', ids).name).toBe('notFound');
     expect(parseHash('#something-else', ids).name).toBe('notFound');
   });
 });

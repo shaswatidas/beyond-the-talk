@@ -1,66 +1,68 @@
-# Beyond the Talk
+# Beyond the Talk · A Museum of Learning
 
-A guest speaker learning journal by Shaswati Das (ESSEC Business School, Singapore). Each session has its own tab, a short written takeaway, three learning points, a personal reflection, and one interactive challenge.
+*Conversations end. Curiosity continues.*
 
-Built with React, TypeScript, and Vite. No backend, no accounts, no cookies, no network calls. The only stored data is challenge progress, kept in the visitor's own browser (`localStorage`).
+A digital museum by Shaswati Das (MSc Marketing Management and Digital, ESSEC Business School, Singapore). Each guest lecture is an exhibition room, each important learning is an artefact, and a guide chosen at reception walks with the visitor through a scroll-driven gallery corridor.
+
+Built with React, TypeScript and Vite. No backend, no accounts, no cookies, no network calls. The visitor's guide, pass, points, artefacts and reflections are kept in their own browser (`localStorage`, key `btt:museum:v1`) and can be reset from the menu.
 
 ## Run it locally
 
-Requires Node.js 18 or newer (developed with Node.js 22 LTS).
+Requires Node.js 18 or newer.
 
 ```bash
 npm install        # once
 npm run dev        # development server at http://localhost:5173
-npm test           # challenge logic, routing, storage, and content checks
+npm test           # points, state, routing, storage and scoring checks
 npm run build      # type check and production build into dist/
 npm run preview    # serve the production build locally
 ```
 
-## Deploying (GitHub and Vercel)
+## Deploying
 
-The site is fully static. On Vercel, import the repository; it detects Vite automatically (build command `npm run build`, output directory `dist`). Any static host works.
+The site is fully static. On Vercel, import the repository with `upload-to-github` as the root directory; Vercel detects Vite (build `npm run build`, output `dist`). Routes use the address hash (`#entrance`, `#reception`, `#gallery`, `#exhibition/<id>`, `#plan`, `#collection`, `#studio`), so no rewrite rules are needed. Links from the earlier journal (`#session/<id>`, `#sessions`, `#about`) still lead to the matching room.
 
-Routes use the address hash (`#home`, `#sessions`, `#about`, `#session/launchlab`), so **no rewrite or fallback rules are needed** on any host. Unknown session links show a friendly "not found" view with a route back to the collection.
+## The visit
+
+1. **Entrance** (`src/scenes/Exterior.tsx`): the museum facade with carved signage. "Enter the Museum" opens the doors and moves through the portal; skippable, and a simple fade with reduced motion.
+2. **Reception** (`Reception.tsx`): three living portraits. The chosen guide steps out of the frame and the museum pass is issued.
+3. **Gallery corridor** (`Corridor.tsx`): normal page scrolling moves the view along a 2.5D corridor. The guide walks while you scroll, faces the direction of travel and stops when you stop. Entrances are real links, reachable by Tab, and a plain Directory follows the corridor.
+4. **Exhibition rooms** (`Exhibition.tsx`): introduction, contributors, the curator's note, the lecture in brief, learnings as artefact cases, the moment that stayed, beyond the exhibition, the installation, the artefact and the wall of perspectives.
+5. **Floor plan**, **Your Collection**, **The Curator's Studio**, and the **Museum pass** dialog.
 
 ## Project structure
 
 ```
-public/images/            Optimised portraits served to the browser
-assets-source/            Original photographs and slide text (kept locally only; excluded from Git)
-src/content/types.ts      Session, Speaker, LearningPoint, and activity types
-src/content/sessions.ts   The session collection (the only file most updates touch)
-src/content/launchlab-activity.ts   Challenge wording for the LaunchLab session
-src/activities/registry.tsx         Maps an activity type to its component
-src/activities/idea-to-launch/      The three-stage challenge (state machine, stages, preview)
-src/components/           Header with session tabs, footer, speakers, learning points
-src/pages/                Homepage and session view
-src/lib/                  Hash router and safe progress storage
-src/styles/global.css     Design tokens and all styles
+src/content/            Lecture content (sessions.ts) and slide decks: facts only
+src/museum/             Museum layer: exhibitions.ts, guides.ts, floorplan.ts, state.ts, routes.ts, providers
+src/scenes/             One file per space in the museum
+src/games/              Installations (LaunchWorkshop, Relay), shared scoring and result
+src/components/         Guide figure rig, companion, signage, pass, artefact drawings, slide viewer
+src/styles/museum.css   Design tokens and all styles
+docs/                   Guide artwork specification
 ```
 
-## Adding the next session
+## Adding the next exhibition
 
-1. **Portraits.** Crop each speaker photograph to a square face-and-shoulders image (about 280 by 280 pixels is plenty) and save it as `public/images/first-last.jpg`. Keep the original in `assets-source/`. If there is no photograph, use `image: null` and the site shows a designed initial tile instead.
-2. **Content.** Append an entry to the `sessions` array in `src/content/sessions.ts`, with a new `id` (used in the link, for example `#session/brand-strategy`) and the next `order` number. Fill in the title, labels, speakers, takeaway, learning points, and reflection. Use `date: null` until the date is confirmed; it is only displayed once set (format `YYYY-MM-DD`). Put anything maintainers should know in `sourceNotes`; it is never shown on the site.
-3. **Slides (optional).** Render the session's slides to 16:9 JPEG images in `public/slides/<session-id>/`, then describe them in a file like `src/content/launchlab-slides.ts` (image path, title, and the slide's text as its text alternative) and set `slides` on the session. Leave out slides with personal contact details or feedback-form QR codes. The viewer appears automatically before the activity, and an activity can link to specific slides (see `stageSlides` in `launchlab-activity.ts`).
-4. **Activity.** Set `activity` to a type the site already supports (today: `idea-to-launch`) with its own configuration file, modelled on `src/content/launchlab-activity.ts`. Give it its own `storageKey` (for example `beyond-the-talk:brand-strategy:idea-to-launch:v1`).
+1. **Content.** Add the session to `src/content/sessions.ts` exactly as before (speakers, summary, learning points, reflection, slides). Use `date: null` until it is confirmed.
+2. **Museum details.** Add an entry for its id in `museumDetails` in `src/museum/exhibitions.ts`: theme, minutes, palette, the installation (`game`), the artefact, `stayedWhy`, the perspective question and any connections that the content supports.
+3. **Installation.** Study the lecture first and choose a mechanic that fits what it teaches. Add a component in `src/games/`, a new `GameKind`, and render it in `Exhibition.tsx`. Score out of `max` (100 by default), always with a non-drag alternative. `useGame` handles start, points, replay and guide reactions; points only increase when a visitor beats their best score.
+4. **Artefact drawing and stamp.** Add a drawing for the artefact id in `src/components/Artefacts.tsx`.
+5. **Floor plan.** Rooms fill the three north gallery slots, then the East Wing (`src/museum/floorplan.ts`). Add slots there when the wing fills up.
 
-That is all a content-only session needs: the homepage collection, the session tab, the session route, the page layout, and a "Next session" link (shown only when a later session exists) are all generated from the data.
+The "next exhibition" room (`inPreparation` in `exhibitions.ts`) always takes the next number.
 
-## Registering a different kind of activity
+## Guides and artwork
 
-A genuinely new game needs code, not only data:
+The guides are rigged in `src/components/GuideFigure.tsx` with shoulder, elbow, hip, knee and ankle pivots, and states for idle, walk, point, wave, think, read and celebrate. **Their artwork is a labelled placeholder.** The brief for the illustrator and the layer format are in [`docs/guide artwork specification.md`](docs/guide%20artwork%20specification.md). Guide dialogue is plain text in `src/museum/guides.ts`.
 
-1. Create a folder in `src/activities/your-activity/` with its configuration type and component. Reuse `progressStore` from `src/lib/storage.ts` with a versioned, session-specific key, and validate saved data before using it (see `parseSavedState` in `idea-to-launch/state.ts`).
-2. Add the type to the `SessionActivity` union in `src/content/types.ts`, for example `| { type: 'campaign-match'; config: CampaignMatchConfig }`.
-3. Add a `case` for it in `src/activities/registry.tsx`.
-4. Use the new type in the session entry.
+## Placeholders still to fill
 
-## Design notes
-
-- Palette tokens live at the top of `global.css`. Contrast was measured: base gold (#A8874F, 2.9:1 on parchment) and sage (#788574, 3.4:1) are used only for rules and decoration; text uses darker variants (gold text #7A5F2F, 5.2:1; sage text #525C4F, 6.1:1).
-- Fonts (Libre Baskerville and Manrope) are self-hosted through Fontsource, with Georgia and system sans-serif fallbacks.
-- Motion is limited to short transitions and is disabled when the visitor prefers reduced motion.
+- Speaker biographies (none supplied, so each contributor plaque says so).
+- The LaunchLab lecture date (unconfirmed, shown as "To be confirmed").
+- "Beyond the exhibition" research, examples and open questions for each room.
+- Curator's Studio: approach to learning, creative philosophy, portfolio, LinkedIn and contact links, and the process notes that need her own evidence (no user testing has been done, so none is reported).
+- The Archive and the Unfinished Gallery are shown as "In preparation" and are not built yet.
 
 ## Source notes for the LaunchLab session
 

@@ -1,82 +1,94 @@
-import { useEffect, useRef } from 'react';
-import { findSession, sortedSessions } from './content/sessions';
-import { focusElement, hrefs, useRoute } from './lib/router';
-import type { Route } from './lib/router';
-import { Header } from './components/Header';
-import { Footer } from './components/Footer';
-import { HomePage } from './pages/HomePage';
-import { SessionPage } from './pages/SessionPage';
+import { useEffect, useRef, useState } from 'react';
+import { GuideCompanion } from './components/GuideCompanion';
+import { MuseumNav } from './components/MuseumNav';
+import { exhibitionIds } from './museum/exhibitions';
+import { GuideVoiceProvider } from './museum/GuideVoice';
+import { MuseumProvider, useMuseum } from './museum/MuseumProvider';
+import { hrefs, useRoute } from './museum/routes';
+import type { Route } from './museum/routes';
+import { Collection } from './scenes/Collection';
+import { Corridor } from './scenes/Corridor';
+import { Exhibition } from './scenes/Exhibition';
+import { Exterior } from './scenes/Exterior';
+import { FloorPlan } from './scenes/FloorPlan';
+import { Reception } from './scenes/Reception';
+import { Studio } from './scenes/Studio';
 
-const sessionIds = sortedSessions.map((session) => session.id);
-
-const sectionHeadings: Record<string, string> = {
-  sessions: 'sessions-title',
-  about: 'about-title',
-};
-
-function routeKey(route: Route): string {
-  if (route.name === 'home') return `home:${route.section}`;
-  if (route.name === 'session') return `session:${route.id}`;
-  return `notFound:${route.requested}`;
+function placeOf(route: Route): string {
+  return route.name === 'exhibition' ? `exhibition:${route.id}` : route.name;
 }
 
-export function App() {
-  const route = useRoute(sessionIds);
-  const firstRender = useRef(true);
-  const key = routeKey(route);
+const titles: Record<string, string> = {
+  entrance: 'Beyond the Talk · A Museum of Learning',
+  reception: 'Reception · Beyond the Talk',
+  gallery: 'Gallery I · Beyond the Talk',
+  plan: 'Floor plan · Beyond the Talk',
+  collection: 'Your Collection · Beyond the Talk',
+  studio: "The Curator's Studio · Beyond the Talk",
+  notFound: 'Room not found · Beyond the Talk',
+};
 
-  // On every navigation, bring the right place into view and move focus to its heading.
+function Museum() {
+  const route = useRoute(exhibitionIds);
+  const { state } = useMuseum();
+  const [passOpen, setPassOpen] = useState(false);
+  const [lastPlace, setLastPlace] = useState('entrance');
+  const place = placeOf(route);
+  const first = useRef(true);
+
   useEffect(() => {
-    const isFirst = firstRender.current;
-    firstRender.current = false;
-    if (route.name === 'home' && route.section !== 'top') {
-      focusElement(document.getElementById(sectionHeadings[route.section]));
+    if (route.name !== 'plan' && route.name !== 'notFound') setLastPlace(place);
+    document.title = route.name === 'exhibition' ? `Exhibition · ${route.id} · Beyond the Talk` : titles[route.name] ?? titles.entrance;
+    if (first.current) {
+      first.current = false;
       return;
     }
-    window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
-    if (!isFirst) focusElement(document.getElementById('page-title'), false);
-    document.title =
-      route.name === 'session'
-        ? `${findSession(route.id)?.title ?? 'Session'} · Beyond the Talk`
-        : route.name === 'notFound'
-          ? 'Session not found · Beyond the Talk'
-          : 'Beyond the Talk · A guest speaker learning journal by Shaswati Das';
-  }, [key]);
+    if (route.name !== 'gallery') window.scrollTo(0, 0);
+    document.getElementById('main')?.focus({ preventScroll: true });
+  }, [place]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  const skipToContent = (event: React.MouseEvent) => {
-    event.preventDefault();
-    focusElement(document.getElementById('main-content'));
-  };
-
-  const session = route.name === 'session' ? findSession(route.id) : undefined;
+  const withCompanion = route.name !== 'entrance' && route.name !== 'reception' && state.guide;
 
   return (
-    <>
-      <a className="skip-link" href="#main-content" onClick={skipToContent}>
+    <div className={`museum museum--${route.name}`}>
+      <a className="skip-link" href="#main">
         Skip to content
       </a>
-      <Header route={route} sessions={sortedSessions} />
-      <main id="main-content" tabIndex={-1}>
-        {route.name === 'home' && <HomePage sessions={sortedSessions} />}
-        {session && <SessionPage key={session.id} session={session} />}
-        {route.name === 'notFound' && <NotFound />}
-      </main>
-      <Footer />
-    </>
+      <MuseumNav place={route.name} passOpen={passOpen} setPassOpen={setPassOpen} />
+      {route.name === 'entrance' && <Exterior />}
+      {route.name === 'reception' && <Reception />}
+      {route.name === 'gallery' && <Corridor />}
+      {route.name === 'exhibition' && <Exhibition key={route.id} id={route.id} />}
+      {route.name === 'plan' && <FloorPlan here={lastPlace} />}
+      {route.name === 'collection' && <Collection />}
+      {route.name === 'studio' && <Studio />}
+      {route.name === 'notFound' && (
+        <main id="main" className="lost">
+          <p className="eyebrow">Wayfinding</p>
+          <h1>This room does not exist</h1>
+          <p>There is no room at “{route.requested}”. The floor plan will get you back on track.</p>
+          <p>
+            <a className="btn btn--primary" href={hrefs.plan}>Open the floor plan</a> <a className="btn btn--quiet" href={hrefs.entrance}>Back to the entrance</a>
+          </p>
+        </main>
+      )}
+      {route.name === 'reception' && state.guide && <GuideCompanion inScene />}
+      {withCompanion && <GuideCompanion inScene={route.name === 'gallery'} />}
+      {!state.guide && route.name !== 'entrance' && route.name !== 'reception' && (
+        <p className="no-guide">
+          You are exploring without a guide. <a href={hrefs.reception}>Choose one at reception</a>
+        </p>
+      )}
+    </div>
   );
 }
 
-function NotFound() {
+export function App() {
   return (
-    <section className="not-found container" aria-labelledby="page-title">
-      <p className="eyebrow">Page not found</p>
-      <h1 id="page-title" tabIndex={-1}>
-        This session is not in the journal yet.
-      </h1>
-      <p>The link may be mistyped, or the session may have moved.</p>
-      <a className="button button--primary" href={hrefs.sessions}>
-        See all sessions
-      </a>
-    </section>
+    <MuseumProvider>
+      <GuideVoiceProvider>
+        <Museum />
+      </GuideVoiceProvider>
+    </MuseumProvider>
   );
 }
