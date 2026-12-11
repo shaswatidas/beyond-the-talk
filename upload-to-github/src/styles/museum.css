@@ -473,61 +473,99 @@ main:focus {
 .exterior {
   --sw: max(100vw, 177.78vh);
 }
+/* Lettering mounted on the attic like cast bronze letters on a real museum: dark, heavy, lit from below. */
 .ext-title__name,
 .ext-title__sub {
   position: absolute;
   left: 50%;
   transform: translateX(-50%);
   white-space: nowrap;
-  color: #6f604a;
+  margin: 0;
 }
 .ext-title__name {
-  top: 10.6%;
+  top: 11.4%;
   font-family: var(--serif);
-  font-size: calc(var(--sw) * 0.03);
-  font-weight: 600;
-  letter-spacing: 0.42em;
+  font-size: min(calc(var(--sw) * 0.036), 6.4vw);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
-  text-shadow: 0 0.1em 0 rgba(255, 244, 220, 0.5), 0 -0.05em 0 rgba(40, 30, 18, 0.55);
-  opacity: 0.88;
-  mix-blend-mode: multiply;
+  color: #2a1d10;
+  background: linear-gradient(180deg, #4a3520 0%, #22170c 55%, #3a2914 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 0.04em 0 rgba(255, 236, 200, 0.55)) drop-shadow(0.03em 0.08em 0.06em rgba(30, 18, 6, 0.55));
 }
 .ext-title__sub {
-  top: 21.2%;
-  font-size: calc(var(--sw) * 0.0085);
+  top: 22.6%;
+  font-family: var(--sans);
+  font-size: calc(var(--sw) * 0.0105);
   font-weight: 800;
-  letter-spacing: 0.7em;
+  letter-spacing: 0.5em;
   text-transform: uppercase;
-  color: #5d4f3a;
-  opacity: 0.85;
-  mix-blend-mode: multiply;
+  color: #2e2114;
+  text-shadow: 0 0.08em 0 rgba(255, 236, 200, 0.5);
 }
-.ext-banner {
+.ext-guard {
   position: absolute;
-  top: 31%;
-  width: 4.8%;
-  height: 29%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding-top: 0.8%;
-  color: #f1dfc0;
-  opacity: 0.9;
+  z-index: 3;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  border-radius: 40% 40% 10% 10%;
 }
-.ext-banner--1 { left: 20.2%; }
-.ext-banner--2 { left: 75%; }
-.ext-banner__num {
+.ext-guard:focus-visible {
+  outline: 2px solid #f6e3b0;
+  outline-offset: 4px;
+}
+.ext-guard__bubble {
+  position: absolute;
+  bottom: calc(100% + 10px);
+  width: max-content;
+  max-width: 260px;
+  padding: 10px 14px;
+  background: rgba(250, 246, 236, 0.97);
+  border: 1px solid #b58a45;
+  box-shadow: 0 10px 24px -8px rgba(0, 0, 0, 0.6);
   font-family: var(--serif);
-  font-size: calc(var(--sw) * 0.017);
-  line-height: 1;
+  font-size: 16px;
+  line-height: 1.3;
+  text-align: left;
+  color: var(--charcoal);
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.3s var(--ease), transform 0.3s var(--ease);
+  pointer-events: none;
 }
-.ext-banner__text {
-  margin-top: 0.8em;
-  writing-mode: vertical-rl;
-  font-size: calc(var(--sw) * 0.0062);
-  font-weight: 800;
-  letter-spacing: 0.32em;
-  text-transform: uppercase;
+.ext-guard__bubble::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  width: 12px;
+  height: 12px;
+  background: inherit;
+  border: inherit;
+  border-top: 0;
+  border-left: 0;
+  transform: translateY(-6px) rotate(45deg);
+}
+.ext-guard__bubble--left {
+  right: 30%;
+}
+.ext-guard__bubble--left::after {
+  right: 18px;
+}
+.ext-guard__bubble--right {
+  left: 30%;
+}
+.ext-guard__bubble--right::after {
+  left: 18px;
+}
+.ext-guard.is-greeting .ext-guard__bubble {
+  opacity: 1;
+  transform: none;
 }
 .ext-tagline {
   position: absolute;
@@ -3315,6 +3353,30 @@ main:focus {
   }
   .directory {
     padding-left: var(--gutter);
+  }
+}
+
+/* Portrait screens: guards' greetings open towards the middle of the screen. */
+@media (max-aspect-ratio: 1/1) {
+  .ext-guard__bubble {
+    max-width: 200px;
+    font-size: 15px;
+  }
+  .ext-guard__bubble--left {
+    right: auto;
+    left: 30%;
+  }
+  .ext-guard__bubble--left::after {
+    right: auto;
+    left: 18px;
+  }
+  .ext-guard__bubble--right {
+    left: auto;
+    right: 30%;
+  }
+  .ext-guard__bubble--right::after {
+    left: auto;
+    right: 18px;
   }
 }
 

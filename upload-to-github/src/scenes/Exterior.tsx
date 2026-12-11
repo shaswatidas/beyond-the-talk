@@ -1,8 +1,13 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { exhibitions } from '../museum/exhibitions';
 import { guides } from '../museum/guides';
 import { useMuseum } from '../museum/MuseumProvider';
 import { go, hrefs } from '../museum/routes';
+
+/** The two guards standing in the facade photograph, as percentages of the photo, with what each says. */
+const GUARDS = [
+  { id: 'left', side: 'left', line: 'Good evening, and welcome to Beyond the Talk.', rect: { left: '40.5%', top: '57.5%', width: '2.8%', height: '12%' } },
+  { id: 'right', side: 'right', line: 'Welcome in. The galleries are open, take your time.', rect: { left: '56.3%', top: '57.5%', width: '2.8%', height: '12%' } },
+];
 
 /**
  * The first screen: the visitor stands at the foot of the museum steps at dusk.
@@ -17,7 +22,7 @@ export function Exterior() {
   const timers = useRef<number[]>([]);
   const destination = state.guide ? hrefs.gallery : hrefs.reception;
   const returning = state.guide ? guides[state.guide] : null;
-  const showing = exhibitions.filter((exhibition) => exhibition.status === 'open');
+  const [greeting, setGreeting] = useState<string | null>(null);
 
   const arrive = useCallback(() => {
     timers.current.forEach((id) => window.clearTimeout(id));
@@ -65,11 +70,21 @@ export function Exterior() {
           <span className="ext-doorway" ref={doorwayRef} aria-hidden="true" />
           <span className="ext-title__name" aria-hidden="true">Beyond the Talk</span>
           <span className="ext-title__sub" aria-hidden="true">A Museum of Learning</span>
-          {showing.slice(0, 2).map((exhibition, index) => (
-            <span key={exhibition.id} className={`ext-banner ext-banner--${index + 1}`} aria-hidden="true">
-              <span className="ext-banner__num">{exhibition.number}</span>
-              <span className="ext-banner__text">Now showing · {exhibition.session?.navLabel ?? exhibition.organisation}</span>
-            </span>
+          {GUARDS.map((guard) => (
+            <button
+              key={guard.id}
+              type="button"
+              className={`ext-guard${greeting === guard.id ? ' is-greeting' : ''}`}
+              style={guard.rect}
+              aria-label={`Museum guard. ${guard.line}`}
+              onMouseEnter={() => setGreeting(guard.id)}
+              onMouseLeave={() => setGreeting((current) => (current === guard.id ? null : current))}
+              onFocus={() => setGreeting(guard.id)}
+              onBlur={() => setGreeting((current) => (current === guard.id ? null : current))}
+              onClick={() => setGreeting(guard.id)}
+            >
+              <span className={`ext-guard__bubble ext-guard__bubble--${guard.side}`} aria-hidden="true">{guard.line}</span>
+            </button>
           ))}
           <p className="ext-tagline" aria-hidden="true">Conversations end. Curiosity continues.</p>
         </div>
