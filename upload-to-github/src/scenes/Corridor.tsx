@@ -141,8 +141,8 @@ export function Corridor() {
             <div className="corridor__floor" ref={floorRef} aria-hidden="true" />
             <div className="corridor__wall" ref={wallRef}>
               <div className="corridor__ceiling" aria-hidden="true">
-                {Array.from({ length: Math.ceil(WORLD_W / 700) }, (_, index) => (
-                  <span key={index} className="skylight" style={{ left: `${index * 700 + 180}px` }} />
+                {Array.from({ length: Math.ceil(WORLD_W / 350) }, (_, index) => (
+                  <span key={index} className="spot" style={{ left: `${index * 350 + 170}px` }} />
                 ))}
               </div>
 
@@ -195,7 +195,10 @@ export function Corridor() {
 
             <div className="corridor__fore" ref={foreRef} aria-hidden="true">
               {Array.from({ length: Math.ceil((WORLD_W * FOREGROUND) / 1050) }, (_, index) => (
-                <span key={index} className="column" style={{ left: `${index * 1050 + 700}px` }} />
+                <span key={index} className="column" style={{ left: `${index * 1050 + 1220}px` }}>
+                  <span className="column__capital" />
+                  <span className="column__base" />
+                </span>
               ))}
               {exhibitions.map((exhibition, index) => (
                 <span key={exhibition.id} className="bench" style={{ left: `${doorX(index) * FOREGROUND - 420}px` }} />
@@ -271,11 +274,28 @@ function Entrance({
         <span className="entrance__light" />
         <span className="entrance__frame">{cover ? <img src={cover} alt="" decoding="async" /> : <span className="entrance__empty" />}</span>
       </div>
+      <span className="entrance__col entrance__col--left" aria-hidden="true" />
+      <span className="entrance__col entrance__col--right" aria-hidden="true" />
+      <span className="entrance__lintel" aria-hidden="true" />
       <p className="entrance__number" aria-hidden="true">{exhibition.number}</p>
+      <span className="entrance__pool" aria-hidden="true" />
       <a className="entrance__door" href={hrefs.exhibition(exhibition.id)} onFocus={onFocus} onClick={onEnter} aria-describedby={`plaque-${exhibition.id}`}>
         <span className="entrance__opening" aria-hidden="true">
-          <span className="entrance__room" />
-          {cover && <img className="entrance__far" src={cover} alt="" decoding="async" />}
+          <span className="proom">
+            <span className="proom__face proom__back">
+              {cover ? <span className="proom__painting"><img src={cover} alt="" decoding="async" /></span> : <span className="proom__painting proom__painting--empty" />}
+            </span>
+            <span className="proom__face proom__left">
+              <span className="proom__frame" />
+              <span className="proom__frame" />
+            </span>
+            <span className="proom__face proom__right">
+              <span className="proom__frame" />
+              <span className="proom__frame" />
+            </span>
+            <span className="proom__face proom__ceiling" />
+            <span className="proom__face proom__floor" />
+          </span>
           {!open && <span className="entrance__drape" />}
         </span>
         <span className="entrance__sign">

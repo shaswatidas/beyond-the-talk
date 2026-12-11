@@ -45,7 +45,14 @@ export function Reception() {
 
   return (
     <main className="atrium" id="main">
-      <div className="atrium__skylight" aria-hidden="true" />
+      <div className="atrium__ceiling" aria-hidden="true">
+        <div className="atrium__laylight" />
+        <div className="atrium__cornice" />
+      </div>
+      <div className="atrium__arch" aria-hidden="true">
+        <span className="atrium__pilaster atrium__pilaster--left" />
+        <span className="atrium__pilaster atrium__pilaster--right" />
+      </div>
       <div className="atrium__wall">
         <header className="atrium__head">
           <p className="eyebrow">Reception · The Gallery of Guides</p>
@@ -68,7 +75,7 @@ export function Reception() {
                 onMouseEnter={() => setHovered(guide.id)}
                 onMouseLeave={() => setHovered(null)}
               >
-                <div className="portrait__wire" aria-hidden="true" />
+                <div className="portrait__lamp" aria-hidden="true" />
                 <div className="portrait__frame">
                   <div className="portrait__canvas">
                     <div className="portrait__paint" aria-hidden="true" />
