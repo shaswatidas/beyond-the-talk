@@ -72,6 +72,7 @@ export function Exterior() {
             <span className="ext-title__name">Beyond the Talk</span>
             <span className="ext-title__sub">A Museum of Learning</span>
           </span>
+          <span className="ext-inscription" aria-hidden="true">Conversations end. Curiosity continues.</span>
           {GUARDS.map((guard) => (
             <button
               key={guard.id}
@@ -91,7 +92,6 @@ export function Exterior() {
         </div>
       </div>
       <div className="ext-enter-wrap">
-        <p className="ext-tagline" aria-hidden="true">Conversations end. Curiosity continues.</p>
         <button type="button" className="ext-enter" onClick={enter} disabled={phase !== 'idle'}>
           <span className="ext-enter__small">{returning ? `${returning.name} is waiting` : 'Admission free'}</span>
           <span className="ext-enter__label">Enter the Museum</span>
