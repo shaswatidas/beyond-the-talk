@@ -72,7 +72,6 @@ export function Exterior() {
             <span className="ext-title__name">Beyond the Talk</span>
             <span className="ext-title__sub">A Museum of Learning</span>
           </span>
-          <span className="ext-inscription" aria-hidden="true">Conversations end. Curiosity continues.</span>
           {GUARDS.map((guard) => (
             <button
               key={guard.id}

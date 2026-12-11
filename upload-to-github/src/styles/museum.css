@@ -591,25 +591,6 @@ main:focus {
   opacity: 1;
   transform: none;
 }
-/* The tagline as a second, slimmer bronze band in the frieze, matching the sign above. */
-.ext-inscription {
-  position: absolute;
-  left: 50%;
-  top: 23.9%;
-  transform: translate(-50%, -50%);
-  padding: 0.28em 1.4em 0.32em;
-  white-space: nowrap;
-  font-family: var(--serif);
-  font-style: italic;
-  font-weight: 500;
-  font-size: min(calc(var(--sh) * 0.019), 3.4vw);
-  letter-spacing: 0.08em;
-  color: #ffe6b0;
-  text-shadow: 0 0 0.3em rgba(255, 190, 100, 0.75);
-  background: linear-gradient(180deg, #2c2016, #1b130c 60%, #241a11);
-  border: 0.06em solid #8a6a3a;
-  box-shadow: inset 0 0 0 0.14em #1b130c, inset 0 0 0 0.19em rgba(214, 170, 96, 0.5), 0 0.15em 0.4em rgba(30, 18, 6, 0.5), 0 0 1.4em rgba(255, 190, 110, 0.3);
-}
 .ext-enter-wrap {
   position: absolute;
   z-index: 4;
