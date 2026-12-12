@@ -320,27 +320,37 @@ function Contributor({ speaker, organisation }: { speaker: Speaker; organisation
   );
 }
 
+/** React 18's types predate the inert attribute; pass it through as a plain attribute. */
+const inertWhen = (on: boolean) => (on ? ({ inert: '' } as Record<string, string>) : {});
+
 function LearningCase({ number, title, summary, detail }: { number: number; title: string; summary: string; detail?: string[] }) {
   const [open, setOpen] = useState(false);
+  const hasDetail = Boolean(detail && detail.length > 0);
   return (
     <li className={`case${open ? ' is-open' : ''}`}>
-      <div className="case__glass">
-        <p className="case__num">Artefact {String(number).padStart(2, '0')}</p>
-        <h3 className="case__title">{title}</h3>
-        <p className="case__summary">{summary}</p>
-        {detail && detail.length > 0 && (
-          <>
-            <button type="button" className="case__toggle" aria-expanded={open} onClick={() => setOpen((value) => !value)}>
-              {open ? 'Close the case' : 'Open the case'}
+      <div className="case__card">
+        <div className="case__glass case__face case__face--front" aria-hidden={open || undefined} {...inertWhen(open)}>
+          <p className="case__num">Artefact {String(number).padStart(2, '0')}</p>
+          <h3 className="case__title">{title}</h3>
+          <p className="case__summary">{summary}</p>
+          {hasDetail && (
+            <button type="button" className="case__toggle" aria-expanded={open} onClick={() => setOpen(true)}>
+              Open the case
             </button>
-            {open && (
-              <div className="case__detail">
-                {detail.map((paragraph) => (
-                  <p key={paragraph.slice(0, 30)}>{paragraph}</p>
-                ))}
-              </div>
-            )}
-          </>
+          )}
+        </div>
+        {hasDetail && (
+          <div className="case__glass case__face case__face--back" aria-hidden={!open || undefined} {...inertWhen(!open)}>
+            <p className="case__num">Artefact {String(number).padStart(2, '0')} · the detail</p>
+            <div className="case__detail" tabIndex={0} role="region" aria-label="Artefact detail">
+              {detail!.map((paragraph) => (
+                <p key={paragraph.slice(0, 30)}>{paragraph}</p>
+              ))}
+            </div>
+            <button type="button" className="case__toggle" onClick={() => setOpen(false)}>
+              Close the case
+            </button>
+          </div>
         )}
       </div>
     </li>

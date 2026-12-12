@@ -3899,3 +3899,48 @@ html[data-calm='true'] .gstand__body, html[data-calm='true'] .stand:not(.is-flip
   .contributor__portrait--link { transition: none; }
   .contributor__portrait--link:hover { transform: none; }
 }
+
+/* Learning cases: opening a case flips the card to show the detail on its back, instead of growing taller. */
+.cases { align-items: stretch; }
+.case { perspective: 1400px; }
+.case__card {
+  position: relative;
+  display: grid;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.7s var(--ease);
+}
+.case.is-open .case__card { transform: rotateY(180deg); }
+.case__face {
+  grid-area: 1 / 1;
+  display: flex;
+  flex-direction: column;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  transition: visibility 0s linear 0.35s;
+}
+.case__face--back {
+  transform: rotateY(180deg);
+  background: linear-gradient(160deg, rgba(255, 252, 244, 0.97), rgba(247, 240, 226, 0.92));
+}
+.case:not(.is-open) .case__face--back,
+.case.is-open .case__face--front { visibility: hidden; }
+.case__face .case__toggle { margin-top: auto; align-self: flex-start; padding-top: 12px; }
+.case__face--back { max-height: 460px; }
+.case__face--back .case__detail {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding-right: 8px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--accent) transparent;
+  mask-image: linear-gradient(180deg, #000 calc(100% - 22px), transparent);
+  -webkit-mask-image: linear-gradient(180deg, #000 calc(100% - 22px), transparent);
+}
+.case__face--back .case__detail:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.case__face--back .case__detail p { font-size: 14px; line-height: 1.55; margin: 0 0 10px; }
+@media (prefers-reduced-motion: reduce) {
+  .case__card { transition: none; }
+  .case__face { transition: none; }
+}
+@media (max-width: 900px) { .cases { grid-template-columns: minmax(0, 1fr); } }
