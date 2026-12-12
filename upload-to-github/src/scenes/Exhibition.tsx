@@ -4,6 +4,7 @@ import type { Speaker } from '../content/types';
 import { LaunchWalk } from '../games/LaunchWalk';
 import { Relay } from '../games/Relay';
 import { Harbour } from '../games/Harbour';
+import { Studio } from '../games/Studio';
 import { exhibitions, findExhibition } from '../museum/exhibitions';
 import type { Exhibition as ExhibitionData } from '../museum/exhibitions';
 import { guides } from '../museum/guides';
@@ -33,6 +34,14 @@ const ROOM_PHOTOS: Record<string, { src: string; plates: { src: string; rect: Re
       { src: '/museum/plates/linkedin-buy.jpg', rect: { left: '17.7%', top: '41.7%', width: '8%', height: '26%' } },
       { src: '/museum/plates/linkedin-eco.jpg', rect: { left: '38.3%', top: '44.6%', width: '23.6%', height: '22.4%' } },
       { src: '/museum/plates/linkedin-ai.jpg', rect: { left: '74.3%', top: '41.6%', width: '7.9%', height: '26.1%' } },
+    ],
+  },
+  'cape-asean': {
+    src: '/museum/room-04.jpg',
+    plates: [
+      { src: '/museum/plates/cape-network.jpg', rect: { left: '21.2%', top: '36.2%', width: '7.7%', height: '22.6%' } },
+      { src: '/museum/plates/cape-scale.jpg', rect: { left: '38.3%', top: '35.8%', width: '23.2%', height: '23%' } },
+      { src: '/museum/plates/cape-career.jpg', rect: { left: '71.1%', top: '36.2%', width: '7.7%', height: '22.6%' } },
     ],
   },
   'ai-marketing-team': {
@@ -226,6 +235,7 @@ export function Exhibition({ id }: { id: string }) {
             {exhibition.game.kind === 'launch-workshop' && <LaunchWalk exhibition={exhibition} />}
             {exhibition.game.kind === 'relay' && <Relay exhibition={exhibition} />}
             {exhibition.game.kind === 'harbour' && <Harbour exhibition={exhibition} />}
+            {exhibition.game.kind === 'studio' && <Studio exhibition={exhibition} />}
           </section>
         )}
 

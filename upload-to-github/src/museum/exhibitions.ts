@@ -8,7 +8,7 @@ import type { Session } from '../content/types';
  * then an entry to `museumDetails` below, then a room slot in floorplan.ts.
  */
 
-export type GameKind = 'launch-workshop' | 'relay' | 'quiz' | 'harbour';
+export type GameKind = 'launch-workshop' | 'relay' | 'quiz' | 'harbour' | 'studio';
 
 export interface Artefact {
   id: string;
@@ -151,6 +151,36 @@ const museumDetails: Record<string, MuseumDetail> = {
       learning: 'Buyers choose from the brands they already know, so be useful and credible long before they start looking.',
       symbolism:
         'A lantern that stays lit in a harbour. Ships head for the lights they already know, and AI tools, like the buyers, recommend what they can find.',
+    },
+  },
+  'cape-asean': {
+    stayedWhy:
+      'One line, "Great ideas need scale to succeed", tied a talk about careers and a talk about creative platforms into a single idea.',
+    perspectiveQuestion: 'Where is the competition thin in your own field, and who in your network is already there?',
+    connections: [
+      {
+        to: 'linkedin-influence',
+        text: 'Exhibition 03 showed how brands become known to buyers. This room asks the same of a career: who knows you, and where?',
+      },
+    ],
+    theme: 'Move early, go where it is thin, and scale what works.',
+    minutes: 8,
+    palette: { accent: '#B5532C', wall: '#EFE8DD', deep: '#3A1F14', ink: '#2A150C' },
+    game: {
+      id: 'cape-asean',
+      kind: 'studio',
+      title: 'The Scale-Up Studio',
+      objective: 'Fill in a ten-word crossword built from the speaker\'s slides.',
+      max: 100,
+      rationale:
+        'The talk mixed a platform workflow, a set of numbers and career advice. A different action for each keeps all three in mind.',
+    },
+    artefact: {
+      id: 'fan-of-versions',
+      name: 'The Fan of Versions',
+      learning: 'Build an idea once, then adapt it for every channel and market. A career grows the same way: be in the right place and bring your network along.',
+      symbolism:
+        'A fan of cards, each a different version of one idea. Nothing is rebuilt from scratch; it is adapted to where it is going.',
     },
   },
 };

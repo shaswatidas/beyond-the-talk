@@ -5,6 +5,7 @@ import { nickGohSlides } from './nick-goh-slides';
 import { nickGohFlashcards } from './nick-goh-flashcards';
 import { linkedInQuiz } from './linkedin-quiz';
 import { linkedInSlides } from './linkedin-slides';
+import { capeSlides } from './cape-slides';
 
 /**
  * The session collection. Add a new real session by appending an entry here.
@@ -301,11 +302,113 @@ export const sessions: Session[] = [
     sourceNotes: [
       'Source presentation: "LinkedIn_AI Building Campaigns_13 Nov.pdf" (63 slides), titled "Connect & Influence Through LinkedIn". The session date of 13 November 2026 was supplied by Shaswati Das.',
       'Speaker name, role and organisation are taken from slide 1 of the deck. The portrait was supplied by Shaswati Das. No further biography is shown because none was supplied; the LinkedIn link is the one supplied.',
-      'Figures are quoted from the slides as presented (including the slide sources). Slide footers mark the deck "Proprietary and confidential"; Shaswati Das confirmed she has permission to use the deck in full, so the slides and PDF are published here.',
+      'Figures are quoted from the slides as presented (including the slide sources). Slide footers mark the deck "Proprietary and confidential"; Shaswati Das confirmed permission to use the deck in full, so the slides and PDF are published here.',
       'The notes in "My notes" and the learnings come from Shaswati\'s handwritten notes and the slide text.',
     ],
     slides: linkedInSlides,
     activity: { type: 'quiz', config: linkedInQuiz },
+  },
+  {
+    id: 'cape-asean',
+    order: 4,
+    navLabel: 'Cape',
+    title: 'Careers and campaigns for 2027',
+    collectionContext: 'Cape · Careers in Asia and creative at scale',
+    topicLabel: 'What we are seeing in 2026 and what is coming in 2027: building a career in Asia, and scaling creative work',
+    coverImage: null,
+    date: '2026-11-20',
+    speakerContext: 'Cape',
+    speakers: [
+      {
+        name: 'Vitaliy Nechaev',
+        image: '/images/vitaliy-nechaev.jpg',
+        initials: 'VN',
+        imagePosition: '50% 25%',
+        linkedin: 'https://www.linkedin.com/in/vitaliyvostokvr/',
+        role: 'Head of ASEAN, Cape',
+      },
+    ],
+    summary: {
+      heading: 'The session in brief',
+      headingAccent: 'in brief',
+      intro:
+        'Mr. Vitaliy Nechaev, Head of ASEAN at Cape, spoke about two things: how to build a career in Asia, and how Cape helps teams scale their creative work.',
+      parts: [
+        {
+          title: 'A career is a run of moves.',
+          text: 'His slides said it plainly: new market rules arrive every 10 years, and 5 years can mean 5 jobs and 5 times the salary. He showed what it takes to stay in Singapore, with the table on his slide giving the monthly salary needed at age 25 as 7,010 SGD for 10 points and 11,014 SGD for 20 points. His point was that when you are young, you need to be in Asia.',
+        },
+        {
+          title: 'Build where the crowd is not.',
+          text: 'He asked what happens if you start your own business, and mapped one deal: first contact in June 2027, a 100,000$ purchase order in January 2028, an invoice in March 2028 and the money in June 2028. His advice was to go where competition is thin, not where the crowd already is, and to remember that your network is the only asset that follows you from job to job.',
+        },
+        {
+          title: 'Great ideas need scale.',
+          text: 'The second half introduced Cape: one platform to plan a campaign, create interactive templates, hyper-personalise an offer, publish to Meta, TikTok, Google and Twitter X, and monitor results with A/B testing. His slides claim 70 percent less manual work in ad production and a 30 percent improvement in ad performance through stronger creative focus.',
+        },
+      ],
+      calloutLabel: 'The idea that stuck',
+      closing: 'Great ideas need scale to succeed. Go where competition is thin, and keep your network close.',
+    },
+    previewSummary:
+      'How to build a career in Asia, why to go where competition is thin, and how one platform helps teams scale their creative work.',
+    takeaway: 'Great ideas need scale to succeed.',
+    activityInvitation: 'Light three lamps in the studio: put the steps in order, match the numbers and choose the best moves.',
+    activityCta: 'Play The Scale-Up Studio',
+    activityLabel: 'Three-station game',
+    learningPoints: [
+      {
+        title: 'Careers move faster than they used to.',
+        summary:
+          'New market rules arrive every 10 years, and 5 years can mean 5 jobs and 5 times the salary. A career is better seen as a run of moves than one long climb.',
+        detail: [
+          'The slide showed two logos with growing dollar signs to make the point about salary over five years.',
+          'A later slide set a projection of 1.0 mln$ against a real number of 11.5 mln$, next to the book Never Eat Alone.',
+        ],
+      },
+      {
+        title: 'When you are young, be in Asia.',
+        summary:
+          'The slides asked what your chances are to stay in Singapore. The table gives the monthly salary needed at age 25 in professional services as 7,010 SGD for 10 points and 11,014 SGD for 20 points.',
+        detail: [
+          'The same message, "When you are young, you need to be in Asia", appeared over pictures of Asian cities.',
+        ],
+      },
+      {
+        title: 'Go where competition is thin.',
+        summary:
+          'Not where the crowd already is. For someone starting their own business, he mapped one deal: first contact in June 2027, a 100,000$ purchase order in January 2028, an invoice in March 2028 and the money in June 2028.',
+        detail: ['That is about a year from first contact to money received, which sets realistic expectations for a first deal.'],
+      },
+      {
+        title: 'Your network is the asset that comes with you.',
+        summary:
+          'It is the only asset that follows you from job to job. His slides asked how many coffee meetings, how many dinners and how many flights it takes, and pointed to the book Never Eat Alone: one relationship at a time.',
+        detail: [],
+      },
+      {
+        title: 'Great ideas need scale.',
+        summary:
+          'Cape puts a campaign on one platform: plan it, create interactive templates, hyper-personalise the offer, publish everywhere and monitor the results with A/B testing.',
+        detail: [
+          'The slides claim 70 percent less manual work in ad production and a 30 percent improvement in ad performance through stronger creative focus.',
+          'Feed-powered creative keeps ads current as live data changes, and creative versioning tailors offers, refreshes product details, adapts brand themes and localises for any market.',
+        ],
+      },
+    ],
+    reflection: [
+      'These are my notes from the talk. The line I keep coming back to is "Great ideas need scale to succeed." The first half was about scaling a career and the second half about scaling creative work, and the two read to me as one idea.',
+      'On careers, I want to remember that the market changes its rules every 10 years, so a career is more likely a run of moves than one long climb. Being in Asia while young, and going where competition is thin, were the two moves he stressed.',
+      'On relationships, his slides asked how many coffee meetings, dinners and flights, and pointed to Never Eat Alone. My takeaway is that a network is built in person, one relationship at a time, and it is the one asset that comes with me to the next job.',
+      'On the Cape side, what stands out is the flow from planning to monitoring in one place, and the idea that automating repetitive production frees time for creative quality.',
+    ],
+    sourceNotes: [
+      'Source presentation: "Cape_ESSEC MMD.pdf" (30 slides), titled "What we\'re seeing in 2026 and what is coming in 2027". Several slides carry the label "ESSEC 2026 Speech".',
+      'Speaker name and role (Head of ASEAN, Cape) are from slide 1. The portrait and LinkedIn link were supplied by Shaswati Das. No further biography is shown.',
+      'The lecture took place on 20 November 2026, as supplied by Shaswati Das.',
+      'Shaswati Das had no notes of their own for this session, so the takeaways and "My notes" were drafted from the slides alone, in the first person, and every point comes from the slide text. Many slides are pictures with little text; only what the text says is used.',
+    ],
+    slides: capeSlides,
   },
 ];
 
