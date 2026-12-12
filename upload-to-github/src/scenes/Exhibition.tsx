@@ -152,9 +152,9 @@ export function Exhibition({ id }: { id: string }) {
           </ul>
         </section>
 
-        {/* C. The curator's note */}
+        {/* C. My notes */}
         <section className="room__section curator-note" aria-labelledby="curator-note">
-          <SectionHead id="curator-note" letter="C" title="The curator's note" />
+          <SectionHead id="curator-note" letter="C" title="My notes" />
           <p className="tag tag--curator">In Shaswati&apos;s words</p>
           {session.reflection.map((paragraph) => (
             <p key={paragraph.slice(0, 24)} className="curator-note__text">
