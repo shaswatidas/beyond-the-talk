@@ -397,7 +397,7 @@ export const sessions: Session[] = [
       },
     ],
     reflection: [
-      'These are my notes from the talk, kept close to what was on the slides. The line I keep coming back to is "Great ideas need scale to succeed." The first half was about scaling a career and the second half about scaling creative work, and the two read to me as one idea.',
+      'These are my notes from the talk. The line I keep coming back to is "Great ideas need scale to succeed." The first half was about scaling a career and the second half about scaling creative work, and the two read to me as one idea.',
       'On careers, I want to remember that the market changes its rules every 10 years, so a career is more likely a run of moves than one long climb. Being in Asia while young, and going where competition is thin, were the two moves he stressed.',
       'On relationships, his slides asked how many coffee meetings, dinners and flights, and pointed to Never Eat Alone. My takeaway is that a network is built in person, one relationship at a time, and it is the one asset that comes with me to the next job.',
       'On the Cape side, what stands out is the flow from planning to monitoring in one place, and the idea that automating repetitive production frees time for creative quality.',
