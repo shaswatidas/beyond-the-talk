@@ -3793,7 +3793,7 @@ html[data-calm='true'] .gstand__body, html[data-calm='true'] .stand:not(.is-flip
 .bga__elbow, .bgl__knee, .bg__head, .bg__upper, .bg__bob { transition: transform 0.5s var(--ease); }
 .bga--sl { transform: rotateZ(5deg); }
 .bga--sr { transform: rotateZ(-5deg); }
-.bga__elbow { transform: rotateX(-10deg); }
+.bga__elbow { transform: rotateX(10deg); }
 /* Idle: a slow breath and a glance */
 .bg--idle .bg__upper { animation: bg-breathe 4.2s ease-in-out infinite; }
 .bg--idle .bg__head { animation: bg-glance 7s ease-in-out infinite; }
@@ -3807,12 +3807,12 @@ html[data-calm='true'] .gstand__body, html[data-calm='true'] .stand:not(.is-flip
 .bg--walk .bgl--b .bgl__knee { animation: bg-shin var(--dur) ease-in-out infinite; animation-delay: calc(var(--dur) / -2); }
 .bg--walk .bga--sl { animation: bg-arm var(--dur) ease-in-out infinite; }
 .bg--walk .bga--sr { animation: bg-arm var(--dur) ease-in-out infinite; animation-delay: calc(var(--dur) / -2); }
-.bg--walk .bga__elbow { transform: rotateX(-34deg); }
+.bg--walk .bga__elbow { transform: rotateX(30deg); }
 .bg--walk .bg__upper { animation: bg-twist var(--dur) ease-in-out infinite; }
 .bg--walk .bg__head { animation: bg-counter var(--dur) ease-in-out infinite; }
 @keyframes bg-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
 @keyframes bg-thigh { 0%, 100% { transform: rotateX(calc(var(--dir) * -34deg)); } 50% { transform: rotateX(calc(var(--dir) * 34deg)); } }
-@keyframes bg-shin { 0%, 50% { transform: rotateX(0deg); } 75% { transform: rotateX(calc(var(--dir) * 62deg)); } 100% { transform: rotateX(0deg); } }
+@keyframes bg-shin { 0% { transform: rotateX(-4deg); } 28% { transform: rotateX(calc(var(--dir) * -64deg)); } 55% { transform: rotateX(-6deg); } 100% { transform: rotateX(-2deg); } }
 @keyframes bg-arm { 0%, 100% { transform: rotateX(calc(var(--dir) * 30deg)); } 50% { transform: rotateX(calc(var(--dir) * -30deg)); } }
 @keyframes bg-twist { 0%, 100% { transform: rotateY(-4deg); } 50% { transform: rotateY(4deg); } }
 @keyframes bg-counter { 0%, 100% { transform: rotateY(2deg); } 50% { transform: rotateY(-2deg); } }
@@ -3822,16 +3822,16 @@ html[data-calm='true'] .gstand__body, html[data-calm='true'] .stand:not(.is-flip
 @keyframes bg-wave { 0%, 100% { transform: rotateZ(-22deg); } 50% { transform: rotateZ(26deg); } }
 .bg--wave .bg__head { transform: rotateZ(-4deg); }
 /* Point: the screen-right arm extends forward */
-.bg--point .bga--sr { transform: rotateX(calc(var(--dir) * -88deg)) rotateZ(-8deg); }
+.bg--point .bga--sr { transform: rotateX(88deg) rotateZ(-8deg); }
 .bg--point .bga--sr .bga__elbow { transform: rotateX(0deg); }
 /* Think: a hand to the chin */
-.bg--think .bga--sr { transform: rotateX(calc(var(--dir) * -52deg)); }
-.bg--think .bga--sr .bga__elbow { transform: rotateX(calc(var(--dir) * -118deg)); }
-.bg--think .bg__head { transform: rotateX(6deg) rotateZ(4deg); }
+.bg--think .bga--sr { transform: rotateX(52deg); }
+.bg--think .bga--sr .bga__elbow { transform: rotateX(118deg); }
+.bg--think .bg__head { transform: rotateX(-6deg) rotateZ(4deg); }
 /* Read: both arms forward holding something */
-.bg--read .bga--sl, .bg--read .bga--sr { transform: rotateX(calc(var(--dir) * -52deg)); }
-.bg--read .bga__elbow { transform: rotateX(calc(var(--dir) * -62deg)); }
-.bg--read .bg__head { transform: rotateX(14deg); }
+.bg--read .bga--sl, .bg--read .bga--sr { transform: rotateX(52deg); }
+.bg--read .bga__elbow { transform: rotateX(62deg); }
+.bg--read .bg__head { transform: rotateX(-14deg); }
 /* Celebrate: a hop with both arms up */
 .bg--celebrate .bg__bob { animation: bg-hop 0.6s ease-in-out infinite; }
 .bg--celebrate .bga--sl { transform: rotateZ(158deg); }
