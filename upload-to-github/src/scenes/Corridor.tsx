@@ -17,6 +17,11 @@ import { hrefs } from '../museum/routes';
  */
 
 const WORLD_H = 900;
+/** Painted artwork hung in the frame beside each doorway, made from the same scenes as the exhibition rooms. */
+const CORRIDOR_PAINTINGS: Record<string, string> = {
+  launchlab: '/museum/plates/corridor-launchlab.jpg',
+  'ai-marketing-team': '/museum/plates/corridor-marketing.jpg',
+};
 const BAY = 1600; // each photographed bay is 16:9, shown 900 units tall
 const END_W = 1800; // the end wall photograph is 2:1
 const STEP = BAY - 220; // neighbouring photographs overlap and cross-fade by 220 units
@@ -255,6 +260,16 @@ export function Corridor() {
                 <GuideFigure guide={guide.id} state={guideState} facing={walk.facing} calm={calm} height={190} />
               </div>
             )}
+            {guide && state.prefs.guideVisible && nearExhibition && nearExhibition.status === 'open' && (
+              <p
+                className="corridor__bubble"
+                role="status"
+                style={{ left: `${(size.vw / size.s) * GUIDE_SCREEN + 70}px`, top: `${PHOTO.floorY * WORLD_H - 250}px` }}
+              >
+                <strong>{guide.name}</strong>
+                Click the archway to enter the gallery.
+              </p>
+            )}
           </div>
           {nearExhibition && (
             <div className="nearby" aria-hidden="true">
@@ -317,7 +332,7 @@ function Entrance({
     ['--room' as string]: exhibition.palette.wall,
     ['--deep' as string]: exhibition.palette.deep,
   };
-  const cover = exhibition.session?.coverImage;
+  const cover = CORRIDOR_PAINTINGS[exhibition.id] ?? exhibition.session?.coverImage;
   return (
     <>
       <div className={`bay entrance${near ? ' is-near' : ''}${open ? '' : ' entrance--closed'}`} style={{ left: `${doorX(index)}px`, ...style }}>

@@ -4177,3 +4177,10 @@ html[data-calm='true'] .gstand__body, html[data-calm='true'] .stand:not(.is-flip
 .lw__taskpick { font-size: 13px; font-weight: 700; text-align: right; }
 .is-right .lw__taskpick { color: #2d6a27; } .is-wrong .lw__taskpick { color: #8d3329; } .is-now .lw__taskpick { color: #792f3d; }
 @media (max-width: 640px) { .lw__tasklist li { grid-template-columns: 28px 1fr; } .lw__taskpick { grid-column: 2; text-align: left; } }
+
+/* The guide invites the visitor in when standing at an entrance. */
+.corridor__bubble { position: absolute; z-index: 4; margin: 0; max-width: 230px; padding: 10px 14px; border-radius: 14px; background: #faf8f3; border: 2px solid #792f3d; color: #262724; font: 600 15px/1.4 'Manrope', sans-serif; box-shadow: 0 8px 20px rgba(38,39,36,.3); animation: bubble-in .35s ease both; }
+.corridor__bubble::after { content: ''; position: absolute; left: -9px; bottom: 16px; width: 14px; height: 14px; background: #faf8f3; border-left: 2px solid #792f3d; border-bottom: 2px solid #792f3d; transform: rotate(45deg); }
+.corridor__bubble strong { display: block; margin-bottom: 2px; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: #792f3d; }
+@keyframes bubble-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .corridor__bubble { animation: none; } }
