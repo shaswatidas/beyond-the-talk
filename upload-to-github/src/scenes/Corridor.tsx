@@ -36,7 +36,16 @@ export const PHOTO = {
     { x: 0.075, y: 0.3, w: 0.105, h: 0.38 },
     { x: 0.815, y: 0.3, w: 0.11, h: 0.38 },
   ],
-  endCanvas: { x: 0.446, y: 0.363, w: 0.111, h: 0.212 },
+  /** The seven frames on the end wall, each hung with a painting from one of the two sessions. Fractions of the photograph. */
+  endFrames: [
+    { src: 'launchlab-right', x: 0.2405, y: 0.386, w: 0.0365, h: 0.094 },
+    { src: 'launchlab-centre', x: 0.2345, y: 0.522, w: 0.0485, h: 0.082 },
+    { src: 'launchlab-left', x: 0.3135, y: 0.424, w: 0.066, h: 0.134 },
+    { src: 'marketing-centre', x: 0.4435, y: 0.376, w: 0.115, h: 0.192 },
+    { src: 'marketing-left', x: 0.6215, y: 0.424, w: 0.065, h: 0.134 },
+    { src: 'corridor-marketing', x: 0.7235, y: 0.386, w: 0.0355, h: 0.094 },
+    { src: 'marketing-right', x: 0.7185, y: 0.522, w: 0.0485, h: 0.082 },
+  ],
 };
 
 // Layout: an introduction bay, then for each exhibition its doorway and a bay hung with its image, then the end wall.
@@ -248,10 +257,11 @@ export function Corridor() {
                 <a className="end-door" style={rect(PHOTO.endArches[1], END_W)} href={hrefs.studio} onClick={remember}>
                   <span className="end-door__label">The Curator&apos;s Studio</span>
                 </a>
-                <a className="bay__canvas end-plan" style={rect(PHOTO.endCanvas, END_W)} href={hrefs.plan} onClick={remember}>
-                  <span className="end-plan__drawing" aria-hidden="true" />
-                  Floor plan
-                </a>
+                {PHOTO.endFrames.map((frame) => (
+                  <div key={frame.src} className="bay__canvas bay__painting" style={rect(frame, END_W)} aria-hidden="true">
+                    <img src={`/museum/plates/${frame.src}.jpg`} alt="" decoding="async" />
+                  </div>
+                ))}
               </div>
             </div>
 
