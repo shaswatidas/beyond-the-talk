@@ -255,13 +255,29 @@ export function Corridor() {
               <div className="bay" style={{ left: 0 }}>
                 <img className="bay__photo" src="/museum/corridor-frame.jpg" alt="" decoding="async" />
                 <div className="bay__canvas wall-text" style={rect(PHOTO.frameCanvas, BAY)}>
-                  <p className="wall-text__eyebrow">Gallery I</p>
-                  <p className="wall-text__title">Guest Lectures</p>
-                  <p className="wall-text__body">
-                    Each room off this corridor holds one conversation: what a speaker shared, what the curator took from it, and an
-                    installation to try for yourself.
+                  <p className="wall-text__eyebrow">Gallery I · Guest Lectures</p>
+                  <p className="wall-text__title">
+                    Voices from <em>the room</em>
                   </p>
-                  <p className="wall-text__hint" aria-hidden="true">Scroll to walk</p>
+                  <span className="wall-text__rule" aria-hidden="true"><i /></span>
+                  <p className="wall-text__body">
+                    Every guest left something behind. Walk the hall, step through an archway and find what stayed.
+                  </p>
+                  <ol className="wall-text__rooms" aria-label="The rooms in this gallery">
+                    {exhibitions
+                      .filter((item) => item.status === 'open' && item.session)
+                      .map((item) => (
+                        <li key={item.id}>
+                          <b>{item.number}</b>
+                          <span>{item.session?.navLabel ?? item.title}</span>
+                          <em>
+                            {item.session?.date
+                              ? new Date(`${item.session.date}T12:00:00`).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })
+                              : ''}
+                          </em>
+                        </li>
+                      ))}
+                  </ol>
                 </div>
               </div>
 
