@@ -316,7 +316,7 @@ export const sessions: Session[] = [
     collectionContext: 'Cape · Careers in Asia and creative at scale',
     topicLabel: 'What we are seeing in 2026 and what is coming in 2027: building a career in Asia, and scaling creative work',
     coverImage: null,
-    date: null,
+    date: '2026-11-20',
     speakerContext: 'Cape',
     speakers: [
       {
@@ -405,7 +405,7 @@ export const sessions: Session[] = [
     sourceNotes: [
       'Source presentation: "Cape_ESSEC MMD.pdf" (30 slides), titled "What we\'re seeing in 2026 and what is coming in 2027". Several slides carry the label "ESSEC 2026 Speech".',
       'Speaker name and role (Head of ASEAN, Cape) are from slide 1. The portrait and LinkedIn link were supplied by Shaswati Das. No further biography is shown.',
-      'The lecture date has not been supplied yet, so none is shown.',
+      'The lecture took place on 20 November 2026, as supplied by Shaswati Das.',
       'Shaswati Das had no notes of their own for this session, so the takeaways and "My notes" were drafted from the slides alone, in the first person, and every point comes from the slide text. Many slides are pictures with little text; only what the text says is used.',
     ],
     slides: capeSlides,
