@@ -401,6 +401,9 @@ function Entrance({
           {exhibition.speakerNames.length > 0 && <p className="entrance__speakers">{exhibition.speakerNames.join(', ')}</p>}
           <p className="entrance__desc">{exhibition.teaser}</p>
           <dl className="entrance__facts">
+            {open && exhibition.session?.date && (
+              <div><dt>Lecture</dt><dd>{new Date(`${exhibition.session.date}T12:00:00`).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}</dd></div>
+            )}
             {open && (
               <>
                 <div><dt>Time</dt><dd>About {exhibition.minutes} min</dd></div>

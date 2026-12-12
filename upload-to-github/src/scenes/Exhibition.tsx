@@ -30,9 +30,9 @@ const ROOM_PHOTOS: Record<string, { src: string; plates: { src: string; rect: Re
   'linkedin-influence': {
     src: '/museum/room-03.jpg',
     plates: [
-      { src: '/museum/plates/linkedin-buy.jpg', rect: { left: '20.5%', top: '38.8%', width: '7.8%', height: '15.6%' } },
-      { src: '/museum/plates/linkedin-eco.jpg', rect: { left: '40.5%', top: '32.5%', width: '18.9%', height: '24.1%' } },
-      { src: '/museum/plates/linkedin-ai.jpg', rect: { left: '71.6%', top: '38.6%', width: '7.6%', height: '15.9%' } },
+      { src: '/museum/plates/linkedin-buy.jpg', rect: { left: '16.5%', top: '39.4%', width: '9.9%', height: '30.1%' } },
+      { src: '/museum/plates/linkedin-eco.jpg', rect: { left: '37.4%', top: '40.8%', width: '25.2%', height: '27.1%' } },
+      { src: '/museum/plates/linkedin-ai.jpg', rect: { left: '73.5%', top: '39.4%', width: '9.9%', height: '30.1%' } },
     ],
   },
   'ai-marketing-team': {
@@ -297,7 +297,7 @@ function Contributor({ speaker, organisation }: { speaker: Speaker; organisation
       <div className="contributor__plaque">
         <p className="contributor__name">{speaker.name}</p>
         <p className="contributor__org">{organisation}</p>
-        <p className="contributor__bio">{speaker.role ?? 'Biography to be added from verified information.'}</p>
+        {speaker.role && <p className="contributor__bio">{speaker.role}</p>}
       </div>
     </li>
   );

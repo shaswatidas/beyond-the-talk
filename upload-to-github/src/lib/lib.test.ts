@@ -32,13 +32,13 @@ describe('hash routes', () => {
 });
 
 describe('session content', () => {
-  it('has unique ids and orders, and no guessed date', () => {
+  it('has unique ids and orders, and stated dates', () => {
     expect(new Set(sessions.map((s) => s.id)).size).toBe(sessions.length);
     expect(new Set(sessions.map((s) => s.order)).size).toBe(sessions.length);
     const launchLab = sessions.find((s) => s.id === 'launchlab')!;
-    expect(launchLab.date).toBeNull();
+    expect(launchLab.date).toBe('2026-10-09');
     expect(launchLab.speakers.map((s) => s.name)).toEqual(['Yibo Yang', 'Rishabh Modi', 'Nirvan Anand']);
-    expect(launchLab.speakers[2].image).toBeNull();
+    expect(launchLab.speakers[2].image).toBe('/images/nirvan-anand.jpg');
     for (const speaker of sessions.flatMap((s) => s.speakers)) {
       if (speaker.linkedin) expect(speaker.linkedin).toMatch(/^https:\/\/www\.linkedin\.com\/in\/[\w-]+\/?$/);
     }

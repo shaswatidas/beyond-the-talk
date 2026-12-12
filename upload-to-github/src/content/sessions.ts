@@ -4,6 +4,7 @@ import { launchLabSlides } from './launchlab-slides';
 import { nickGohSlides } from './nick-goh-slides';
 import { nickGohFlashcards } from './nick-goh-flashcards';
 import { linkedInQuiz } from './linkedin-quiz';
+import { linkedInSlides } from './linkedin-slides';
 
 /**
  * The session collection. Add a new real session by appending an entry here.
@@ -18,7 +19,7 @@ export const sessions: Session[] = [
     collectionContext: 'LaunchLab · Building with artificial intelligence',
     topicLabel: 'LaunchLab: designing, building, and publishing with artificial intelligence',
     coverImage: '/images/cover-launchlab.jpg',
-    date: null,
+    date: '2026-10-09',
     speakerContext: 'LaunchLab',
     speakers: [
       {
@@ -37,8 +38,9 @@ export const sessions: Session[] = [
       },
       {
         name: 'Nirvan Anand',
-        image: null,
+        image: '/images/nirvan-anand.jpg',
         initials: 'N',
+        imagePosition: '50% 25%',
         linkedin: 'https://www.linkedin.com/in/nirvan-anand-597133407/',
       },
     ],
@@ -108,9 +110,9 @@ export const sessions: Session[] = [
     ],
     sourceNotes: [
       'Source presentation: "VIBE COding_9 Oct_ESSEC x LaunchLab Presentation(4).pdf" (31 slides).',
-      'The filename suggests 9 October; the slides do not state a date or year. Date kept as null until confirmed.',
+      'Lecture date of 9 October 2026 supplied by Shaswati Das.',
       'The slides credit the speakers only by first name on the closing slide ("Yibo", "Nirvan", "Rishabh"). Full names supplied by Shaswati Das. No roles or biographies are given, so none are shown.',
-      'Original photographs are kept in assets-source/. No photograph was supplied for Nirvan Anand.',
+      'Original photographs are kept in assets-source/. The photograph of Nirvan Anand was supplied by Shaswati Das.',
       'Slides 1 to 29 are published. Slide 30 (a feedback form QR code) and slide 31 (QR codes to the speakers\' personal contacts) are left out of both the viewer and the PDF download. Check with LaunchLab before publishing the deck publicly.',
     ],
     activity: { type: 'idea-to-launch', config: launchLabActivity },
@@ -299,9 +301,10 @@ export const sessions: Session[] = [
     sourceNotes: [
       'Source presentation: "LinkedIn_AI Building Campaigns_13 Nov.pdf" (63 slides), titled "Connect & Influence Through LinkedIn". The session date of 13 November 2026 was supplied by Shaswati Das.',
       'Speaker name, role and organisation are taken from slide 1 of the deck. The portrait was supplied by Shaswati Das. No further biography is shown because none was supplied; the LinkedIn link is the one supplied.',
-      'Figures are quoted from the slides as presented (including the slide sources). Slide footers mark the deck "Proprietary and confidential", so the slides themselves are not published and no slide images or PDF download are offered. Check with the speaker or LinkedIn before publishing the deck.',
+      'Figures are quoted from the slides as presented (including the slide sources). Slide footers mark the deck "Proprietary and confidential"; Shaswati Das confirmed she has permission to use the deck in full, so the slides and PDF are published here.',
       'The notes in "My notes" and the learnings come from Shaswati\'s handwritten notes and the slide text.',
     ],
+    slides: linkedInSlides,
     activity: { type: 'quiz', config: linkedInQuiz },
   },
 ];
