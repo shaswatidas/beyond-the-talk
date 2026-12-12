@@ -34,7 +34,7 @@ export function GuideCompanion({ inScene = false }: { inScene?: boolean }) {
     <aside className={`companion${inScene ? ' companion--scene' : ''}`} aria-label={`Your guide, ${guide.name}`}>
       {showFigure && (
         <div className={`companion__figure${arrived ? '' : ' companion__figure--arriving'}`}>
-          <GuideFigure guide={guide.id} state={arrived ? pose : 'walk'} calm={calm} height={236} />
+          <GuideFigure guide={guide.id} state={arrived ? pose : 'walk'} calm={calm} height={150} />
         </div>
       )}
       {showLine && (

@@ -3756,7 +3756,8 @@ html[data-calm='true'] .gstand__body, html[data-calm='true'] .stand:not(.is-flip
 .bg { position: absolute; left: 0; top: 0; width: 180px; height: 270px; transform-origin: 0 0; transform-style: preserve-3d; --dur: 0.95s; --dir: 1; }
 .bg span, .bg i { transform-style: preserve-3d; }
 .bg__shadow { position: absolute; left: 20px; right: 20px; top: 250px; height: 26px; background: radial-gradient(50% 50% at 50% 50%, rgba(10, 4, 4, 0.5), transparent 72%); transform: rotateX(90deg) translateZ(-4px); filter: blur(2px); }
-.bg__turn { position: absolute; inset: 0; transform-origin: 90px 135px; transform: rotateY(calc(var(--yaw, 18deg) + var(--look, 0) * 22deg)); transition: transform 0.7s var(--ease); }
+.bg__turn { position: absolute; inset: 0; transform-origin: 90px 135px; transform: rotateY(calc(var(--yaw, 18deg) + var(--look, 0) * var(--lookk, 22deg))); transition: transform 0.45s var(--ease); }
+.bg--walk { --lookk: 0deg; }
 .bg__bob, .bg__upper, .bg__head { position: absolute; inset: 0; }
 .bgj { position: absolute; width: 0; height: 0; transform-style: preserve-3d; transform-origin: 0 0; }
 .cub { position: absolute; display: block; transform-style: preserve-3d; }
@@ -3813,8 +3814,8 @@ html[data-calm='true'] .gstand__body, html[data-calm='true'] .stand:not(.is-flip
 @keyframes bg-thigh { 0%, 100% { transform: rotateX(calc(var(--dir) * -34deg)); } 50% { transform: rotateX(calc(var(--dir) * 34deg)); } }
 @keyframes bg-shin { 0%, 50% { transform: rotateX(0deg); } 75% { transform: rotateX(calc(var(--dir) * 62deg)); } 100% { transform: rotateX(0deg); } }
 @keyframes bg-arm { 0%, 100% { transform: rotateX(calc(var(--dir) * 30deg)); } 50% { transform: rotateX(calc(var(--dir) * -30deg)); } }
-@keyframes bg-twist { 0%, 100% { transform: rotateY(-9deg); } 50% { transform: rotateY(9deg); } }
-@keyframes bg-counter { 0%, 100% { transform: rotateY(6deg); } 50% { transform: rotateY(-6deg); } }
+@keyframes bg-twist { 0%, 100% { transform: rotateY(-4deg); } 50% { transform: rotateY(4deg); } }
+@keyframes bg-counter { 0%, 100% { transform: rotateY(2deg); } 50% { transform: rotateY(-2deg); } }
 /* Wave: the screen-left arm lifts out to the side and the forearm waves */
 .bg--wave .bga--sl { transform: rotateZ(148deg); }
 .bg--wave .bga--sl .bga__elbow { animation: bg-wave 0.7s ease-in-out infinite; transform: rotateZ(0deg); }
@@ -3842,3 +3843,6 @@ html[data-calm='true'] .gstand__body, html[data-calm='true'] .stand:not(.is-flip
 .companion__figure .bgw { margin-left: 4px; }
 .corridor__guide { width: auto; }
 .bg__hair { position: absolute; inset: 0; display: block; transform-style: preserve-3d; }
+
+/* A soft light edge keeps dark outfits readable against dark walls and floors. */
+.corridor__guide .bgw, .companion__figure .bgw { filter: drop-shadow(0 0 1.5px rgba(255, 240, 214, 0.85)) drop-shadow(0 0 7px rgba(255, 226, 170, 0.28)); }

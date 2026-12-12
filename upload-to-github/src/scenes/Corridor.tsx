@@ -130,6 +130,58 @@ export function Corridor() {
     return () => cancelAnimationFrame(frame);
   }, [distance, size.s, size.vw]);
 
+  // Arrow keys (and W A S D) walk the guide forward and back along the corridor.
+  useEffect(() => {
+    const held = new Set<string>();
+    let frame = 0;
+    let last = 0;
+    const forward = new Set(['ArrowUp', 'ArrowRight', 'w', 'd']);
+    const backward = new Set(['ArrowDown', 'ArrowLeft', 's', 'a']);
+    const inCorridor = () => {
+      const section = sectionRef.current;
+      if (!section) return false;
+      return window.scrollY < section.offsetTop + section.offsetHeight - window.innerHeight + 4;
+    };
+    const step = (now: number) => {
+      const dt = Math.min(now - last, 50);
+      last = now;
+      let dir = 0;
+      held.forEach((k) => {
+        if (forward.has(k)) dir += 1;
+        if (backward.has(k)) dir -= 1;
+      });
+      if (dir !== 0) window.scrollBy(0, dir * dt * 0.62);
+      frame = held.size ? requestAnimationFrame(step) : 0;
+    };
+    const textEntry = (el: EventTarget | null) => el instanceof HTMLElement && (el.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName));
+    const onDown = (event: KeyboardEvent) => {
+      if (event.ctrlKey || event.metaKey || event.altKey || textEntry(event.target)) return;
+      const key = event.key.length === 1 ? event.key.toLowerCase() : event.key;
+      if (!forward.has(key) && !backward.has(key)) return;
+      if (!inCorridor()) return;
+      event.preventDefault();
+      held.add(key);
+      if (!frame) {
+        last = performance.now();
+        frame = requestAnimationFrame(step);
+      }
+    };
+    const onUp = (event: KeyboardEvent) => {
+      const key = event.key.length === 1 ? event.key.toLowerCase() : event.key;
+      held.delete(key);
+    };
+    const onBlur = () => held.clear();
+    window.addEventListener('keydown', onDown);
+    window.addEventListener('keyup', onUp);
+    window.addEventListener('blur', onBlur);
+    return () => {
+      window.removeEventListener('keydown', onDown);
+      window.removeEventListener('keyup', onUp);
+      window.removeEventListener('blur', onBlur);
+      if (frame) cancelAnimationFrame(frame);
+    };
+  }, []);
+
   useEffect(() => {
     if (near === null || !guide) return;
     const exhibition = exhibitions[near];
@@ -199,8 +251,8 @@ export function Corridor() {
             </div>
 
             {guide && state.prefs.guideVisible && (
-              <div className="corridor__guide" style={{ left: `${(size.vw / size.s) * GUIDE_SCREEN - 100}px`, top: `${PHOTO.floorY * WORLD_H - 296}px` }}>
-                <GuideFigure guide={guide.id} state={guideState} facing={walk.facing} calm={calm} height={300} />
+              <div className="corridor__guide" style={{ left: `${(size.vw / size.s) * GUIDE_SCREEN - 63}px`, top: `${PHOTO.floorY * WORLD_H - 186}px` }}>
+                <GuideFigure guide={guide.id} state={guideState} facing={walk.facing} calm={calm} height={190} />
               </div>
             )}
           </div>
@@ -209,7 +261,7 @@ export function Corridor() {
               <span>{nearExhibition.number}</span> {nearExhibition.title}
             </div>
           )}
-          {!line && <p className="corridor__scrollcue" aria-hidden="true">Scroll to walk · Tab to visit entrances</p>}
+          {!line && <p className="corridor__scrollcue" aria-hidden="true">Scroll or use the arrow keys to walk · Tab to visit entrances</p>}
         </div>
       </section>
 

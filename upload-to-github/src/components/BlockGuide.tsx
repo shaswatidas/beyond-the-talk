@@ -71,7 +71,7 @@ interface Look {
 const looks: Record<GuideId, Look> = {
   iris: { skin: '#E6BE9F', hair: '#C2C2BA', top: '#792F3D', under: '#EFE6D6', trousers: '#2E2C2A', shoes: '#3b2a22' },
   august: { skin: '#D9A07A', hair: '#3A2616', top: '#5E6A3C', under: '#F4EFE4', trousers: '#8E7A55', shoes: '#4a3524' },
-  cleo: { skin: '#A9714F', hair: '#14110F', top: '#1E1E1F', under: '#4A4B4D', trousers: '#232324', shoes: '#111111' },
+  cleo: { skin: '#A9714F', hair: '#1c1815', top: '#2E2F36', under: '#6A6C72', trousers: '#2A2B31', shoes: '#15151a' },
 };
 
 function Face({ guide }: { guide: GuideId }) {
@@ -229,7 +229,7 @@ export function BlockGuide({ guide, state = 'idle', facing = 1, calm = false, cl
     };
   }, [calm]);
 
-  const yaw = walking ? (facing === 1 ? 72 : -72) : 18;
+  const yaw = walking ? (facing === 1 ? 86 : -86) : 18;
   const style = { width: 180 * s, height: 270 * s, ['--yaw' as string]: `${yaw}deg` } as CSSProperties;
 
   return (
