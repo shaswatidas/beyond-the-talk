@@ -1,5 +1,6 @@
 import type { IdeaToLaunchConfig } from '../activities/idea-to-launch/config';
 import type { FlashcardsConfig } from '../activities/flashcards/config';
+import type { QuizConfig } from '../activities/quiz/config';
 
 /** A guest speaker. Set `image` to null when no photograph is available; an initial tile is shown instead. */
 export interface Speaker {
@@ -12,6 +13,8 @@ export interface Speaker {
   imagePosition?: string;
   /** Public LinkedIn profile URL, supplied by the site owner. Shown on the session page. */
   linkedin?: string;
+  /** Job title as stated in the lecture slides, if any. */
+  role?: string;
 }
 
 export interface Slide {
@@ -65,6 +68,10 @@ export type SessionActivity =
   | {
       type: 'flashcards';
       config: FlashcardsConfig;
+    }
+  | {
+      type: 'quiz';
+      config: QuizConfig;
     };
 
 export interface Session {
