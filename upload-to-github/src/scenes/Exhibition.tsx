@@ -39,9 +39,9 @@ const ROOM_PHOTOS: Record<string, { src: string; plates: { src: string; rect: Re
   'cape-asean': {
     src: '/museum/room-04.jpg',
     plates: [
-      { src: '/museum/plates/cape-network.jpg', rect: { left: '20.2%', top: '33.9%', width: '9.5%', height: '27%' } },
-      { src: '/museum/plates/cape-scale.jpg', rect: { left: '37.3%', top: '33%', width: '25.4%', height: '28%' } },
-      { src: '/museum/plates/cape-career.jpg', rect: { left: '70.2%', top: '33.9%', width: '9.5%', height: '27%' } },
+      { src: '/museum/plates/cape-network.jpg', rect: { left: '21.2%', top: '36.2%', width: '7.7%', height: '22.6%' } },
+      { src: '/museum/plates/cape-scale.jpg', rect: { left: '38.3%', top: '35.8%', width: '23.2%', height: '23%' } },
+      { src: '/museum/plates/cape-career.jpg', rect: { left: '71.1%', top: '36.2%', width: '7.7%', height: '22.6%' } },
     ],
   },
   'ai-marketing-team': {
