@@ -22,6 +22,7 @@ const CORRIDOR_PAINTINGS: Record<string, string> = {
   launchlab: '/museum/plates/corridor-launchlab.jpg',
   'ai-marketing-team': '/museum/plates/corridor-marketing.jpg',
   'linkedin-influence': '/museum/plates/corridor-linkedin.jpg',
+  'cape-asean': '/museum/plates/corridor-cape.jpg',
 };
 const BAY = 1600; // each photographed bay is 16:9, shown 900 units tall
 const END_W = 1800; // the end wall photograph is 2:1

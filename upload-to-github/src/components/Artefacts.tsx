@@ -67,6 +67,18 @@ export function ArtefactArt({ id, className }: { id: string; className?: string 
       </svg>
     );
   }
+  if (id === 'fan-of-versions') {
+    return (
+      <svg className={className} viewBox="0 0 240 240" role="img" aria-label="A fan of five cards in different colours">
+        <g transform="translate(120 200)">
+          {['#4F6A7A', '#9A6B3E', '#B5532C', '#792F3D', '#777D68'].map((colour, index) => (
+            <rect key={colour} x="-34" y="-150" width="68" height="128" rx="8" fill={colour} stroke="#FAF8F3" strokeWidth="3" transform={`rotate(${(index - 2) * 17} 0 0)`} />
+          ))}
+          <circle r="9" fill="#E3C27E" stroke="#7C5A2A" strokeWidth="2" />
+        </g>
+      </svg>
+    );
+  }
   return null;
 }
 
@@ -94,6 +106,13 @@ export function ExhibitionStamp({ number, motif, accent, done }: { number: strin
         <g fill="none" stroke={accent} strokeWidth="2.6">
           <path d="M 50 46 L 60 38 L 70 46 M 49 46 H 71 V 78 H 49 Z M 46 78 H 74" />
           <path d="M 60 52 V 74 M 49 62 H 71" strokeWidth="1.6" />
+        </g>
+      )}
+      {motif === 'fan-of-versions' && (
+        <g fill="none" stroke={accent} strokeWidth="2.4" transform="translate(60 80)">
+          {[-24, -12, 0, 12, 24].map((deg) => (
+            <rect key={deg} x="-7" y="-34" width="14" height="30" rx="2" transform={`rotate(${deg})`} />
+          ))}
         </g>
       )}
       {done && (

@@ -111,5 +111,5 @@ export interface Session {
   reflection: string[];
   /** Maintainer-only notes about sources and unconfirmed facts. Never rendered. */
   sourceNotes: string[];
-  activity: SessionActivity;
+  activity?: SessionActivity;
 }
