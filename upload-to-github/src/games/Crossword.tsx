@@ -64,12 +64,15 @@ export function Crossword({ exhibition, config }: { exhibition: Exhibition; conf
   const [firstCorrect, setFirstCorrect] = useState<number | null>(null);
   const [badWords, setBadWords] = useState<number[]>([]);
   const [done, setDone] = useState(false);
+  const [bankNote, setBankNote] = useState('');
   const [active, setActive] = useState<{ r: number; c: number; dir: Dir }>(() => ({
     r: config.words[0].row,
     c: config.words[0].col,
     dir: config.words[0].dir,
   }));
   const refs = useRef<Record<string, HTMLInputElement | null>>({});
+  const programmatic = useRef(false);
+  const wasActive = useRef(false);
 
   const total = config.words.length;
   const filled = Array.from(model.cells.keys()).every((k) => letters[k]);
@@ -86,16 +89,19 @@ export function Crossword({ exhibition, config }: { exhibition: Exhibition; conf
   const focusCell = (r: number, c: number, dir: Dir) => {
     if (!model.cells.has(key(r, c))) return;
     setActive({ r, c, dir });
+    programmatic.current = true;
     refs.current[key(r, c)]?.focus();
+    programmatic.current = false;
   };
 
-  const select = (r: number, c: number) => {
+  /** Choose a square the player tapped. Tapping the already selected square flips across and down. */
+  const select = (r: number, c: number, flip: boolean) => {
     const cell = model.cells.get(key(r, c));
     if (!cell) return;
     const dirs = cell.words.map((i) => config.words[i].dir);
     let dir = active.dir;
     if (!dirs.includes(dir)) dir = dirs[0];
-    else if (active.r === r && active.c === c && dirs.length > 1) dir = dir === 'A' ? 'D' : 'A';
+    else if (flip && dirs.length > 1) dir = dir === 'A' ? 'D' : 'A';
     setActive({ r, c, dir });
   };
 
@@ -164,6 +170,47 @@ export function Crossword({ exhibition, config }: { exhibition: Exhibition; conf
     setWrong((current) => current.filter((x) => x !== k));
   };
 
+  const label = (w: CrosswordWord) => `${model.numberOf(w)} ${w.dir === 'A' ? 'Across' : 'Down'}`;
+
+  const wordCells = (word: CrosswordWord) =>
+    Array.from({ length: word.answer.length }, (_, i) =>
+      key(word.row + (word.dir === 'D' ? i : 0), word.col + (word.dir === 'A' ? i : 0)),
+    );
+
+  const bank = useMemo(
+    () =>
+      config.words
+        .map((w) => w.answer)
+        .sort((a, b) => a.length - b.length || a.localeCompare(b)),
+    [config.words],
+  );
+
+  /** A word counts as placed when its letters sit, in order, in some word of the same length. */
+  const placed = (answer: string) =>
+    config.words.some((w) => w.answer.length === answer.length && wordCells(w).every((k, i) => letters[k] === answer[i]));
+
+  const pick = (answer: string) => {
+    if (done) return;
+    if (!activeWord) {
+      setBankNote('Tap a square or a clue first, then choose a word.');
+      return;
+    }
+    if (activeWord.answer.length !== answer.length) {
+      setBankNote(`${answer} has ${answer.length} letters, but ${label(activeWord)} has ${activeWord.answer.length} squares. Pick a clue that fits.`);
+      return;
+    }
+    setBankNote('');
+    const cells = wordCells(activeWord);
+    setLetters((current) => {
+      const next = { ...current };
+      cells.forEach((k, i) => {
+        if (!hinted.includes(k)) next[k] = answer[i];
+      });
+      return next;
+    });
+    setWrong((current) => current.filter((k) => !cells.includes(k)));
+  };
+
   const score = (correct: number | null) =>
     Math.max(0, Math.round(((correct ?? 0) / total) * max) - HINT_COST * hinted.length);
 
@@ -205,7 +252,7 @@ export function Crossword({ exhibition, config }: { exhibition: Exhibition; conf
           ))}
         </ol>
         <ul className="station__rules">
-          <li>About five minutes. Every clue comes from the speaker's slides.</li>
+          <li>About five minutes. Every clue comes from the speaker's slides, and a word bank under the grid lists the ten answers.</li>
           <li>
             Fill the whole grid, then press Check. {guideName} names the clues that are wrong and the wrong letters turn red, so you can fix them.
           </li>
@@ -227,7 +274,6 @@ export function Crossword({ exhibition, config }: { exhibition: Exhibition; conf
     );
   }
 
-  const label = (w: CrosswordWord) => `${model.numberOf(w)} ${w.dir === 'A' ? 'Across' : 'Down'}`;
   const clueList = (dir: Dir) => (
     <ol className="cw__clues">
       {config.words
@@ -295,8 +341,13 @@ export function Crossword({ exhibition, config }: { exhibition: Exhibition; conf
                   spellCheck={false}
                   readOnly={done || hinted.includes(k)}
                   aria-label={`Row ${r + 1}, column ${c + 1}${number ? `, clue ${number}` : ''}`}
-                  onFocus={() => select(r, c)}
-                  onClick={() => select(r, c)}
+                  onMouseDown={() => {
+                    wasActive.current = active.r === r && active.c === c;
+                  }}
+                  onFocus={() => {
+                    if (!programmatic.current && !(active.r === r && active.c === c)) select(r, c, false);
+                  }}
+                  onClick={() => select(r, c, wasActive.current)}
                   onChange={(event) => typeLetter(r, c, event.target.value)}
                   onKeyDown={(event) => onKeyDown(event, r, c)}
                 />
@@ -310,6 +361,24 @@ export function Crossword({ exhibition, config }: { exhibition: Exhibition; conf
           <h4>Down</h4>
           {clueList('D')}
         </div>
+      </div>
+
+      <div className="cw__bank">
+        <p className="cw__bank-title">Word bank. Select a clue, then tap the word that fits.</p>
+        <ul>
+          {bank.map((answer) => (
+            <li key={answer}>
+              <button type="button" className={`cw__word${placed(answer) ? ' is-used' : ''}`} onClick={() => pick(answer)} disabled={done}>
+                {answer} <span>({answer.length})</span>
+              </button>
+            </li>
+          ))}
+        </ul>
+        {bankNote && (
+          <p className="cw__bank-note" role="status">
+            {bankNote}
+          </p>
+        )}
       </div>
 
       <div aria-live="polite" className="hb__bubble-wrap">

@@ -11,7 +11,7 @@ const config: CrosswordConfig = {
   lead: 'The speaker covered careers and campaigns in one talk. Ten clues, taken straight from the slides, make a crossword out of it.',
   steps: [
     ['Tap a square.', 'Its clue appears above the grid. Tap the same square again to switch between across and down.'],
-    ['Type the letters.', 'The cursor moves along the word for you. Arrow keys also work.'],
+    ['Choose the word.', 'Pick it from the word bank under the grid, or type the letters yourself.'],
     ['Check.', 'When the grid is full, press Check my answers. Fix anything shown in red and check again.'],
     ['Stuck?', 'Reveal this letter fills the selected square, for a small cost in points.'],
   ],
