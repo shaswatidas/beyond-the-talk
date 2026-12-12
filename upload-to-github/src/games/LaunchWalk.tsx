@@ -229,8 +229,8 @@ export function LaunchWalk({ exhibition }: { exhibition: Exhibition }) {
       setAnswers((value) => ({ ...value, [currentTask.id]: spot.id }));
       setFlash(
         right
-          ? { tone: 'good', text: `Yes, ${currentTask.answer}. ${currentTask.correction}` }
-          : { tone: 'bad', text: `Not quite. In the session this was ${currentTask.answer}. ${currentTask.correction}` },
+          ? { tone: 'good', text: `Correct. "${currentTask.task}" belongs at ${currentTask.answer}. ${currentTask.correction}` }
+          : { tone: 'bad', text: `Not this one. You took "${currentTask.task}" to ${spot.label}, but in the session it was ${currentTask.answer}. ${currentTask.correction}` },
       );
       showPose(right ? 'celebrate' : 'think');
     } else if (station === 'route') {
@@ -348,13 +348,34 @@ export function LaunchWalk({ exhibition }: { exhibition: Exhibition }) {
             {station === 'tools' &&
               (currentTask ? (
                 <>
-                  Task {config.tools.tasks.indexOf(currentTask) + 1} of {config.tools.tasks.length}: <strong>{currentTask.task}</strong>. Which bench does it belong at?
+                  Your goal: match each of the {config.tools.tasks.length} tasks to the tool used for it in the session. Walk to a bench, then press Choose.
+                  <span className="lw__now">
+                    Now: task {config.tools.tasks.indexOf(currentTask) + 1} of {config.tools.tasks.length}. Which tool is used to <strong>{currentTask.task.charAt(0).toLowerCase() + currentTask.task.slice(1)}</strong>?
+                  </span>
                 </>
               ) : (
-                'Every task has been taken to a bench.'
+                `All ${config.tools.tasks.length} tasks are placed. You got ${config.tools.tasks.filter((task) => answers[task.id] === task.answer).length} right.`
               ))}
             {station === 'route' && <>{config.launch.framing} Visit the five steps in the order they have to happen.</>}
           </p>
+
+          {station === 'tools' && (
+            <ol className="lw__tasklist" aria-label="Tasks and your choices">
+              {config.tools.tasks.map((task, index) => {
+                const given = answers[task.id];
+                const state = !given ? (currentTask?.id === task.id ? 'now' : 'todo') : given === task.answer ? 'right' : 'wrong';
+                return (
+                  <li key={task.id} className={`is-${state}`}>
+                    <span className="lw__tasknum">{state === 'right' ? '✓' : state === 'wrong' ? '✗' : index + 1}</span>
+                    <span className="lw__tasktext">{task.task}</span>
+                    <span className="lw__taskpick">
+                      {!given ? (state === 'now' ? 'choose a bench' : '') : given === task.answer ? given : `you chose ${given}, answer: ${task.answer}`}
+                    </span>
+                  </li>
+                );
+              })}
+            </ol>
+          )}
 
           <div
             ref={stageRef}
@@ -385,7 +406,7 @@ export function LaunchWalk({ exhibition }: { exhibition: Exhibition }) {
                 <span className="lw__post" aria-hidden="true" />
               </button>
             ))}
-            {station === 'brief' && flash && (
+            {(station === 'brief' || station === 'tools') && flash && (
               <div className={`lw__bubble is-${flash.tone}`} role="status" style={walker.x > 50 ? { left: '3%' } : { right: '3%' }}>
                 <strong>{guides[guideId].name}</strong>
                 {flash.text}
@@ -429,7 +450,7 @@ export function LaunchWalk({ exhibition }: { exhibition: Exhibition }) {
           </div>
 
           <div className="lw__caption" aria-live="polite">
-            {flash ? (
+            {flash && station !== 'tools' ? (
               <p className={`lw__flash is-${flash.tone}`}>{flash.text}</p>
             ) : caption ? (
               <p>

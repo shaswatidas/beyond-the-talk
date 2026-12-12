@@ -40,7 +40,7 @@ export function StationControls({
       <div aria-live="polite" className="station__live">
         {checked && (
           <p className="station__score">
-            {score === max ? 'All correct.' : 'Some pieces are out of place. The corrections are shown above.'} <strong>{score} of {max}</strong> points at this station.
+            {score === max ? 'All correct.' : 'Not all were right. The list and corrections above show what to change next time.'} <strong>{score} of {max}</strong> points at this station.
           </p>
         )}
       </div>

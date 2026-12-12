@@ -4165,3 +4165,15 @@ html[data-calm='true'] .gstand__body, html[data-calm='true'] .stand:not(.is-flip
 .lw__bubble { top: auto; bottom: 3%; max-width: min(430px, 56%); padding: 8px 14px; font-size: 14px; line-height: 1.4; }
 .lw__bubble strong { display: inline; margin: 0 8px 0 0; }
 @media (max-width: 640px) { .lw__bubble { max-width: 94%; left: 3% !important; right: auto !important; bottom: 2%; font-size: 13px; } }
+
+.lw__now { display: block; margin-top: 8px; padding: 10px 14px; border-left: 4px solid #792f3d; background: #f1eee6; font-weight: 600; }
+.lw__tasklist { list-style: none; margin: 0 0 14px; padding: 0; display: grid; gap: 6px; font: 500 15px/1.4 'Manrope', sans-serif; }
+.lw__tasklist li { display: grid; grid-template-columns: 28px 1fr auto; gap: 10px; align-items: center; padding: 8px 12px; border: 1px solid #c4b8a5; border-radius: 8px; background: #faf8f3; color: #6b6a63; }
+.lw__tasklist li.is-now { border-color: #792f3d; border-width: 2px; color: #262724; background: #fff; }
+.lw__tasklist li.is-right { border-color: #2d6a27; color: #262724; }
+.lw__tasklist li.is-wrong { border-color: #8d3329; color: #262724; background: #f8ebe8; }
+.lw__tasknum { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: #e4ddd0; font-weight: 700; font-size: 13px; }
+.is-right .lw__tasknum { background: #2d6a27; color: #fff; } .is-wrong .lw__tasknum { background: #8d3329; color: #fff; } .is-now .lw__tasknum { background: #792f3d; color: #fff; }
+.lw__taskpick { font-size: 13px; font-weight: 700; text-align: right; }
+.is-right .lw__taskpick { color: #2d6a27; } .is-wrong .lw__taskpick { color: #8d3329; } .is-now .lw__taskpick { color: #792f3d; }
+@media (max-width: 640px) { .lw__tasklist li { grid-template-columns: 28px 1fr; } .lw__taskpick { grid-column: 2; text-align: left; } }
