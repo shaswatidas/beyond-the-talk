@@ -289,7 +289,7 @@ export function LaunchWalk({ exhibition }: { exhibition: Exhibition }) {
       {station === 'intro' && (
         <div className="station">
           <p className="station__lead">
-            Walk your guide along the harbour and put the LaunchLab session to work. Pick up the brief additions that help, take each task to the right tool bench, then walk the launch route in the order it has to happen. Nothing is built or published.
+            This is a short learning simulation. Nothing is built or published.
           </p>
           <ul className="station__rules">
             <li>Walk with the arrow keys or A and D, hold the on-screen arrows, or click where you want to go. Press Space or Enter, or the Choose button, to act.</li>

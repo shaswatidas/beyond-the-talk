@@ -211,7 +211,8 @@ export function Exhibition({ id }: { id: string }) {
         {/* G. The interactive installation, then taking something with you */}
         {exhibition.game && (
           <section className="room__section installation" aria-labelledby="installation">
-            <SectionHead id="installation" letter="G" title={`Installation: ${exhibition.game.title}`} />
+            <SectionHead id="installation" letter="G" title="The installation" />
+            <p className="game-name">{exhibition.game.title}</p>
             <p className="room__lede">{exhibition.game.objective}</p>
             {exhibition.game.kind === 'launch-workshop' && <LaunchWalk exhibition={exhibition} />}
             {exhibition.game.kind === 'relay' && <Relay exhibition={exhibition} />}

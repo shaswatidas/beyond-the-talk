@@ -4116,3 +4116,43 @@ html[data-calm='true'] .gstand__body, html[data-calm='true'] .stand:not(.is-flip
 .postcard__from { margin: 0; font-size: 12.5px; font-weight: 800; letter-spacing: 0.08em; color: var(--accent); }
 .keepsake__row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
 .keepsake__note { margin: 0; font-size: 14px; color: var(--ink-soft); }
+
+/* One left edge and one title rhythm for the whole room: the introduction shares the body's column,
+   and every section title puts its letter in a fixed column so all the headings start at the same x. */
+.room__intro { max-width: 1040px; }
+.room .section-head {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr);
+  align-items: baseline;
+  column-gap: 14px;
+  margin: 0 0 24px;
+  font-size: clamp(30px, 3.4vw, 42px);
+  line-height: 1.12;
+}
+.room .section-head span {
+  font-size: 13px;
+  text-align: left;
+  letter-spacing: 0.1em;
+}
+.room .room__section > .tag,
+.room .room__section > .room__lede,
+.room .room__section > .brief-callout { margin-left: 0; }
+.game-name {
+  margin: 0 0 6px;
+  font-family: var(--serif);
+  font-size: 26px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+/* Section titles read like the room title: a small letter eyebrow above, then the heading on the same left edge as the content. */
+.room .section-head { display: block; }
+.room .section-head span {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 11.5px;
+  letter-spacing: 0.22em;
+}
+.room .section-head span::before { content: 'Section '; }
+.room__title { font-size: clamp(38px, 4.3vw, 62px); }
+.room .section-head span { text-transform: uppercase; }
