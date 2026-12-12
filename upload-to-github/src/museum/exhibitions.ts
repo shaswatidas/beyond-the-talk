@@ -170,7 +170,7 @@ const museumDetails: Record<string, MuseumDetail> = {
       id: 'cape-asean',
       kind: 'studio',
       title: 'The Scale-Up Studio',
-      objective: 'Light three lamps by putting the steps in order, matching the numbers and choosing the best moves.',
+      objective: 'Light three lamps to clear the fog from a painting, then put its nine pieces back together.',
       max: 100,
       rationale:
         'The talk mixed a platform workflow, a set of numbers and career advice. A different action for each keeps all three in mind.',

@@ -4,7 +4,7 @@ import type { StationConfig } from './StationGame';
 import type { PlanOption } from './stations';
 
 /**
- * The Scale-Up Studio (Exhibition 04). Three short stations: put the five steps of a campaign in order,
+ * The Scale-Up Studio (Exhibition 04). A picture puzzle: three short stations, each lifting the fog from three pieces of a painting, then a jigsaw finale. The stations: put the five steps of a campaign in order,
  * match numbers to the facts they belong to, then choose the three best moves. Every point comes from the deck.
  */
 const ORDER = {
@@ -57,12 +57,18 @@ const PLAN: PlanOption[] = [
 const config: StationConfig = {
   banner: '/museum/plates/cape-scale.jpg',
   lamps: ['Order', 'Match', 'Choose'],
-  lead: 'In the studio, one idea is built once and then copied into many versions. In three short stations you light the three lamps of the studio.',
+  lead: 'The studio painting is hidden under fog. Light three lamps, and each one lifts the fog from three pieces of the painting. Then you put the pieces back together.',
   steps: [
-    ['Order.', 'Put the five steps of a campaign in the right order.'],
-    ['Match.', 'Tap a number, then tap the fact it belongs to.'],
-    ['Choose.', 'Pick the three best moves for a young marketer in Asia.'],
+    ['Lamp 1, Order.', 'Put the five steps of a campaign in the right order.'],
+    ['Lamp 2, Match.', 'Tap a number, then tap the fact it belongs to.'],
+    ['Lamp 3, Choose.', 'Pick the three best moves for a young marketer in Asia.'],
+    ['Finale, Restore.', 'The painting is cut into nine pieces and shuffled. Tap a piece, then tap another to swap them, until the picture is whole.'],
   ],
+  puzzle: {
+    image: '/museum/plates/cape-scale.jpg',
+    alt: 'The Cape studio painting, cut into nine pieces',
+    caption: 'The painting is whole again. Great ideas need scale to succeed: build one well, then make many versions of it.',
+  },
   startLabel: 'Light the first lamp',
   stations: [
     {
@@ -92,7 +98,7 @@ const config: StationConfig = {
       title: 'Lamp 3: Choose the best moves',
       task: 'choose the 3 best moves for a young marketer who wants to build a career in Asia. Tap a move again to undo it.',
       options: PLAN,
-      finishLabel: 'Finish and see my points',
+      finishLabel: 'Reveal the painting',
       share: 30,
     },
   ],

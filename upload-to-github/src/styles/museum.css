@@ -4235,6 +4235,26 @@ html[data-calm='true'] .gstand__body, html[data-calm='true'] .stand:not(.is-flip
 .hb__harbour li.is-now .hb__lamp { border-color: #f2d58c; }
 .hb__harbour li.is-lit .hb__lamp { background: radial-gradient(circle, #fff4c9 0%, #f6c85f 70%); border-color: #f2d58c; box-shadow: 0 0 22px 8px rgba(246, 200, 95, .75); }
 .hb__lamp-name { text-shadow: 0 1px 4px rgba(0,0,0,.8); }
+/* Puzzle mode: the painting under fog, and the jigsaw finale (Exhibition 04) */
+.hb__harbour--canvas { background: #1f1812; }
+.hb__harbour--canvas .hb__picture { position: relative; aspect-ratio: 1141 / 700; max-height: 340px; width: 100%; margin: 0 auto; }
+.hb__harbour--canvas img { height: 100%; opacity: 1; object-fit: cover; }
+.hb__harbour--canvas ol { position: static; padding: 12px 8px; background: #1f1812; }
+.hb__fog { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 1fr); }
+.hb__fog span { background: #3a2f22 repeating-linear-gradient(45deg, rgba(255,255,255,.05) 0 6px, rgba(0,0,0,.08) 6px 12px); border: 1px solid rgba(169, 138, 85, .45); transition: opacity .9s ease, transform .9s ease; }
+.hb__fog span.is-clear { opacity: 0; transform: scale(1.06); pointer-events: none; }
+.jig { display: grid; gap: 14px; justify-items: center; }
+.jig .station__lead { text-align: center; max-width: 52ch; }
+.jig__board { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; width: min(100%, 560px); aspect-ratio: 1141 / 700; padding: 4px; border-radius: 12px; background: #1f1812; border: 1px solid #c4b8a5; }
+.jig__board.is-solved { gap: 0; padding: 0; box-shadow: 0 0 0 3px #d9b45a, 0 10px 30px rgba(0,0,0,.25); transition: all .5s ease; }
+.jig__piece { appearance: none; border: 2px solid transparent; border-radius: 4px; padding: 0; cursor: pointer; background-repeat: no-repeat; min-height: 44px; transition: transform .15s ease, border-color .15s ease; }
+.jig__piece:hover:not(:disabled) { transform: scale(1.03); }
+.jig__piece.is-picked { border-color: #f2d58c; outline: 3px solid #792f3d; outline-offset: -3px; transform: scale(.96); }
+.jig__piece.is-right { border-color: rgba(246, 200, 95, .6); }
+.jig__piece:disabled { cursor: default; border-color: transparent; border-radius: 0; }
+.jig__status { margin: 0; font: 700 15px/1.4 'Manrope', sans-serif; }
+.jig__actions { display: flex; justify-content: center; }
+
 .hb__steps { margin: 0 0 14px; padding-left: 20px; display: grid; gap: 6px; font: 500 16px/1.5 'Manrope', sans-serif; }
 .hb__title { margin: 0 0 6px; font: 600 24px/1.2 'Bodoni Moda', serif; color: #262724; }
 .hb__task { margin: 0 0 14px; padding: 10px 14px; border-left: 4px solid #792f3d; background: #f1eee6; font: 500 16px/1.5 'Manrope', sans-serif; }
