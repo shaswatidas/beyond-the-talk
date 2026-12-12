@@ -8,7 +8,7 @@ import type { Session } from '../content/types';
  * then an entry to `museumDetails` below, then a room slot in floorplan.ts.
  */
 
-export type GameKind = 'launch-workshop' | 'relay' | 'quiz';
+export type GameKind = 'launch-workshop' | 'relay' | 'quiz' | 'harbour';
 
 export interface Artefact {
   id: string;
@@ -138,12 +138,12 @@ const museumDetails: Record<string, MuseumDetail> = {
     palette: { accent: '#9A6B3E', wall: '#EAE4D8', deep: '#33281D', ink: '#241B12' },
     game: {
       id: 'linkedin-influence',
-      kind: 'quiz',
-      title: 'The Day One List',
-      objective: 'Answer six questions from the session to build your own Day One list of facts worth remembering.',
+      kind: 'harbour',
+      title: 'The Day One Harbour',
+      objective: 'Light three lanterns by sorting content, matching the numbers and choosing the best moves for a brand.',
       max: 100,
       rationale:
-        'The session was full of numbers that explain how B2B buyers decide. A short question after each idea helps the key ones stay with you.',
+        'The session was full of numbers that explain how B2B buyers decide. Sorting, matching and choosing the best moves helps the key ideas stay with you.',
     },
     artefact: {
       id: 'day-one-lantern',

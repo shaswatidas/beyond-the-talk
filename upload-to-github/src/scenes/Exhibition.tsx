@@ -3,7 +3,7 @@ import { SlideViewer } from '../components/SlideViewer';
 import type { Speaker } from '../content/types';
 import { LaunchWalk } from '../games/LaunchWalk';
 import { Relay } from '../games/Relay';
-import { Quiz } from '../games/Quiz';
+import { Harbour } from '../games/Harbour';
 import { exhibitions, findExhibition } from '../museum/exhibitions';
 import type { Exhibition as ExhibitionData } from '../museum/exhibitions';
 import { guides } from '../museum/guides';
@@ -225,9 +225,7 @@ export function Exhibition({ id }: { id: string }) {
             <p className="room__lede">{exhibition.game.objective}</p>
             {exhibition.game.kind === 'launch-workshop' && <LaunchWalk exhibition={exhibition} />}
             {exhibition.game.kind === 'relay' && <Relay exhibition={exhibition} />}
-            {exhibition.game.kind === 'quiz' && exhibition.session?.activity?.type === 'quiz' && (
-              <Quiz exhibition={exhibition} config={exhibition.session.activity.config} />
-            )}
+            {exhibition.game.kind === 'harbour' && <Harbour exhibition={exhibition} />}
           </section>
         )}
 

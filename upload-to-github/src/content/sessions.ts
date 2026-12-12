@@ -253,9 +253,9 @@ export const sessions: Session[] = [
     previewSummary:
       'How LinkedIn connects brands with decision makers, and how to be the trusted voice that buyers and AI tools find first.',
     takeaway: 'If AI cannot find you, it cannot recommend you.',
-    activityInvitation: 'Six short questions from the session. Each right answer adds a brand to your Day One list.',
-    activityCta: 'Play The Day One List',
-    activityLabel: 'Six-question game',
+    activityInvitation: 'Light three lanterns in the harbour: sort the content, match the numbers and choose the best moves.',
+    activityCta: 'Play The Day One Harbour',
+    activityLabel: 'Three-station game',
     learningPoints: [
       {
         title: 'LinkedIn is where professional and personal lives meet.',
