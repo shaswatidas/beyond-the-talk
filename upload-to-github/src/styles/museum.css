@@ -3846,3 +3846,20 @@ html[data-calm='true'] .gstand__body, html[data-calm='true'] .stand:not(.is-flip
 
 /* A soft light edge keeps dark outfits readable against dark walls and floors. */
 .corridor__guide .bgw, .companion__figure .bgw { filter: drop-shadow(0 0 1.5px rgba(255, 240, 214, 0.85)) drop-shadow(0 0 7px rgba(255, 226, 170, 0.28)); }
+
+/* Room headings: Bodoni's high-contrast hairlines vanish at display sizes, so cap the optical size and
+   add weight for a clearer, sturdier title against the limestone wall. */
+.room__title,
+.room .section-head h2,
+.room h2 {
+  font-optical-sizing: none;
+  font-variation-settings: 'opsz' 20;
+  font-weight: 600;
+  letter-spacing: 0;
+  color: var(--ink);
+}
+.room__title {
+  font-size: clamp(40px, 5vw, 70px);
+  line-height: 1.06;
+  text-wrap: balance;
+}
