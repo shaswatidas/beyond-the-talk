@@ -218,7 +218,7 @@ export function Exhibition({ id }: { id: string }) {
           </section>
         )}
 
-        {exhibition.perspectiveQuestion && <Perspective exhibition={exhibition} />}
+        <Keepsake exhibition={exhibition} />
 
         <nav className="room__exit" aria-label="Leave the room">
           <a className="btn btn--primary btn--large" href={hrefs.gallery}>
@@ -332,36 +332,100 @@ function LectureSlides({ deck }: { deck: NonNullable<ExhibitionData['session']>[
   return <SlideViewer deck={deck} index={index} onChange={setIndex} />;
 }
 
-function Perspective({ exhibition }: { exhibition: ExhibitionData }) {
-  const { state, dispatch } = useMuseum();
-  const saved = state.reflections[exhibition.id] ?? '';
-  const [text, setText] = useState(saved);
-  const [justSaved, setJustSaved] = useState(false);
+/** The room's one-line lesson, drawn as a postcard that can be copied or saved. Uses only the session's own takeaway. */
+function Keepsake({ exhibition }: { exhibition: ExhibitionData }) {
+  const [note, setNote] = useState('');
+  const learning = exhibition.artefact?.learning ?? exhibition.theme;
+  const speakers = exhibition.session?.speakers.map((speaker) => speaker.name).join(', ') ?? '';
+  const eyebrow = `Beyond the Talk · Exhibition ${exhibition.number} · ${exhibition.organisation}`;
+
+  const copy = async () => {
+    const text = `${exhibition.title}: ${learning} (${eyebrow})`;
+    try {
+      await navigator.clipboard.writeText(text);
+      setNote('Copied. Paste it wherever you like.');
+    } catch {
+      setNote('Copying is not available in this browser. You can select the text on the postcard instead.');
+    }
+  };
+
+  const download = () => {
+    const width = 1200;
+    const height = 800;
+    const canvas = document.createElement('canvas');
+    canvas.width = width;
+    canvas.height = height;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+    const { wall, deep, accent, ink } = exhibition.palette;
+    ctx.fillStyle = wall;
+    ctx.fillRect(0, 0, width, height);
+    ctx.fillStyle = deep;
+    ctx.fillRect(0, 0, width, 150);
+    ctx.fillStyle = '#f5f0e6';
+    ctx.font = '700 26px Manrope, Helvetica, Arial, sans-serif';
+    ctx.textBaseline = 'alphabetic';
+    ctx.fillText(eyebrow.toUpperCase(), 70, 88);
+    ctx.fillStyle = accent;
+    ctx.fillRect(70, 215, 90, 6);
+    ctx.fillStyle = ink;
+    ctx.font = '600 64px "Bodoni Moda Variable", "Bodoni Moda", Georgia, serif';
+    wrap(ctx, exhibition.title, 70, 300, width - 140, 74);
+    ctx.font = '500 38px Manrope, Helvetica, Arial, sans-serif';
+    wrap(ctx, learning, 70, 460, width - 140, 56);
+    ctx.fillStyle = accent;
+    ctx.font = '700 24px Manrope, Helvetica, Arial, sans-serif';
+    ctx.fillText(speakers ? `From a session with ${speakers}` : 'From the session', 70, height - 70);
+    canvas.toBlob((blob) => {
+      if (!blob) return;
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = `Beyond the Talk ${exhibition.title} postcard.png`;
+      link.click();
+      URL.revokeObjectURL(url);
+      setNote('Saved as a picture.');
+    }, 'image/png');
+  };
+
   return (
-    <section className="room__section perspective" aria-labelledby={`perspective-${exhibition.id}`}>
-      <h2 className="section-head" id={`perspective-${exhibition.id}`}>
-        <span aria-hidden="true">+</span>The wall of perspectives
+    <section className="room__section keepsake" aria-labelledby={`keepsake-${exhibition.id}`}>
+      <h2 className="section-head" id={`keepsake-${exhibition.id}`}>
+        <span aria-hidden="true">H</span>Take the lesson with you
       </h2>
-      <label className="perspective__q" htmlFor={`perspective-text-${exhibition.id}`}>
-        {exhibition.perspectiveQuestion}
-      </label>
-      <textarea id={`perspective-text-${exhibition.id}`} value={text} maxLength={2000} rows={4} onChange={(event) => { setText(event.target.value); setJustSaved(false); }} />
-      <div className="perspective__row">
-        <button
-          type="button"
-          className="btn btn--quiet"
-          disabled={text.trim() === saved.trim()}
-          onClick={() => {
-            dispatch({ type: 'reflect', id: exhibition.id, text });
-            setJustSaved(true);
-          }}
-        >
-          Pin it to your wall
+      <figure className="postcard">
+        <figcaption className="postcard__band">{eyebrow}</figcaption>
+        <div className="postcard__body">
+          <h3 className="postcard__title">{exhibition.title}</h3>
+          <p className="postcard__learning">{learning}</p>
+          {speakers && <p className="postcard__from">From a session with {speakers}</p>}
+        </div>
+      </figure>
+      <div className="keepsake__row">
+        <button type="button" className="btn btn--primary" onClick={copy}>
+          Copy the takeaway
         </button>
-        <p className="perspective__note" aria-live="polite">
-          {justSaved ? 'Saved. ' : ''}Your reflection is saved in this browser only. It is not shared or published.
+        <button type="button" className="btn btn--quiet" onClick={download}>
+          Save as a postcard
+        </button>
+        <p className="keepsake__note" aria-live="polite">
+          {note}
         </p>
       </div>
     </section>
   );
+}
+
+function wrap(ctx: CanvasRenderingContext2D, text: string, x: number, y: number, maxWidth: number, lineHeight: number) {
+  let line = '';
+  let cursor = y;
+  for (const word of text.split(' ')) {
+    const test = line ? `${line} ${word}` : word;
+    if (ctx.measureText(test).width > maxWidth && line) {
+      ctx.fillText(line, x, cursor);
+      line = word;
+      cursor += lineHeight;
+    } else line = test;
+  }
+  if (line) ctx.fillText(line, x, cursor);
 }
