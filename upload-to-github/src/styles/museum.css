@@ -1615,14 +1615,17 @@ main:focus {
   padding: 10px var(--gutter) 70px calc(var(--gutter) + var(--companion));
 }
 .room__num {
-  margin: 0 0 14px;
-  font-family: 'Manrope', var(--sans, sans-serif);
-  font-size: clamp(96px, 14vw, 190px);
-  font-weight: 800;
-  letter-spacing: -0.02em;
+  /* Clear space below so the figures never touch the eyebrow line, and a small pull to the left so the 0 lines up with the text edge. */
+  margin: 0 0 clamp(6px, 1.2vw, 16px) -0.035em;
+  font-family: var(--serif);
+  font-size: clamp(110px, 16vw, 220px);
+  /* Same Bodoni as before, but heavier and with a lower optical size so the hairlines (the thin stroke of a 4) stay visible. */
+  font-optical-sizing: none;
+  font-variation-settings: 'opsz' 14;
+  font-weight: 700;
   font-variant-numeric: lining-nums;
-  line-height: 0.85;
-  color: var(--accent);
+  line-height: 1;
+  color: color-mix(in srgb, var(--accent) 80%, transparent);
 }
 .room .eyebrow {
   color: var(--accent);
@@ -2536,6 +2539,7 @@ main:focus {
   align-items: start;
 }
 .plan-sheet {
+  overflow-x: auto;
   padding: 18px;
   background: #fffdf8;
   border: 1px solid rgba(38, 39, 36, 0.25);
@@ -2545,6 +2549,12 @@ main:focus {
   width: 100%;
   height: auto;
   display: block;
+}
+/* On a phone the drawing keeps a readable size and scrolls sideways rather than shrinking its text. */
+.plan-sheet__hint { display: none; margin: 10px 0 0; font-size: 14px; color: var(--ink-soft); }
+@media (max-width: 760px) {
+  .plan { min-width: 600px; }
+  .plan-sheet__hint { display: block; }
 }
 .plan__north {
   font-size: 14px;
@@ -2613,17 +2623,17 @@ main:focus {
 }
 .plan__room-num {
   font-family: var(--serif);
-  font-size: 40px;
+  font-size: 42px;
   fill: var(--charcoal);
 }
 .plan__room-title {
   font-family: var(--serif);
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 600;
   fill: var(--charcoal);
 }
 .plan__room-state {
-  font-size: 11.5px;
+  font-size: 12.5px;
   font-weight: 800;
   letter-spacing: 0.06em;
   text-transform: uppercase;

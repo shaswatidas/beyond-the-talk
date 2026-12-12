@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { exhibitions } from '../museum/exhibitions';
-import { planSpaces, slotFor } from '../museum/floorplan';
+import { CORRIDOR_NORTH, eastWingSlots, planSpaces, slotFor, wrapTitle } from '../museum/floorplan';
 import type { PlanRect } from '../museum/floorplan';
 import { guides } from '../museum/guides';
 import { useGuideVoice } from '../museum/GuideVoice';
@@ -38,14 +38,22 @@ export function FloorPlan({ here }: { here: string }) {
       </header>
       <div className="plan-layout">
         <div className="plan-sheet">
-          <svg viewBox="0 0 1000 720" className="plan" role="group" aria-label="Museum floor plan">
+          <svg viewBox="55 0 890 720" className="plan" role="group" aria-label="Museum floor plan">
             <defs>
               <pattern id="hatch" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
                 <line x1="0" y1="0" x2="0" y2="10" stroke="#C4B8A5" strokeWidth="2" />
               </pattern>
             </defs>
-            <rect x="70" y="40" width="860" height="640" fill="none" stroke="#262724" strokeWidth="1" strokeDasharray="2 6" opacity="0.4" />
-            <text x="920" y="30" textAnchor="end" className="plan__north">N ↑</text>
+            <rect x="70" y="10" width="860" height="670" fill="none" stroke="#262724" strokeWidth="1" strokeDasharray="2 6" opacity="0.4" />
+            <text x="920" y="32" textAnchor="end" className="plan__north">N ↑</text>
+
+            {/* North wing: a second row of rooms, reserved for future exhibitions. */}
+            <g className="plan__wing" aria-label="North wing, reserved for future exhibitions" role="img">
+              {eastWingSlots.map((slot) => (
+                <rect key={slot.x} x={slot.x} y={slot.y} width={slot.w} height={slot.h} />
+              ))}
+              <text x="90" y="32" className="plan__note">North wing · future exhibitions</text>
+            </g>
 
             {planSpaces.map((space) => {
               const body = (
@@ -87,24 +95,21 @@ export function FloorPlan({ here }: { here: string }) {
                   <rect x={rect.x} y={rect.y} width={rect.w} height={rect.h} className="plan__room-fill" />
                   {roomStatus === 'unvisited' && <rect x={rect.x} y={rect.y} width={rect.w} height={rect.h} fill="url(#hatch)" opacity="0.5" />}
                   <text x={rect.x + 16} y={rect.y + 46} className="plan__room-num">{exhibition.number}</text>
-                  <text x={rect.x + 16} y={rect.y + 74} className="plan__room-title">
-                    {exhibition.title.length > 24 ? `${exhibition.title.slice(0, 23)}…` : exhibition.title}
+                  <text x={rect.x + 16} y={rect.y + 76} className="plan__room-title">
+                    {wrapTitle(exhibition.title).map((line, i) => (
+                      <tspan key={line} x={rect.x + 16} dy={i === 0 ? 0 : 19}>
+                        {line}
+                      </tspan>
+                    ))}
                   </text>
                   <text x={rect.x + 16} y={rect.y + rect.h - 18} className="plan__room-state">
                     {roomStatus === 'preparation' ? 'In preparation' : roomStatus === 'completed' ? `Completed · ${state.highScores[exhibition.id] ?? 0} DP` : roomStatus === 'visited' ? 'Visited' : 'Not visited'}
                   </text>
-                  {/* Door into the corridor */}
-                  <line x1={rect.x + rect.w / 2 - 22} y1={rect.y + rect.h} x2={rect.x + rect.w / 2 + 22} y2={rect.y + rect.h} stroke="#F1EEE6" strokeWidth="6" />
+                  {/* Door into the corridor, only for rooms that touch it */}
+                  {rect.y + rect.h === CORRIDOR_NORTH && <line x1={rect.x + rect.w / 2 - 22} y1={rect.y + rect.h} x2={rect.x + rect.w / 2 + 22} y2={rect.y + rect.h} stroke="#F1EEE6" strokeWidth="6" />}
                 </a>
               );
             })}
-
-            {/* East Wing: reserved for future exhibitions beyond the north gallery. */}
-            <g className="plan__wing" aria-label="East Wing, reserved for future exhibitions" role="img">
-              <rect x="720" y="60" width="190" height="310" />
-              <text x="815" y="205" textAnchor="middle" className="plan__label">East Wing</text>
-              <text x="815" y="225" textAnchor="middle" className="plan__note">Future exhibitions</text>
-            </g>
 
             {/* Doors from the corridor to the south rooms and reception */}
             <g stroke="#F1EEE6" strokeWidth="6">
@@ -115,13 +120,14 @@ export function FloorPlan({ here }: { here: string }) {
             </g>
 
             {hereRect && (
-              <g className="plan__here" transform={here.startsWith('exhibition:') ? `translate(${hereRect.x + hereRect.w - 26} ${hereRect.y + 26})` : `translate(${hereRect.x + hereRect.w / 2} ${hereRect.y + hereRect.h / 2 + (here === 'gallery' ? 0 : -18)})`}>
+              <g className="plan__here" transform={here.startsWith('exhibition:') ? `translate(${hereRect.x + hereRect.w - 26} ${hereRect.y + 26})` : here === 'gallery' ? `translate(${hereRect.x + 40} ${hereRect.y + hereRect.h / 2})` : here === 'entrance' ? `translate(${hereRect.x + hereRect.w + 16} ${hereRect.y + hereRect.h / 2})` : `translate(${hereRect.x + hereRect.w / 2} ${hereRect.y + hereRect.h / 2 - 34})`}>
                 <circle r="14" className="plan__here-pulse" />
                 <circle r="7" />
-                <text x="-16" y="5" textAnchor="end" className="plan__here-label">You are here</text>
+                <text x={here === 'gallery' || here === 'entrance' ? 20 : -16} y="5" textAnchor={here === 'gallery' || here === 'entrance' ? 'start' : 'end'} className="plan__here-label">You are here</text>
               </g>
             )}
           </svg>
+          <p className="plan-sheet__hint">Swipe sideways to see the whole plan.</p>
           <ul className="plan-key" aria-label="Key">
             <li><span className="plan-key__swatch is-unvisited" /> Not visited</li>
             <li><span className="plan-key__swatch is-visited" /> Visited</li>
