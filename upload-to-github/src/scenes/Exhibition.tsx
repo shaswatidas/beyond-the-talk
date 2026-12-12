@@ -29,9 +29,9 @@ const ROOM_PHOTOS: Record<string, { src: string; plates: { src: string; rect: Re
   'ai-marketing-team': {
     src: '/museum/room-02.jpg',
     plates: [
-      { src: '/museum/plates/marketing-left.jpg', rect: { left: '17.5%', top: '36.4%', width: '8.7%', height: '13.6%' } },
+      { src: '/museum/plates/marketing-left.jpg', rect: { left: '17.5%', top: '36.4%', width: '8.7%', height: '15%' } },
       { src: '/museum/plates/marketing-centre.jpg', rect: { left: '39.2%', top: '27.3%', width: '21.5%', height: '27.4%' } },
-      { src: '/museum/plates/marketing-right.jpg', rect: { left: '74%', top: '36.4%', width: '8.3%', height: '13.6%' } },
+      { src: '/museum/plates/marketing-right.jpg', rect: { left: '74%', top: '36.4%', width: '8.3%', height: '15%' } },
     ],
   },
 };
