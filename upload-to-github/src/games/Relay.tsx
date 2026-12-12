@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react';
 import { nickGohFlashcards } from '../content/nick-goh-flashcards';
 import type { Exhibition } from '../museum/exhibitions';
 import { GameResult } from './GameShell';
-import { StationControls } from './LaunchWorkshop';
+import { StationControls } from './StationControls';
 import { proportionalScore, stableShuffle } from './scoring';
 import { useGame } from './useGame';
 

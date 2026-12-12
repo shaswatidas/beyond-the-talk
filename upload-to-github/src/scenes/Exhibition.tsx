@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { SlideViewer } from '../components/SlideViewer';
 import type { Speaker } from '../content/types';
-import { LaunchWorkshop } from '../games/LaunchWorkshop';
+import { LaunchWalk } from '../games/LaunchWalk';
 import { Relay } from '../games/Relay';
 import { exhibitions, findExhibition } from '../museum/exhibitions';
 import type { Exhibition as ExhibitionData } from '../museum/exhibitions';
@@ -198,52 +198,22 @@ export function Exhibition({ id }: { id: string }) {
         </section>
       </div>
 
-      {/* F. The moment that stayed with me */}
-      <section className="moment" aria-labelledby="moment">
-        <div className="moment__beam" aria-hidden="true" />
-        <p className="eyebrow moment__eyebrow" id="moment">
-          F · The moment that stayed with me
-        </p>
-        <blockquote className="moment__quote">
-          <p>{session.takeaway}</p>
-        </blockquote>
-        {exhibition.stayedWhy && (
-          <p className="moment__why">
-            <span className="tag tag--curator">Why it stayed</span> {exhibition.stayedWhy}
-          </p>
-        )}
-      </section>
-
       <div className="room__body">
-        {/* G. Beyond the exhibition */}
-        <section className="room__section" aria-labelledby="beyond">
-          <SectionHead id="beyond" letter="G" title="Beyond the exhibition" />
-          {exhibition.connections.length > 0 && (
-            <div className="connections">
-              {exhibition.connections.map((connection) => {
-                const target = findExhibition(connection.to);
-                return (
-                  <p key={connection.to} className="connection">
-                    <span className="tag">Connection</span> {connection.text}{' '}
-                    {target && <a href={hrefs.exhibition(target.id)}>Visit Exhibition {target.number}</a>}
-                  </p>
-                );
-              })}
-            </div>
-          )}
-          <p className="placeholder-note">
-            <strong>Curator&apos;s placeholder.</strong> Additional research, real-world examples, practical applications and open questions
-            for this room will be added by Shaswati. Nothing has been written here on her behalf.
-          </p>
-          {session.slides && <Slides deck={session.slides} />}
-        </section>
+        {/* F. The lecture slides */}
+        {session.slides && (
+          <section className="room__section" aria-labelledby="slides">
+            <SectionHead id="slides" letter="F" title="The lecture slides" />
+            <p className="tag tag--speaker">From the session</p>
+            <LectureSlides deck={session.slides} />
+          </section>
+        )}
 
-        {/* H. The interactive installation, and I. Take something with you */}
+        {/* G. The interactive installation, then taking something with you */}
         {exhibition.game && (
           <section className="room__section installation" aria-labelledby="installation">
-            <SectionHead id="installation" letter="H" title={`Installation: ${exhibition.game.title}`} />
+            <SectionHead id="installation" letter="G" title={`Installation: ${exhibition.game.title}`} />
             <p className="room__lede">{exhibition.game.objective}</p>
-            {exhibition.game.kind === 'launch-workshop' && <LaunchWorkshop exhibition={exhibition} />}
+            {exhibition.game.kind === 'launch-workshop' && <LaunchWalk exhibition={exhibition} />}
             {exhibition.game.kind === 'relay' && <Relay exhibition={exhibition} />}
           </section>
         )}
@@ -357,17 +327,9 @@ function LearningCase({ number, title, summary, detail }: { number: number; titl
   );
 }
 
-function Slides({ deck }: { deck: NonNullable<ExhibitionData['session']>['slides'] & object }) {
+function LectureSlides({ deck }: { deck: NonNullable<ExhibitionData['session']>['slides'] & object }) {
   const [index, setIndex] = useState(0);
-  const [open, setOpen] = useState(false);
-  return (
-    <div className="archive-drawer">
-      <button type="button" className="archive-drawer__toggle" aria-expanded={open} onClick={() => setOpen((value) => !value)}>
-        <span>From the archive</span> The session slides · {deck.slides.length} slides
-      </button>
-      {open && <SlideViewer deck={deck} index={index} onChange={setIndex} />}
-    </div>
-  );
+  return <SlideViewer deck={deck} index={index} onChange={setIndex} />;
 }
 
 function Perspective({ exhibition }: { exhibition: ExhibitionData }) {

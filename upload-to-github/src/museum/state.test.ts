@@ -60,7 +60,7 @@ describe('stored state', () => {
 });
 
 describe('installation scoring', () => {
-  it('scores the Launch Workshop to exactly 100 when everything is right', () => {
+  it('scores the Launch Walk to exactly 100 when everything is right', () => {
     const helpful = launchLabActivity.brief.choices.filter((c) => c.helpful).map((c) => c.id);
     const tools = Object.fromEntries(launchLabActivity.tools.tasks.map((t) => [t.id, t.answer]));
     const order = launchLabActivity.launch.steps.map((s) => s.id);

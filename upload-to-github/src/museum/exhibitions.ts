@@ -79,11 +79,11 @@ const museumDetails: Record<string, MuseumDetail> = {
     game: {
       id: 'launchlab',
       kind: 'launch-workshop',
-      title: 'The Launch Workshop',
-      objective: 'Take an example portfolio from a vague request to a live link, in three stations.',
+      title: 'The Launch Walk',
+      objective: 'Walk your guide along the harbour: pick up the brief, take each task to its tool bench, then walk the launch route in order.',
       max: 100,
       rationale:
-        'The session was about a process: a brief, then tools with distinct roles, then a route to launch. An assembly installation asks you to rebuild that process in order, so the structure of the talk becomes something you do rather than read.',
+        'The session was about a process: a brief, then tools with distinct roles, then a route to launch. A walk along a harbour lets you rebuild that process in order, so the structure of the talk becomes something you do rather than read.',
     },
     artefact: {
       id: 'four-part-key',
