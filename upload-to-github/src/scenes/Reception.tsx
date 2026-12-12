@@ -32,10 +32,12 @@ export function Reception() {
         dispatch({ type: 'admit', date: new Date().toISOString().slice(0, 10) });
         window.setTimeout(() => {
           setIssued(true);
-          passRef.current?.focus();
+          passRef.current?.focus({ preventScroll: true });
         }, calm ? 0 : 500);
       }
       speak(`reception-${id}`, guides[id].dialogue.reception, { repeat: true });
+      // Move down to the pass automatically.
+      window.setTimeout(() => document.getElementById('atrium-floor')?.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'center' }), calm ? 0 : 750);
     }, calm ? 0 : 500);
   };
 
@@ -67,7 +69,22 @@ export function Reception() {
     );
     if (framed) {
       return (
-        <li key={guide.id} className={cls} style={ground} onMouseEnter={() => setHovered(guide.id)} onMouseLeave={() => setHovered(null)}>
+        <li
+          key={guide.id}
+          className={cls}
+          style={ground}
+          onMouseEnter={() => setHovered(guide.id)}
+          onMouseLeave={(event) => {
+            setHovered(null);
+            event.currentTarget.style.setProperty('--px', '0');
+            event.currentTarget.style.setProperty('--py', '0');
+          }}
+          onMouseMove={(event) => {
+            const r = event.currentTarget.getBoundingClientRect();
+            event.currentTarget.style.setProperty('--px', (((event.clientX - r.left) / r.width) * 2 - 1).toFixed(3));
+            event.currentTarget.style.setProperty('--py', (((event.clientY - r.top) / r.height) * 2 - 1).toFixed(3));
+          }}
+        >
           <div className="stand__card">
             <button
               type="button"
@@ -131,7 +148,7 @@ export function Reception() {
         <ul className="stands stands--mobile">{guideList.map((g, i) => renderGuide(g, i, false))}</ul>
       </section>
 
-      <div className="atrium__floor">
+      <div className="atrium__floor" id="atrium-floor">
         {chosen && (
           <div className="stepped" key={chosen}>
             <img className="stepped__img" src={`/museum/guides/${chosen}.webp`} alt={`${guides[chosen].name}, your guide`} />

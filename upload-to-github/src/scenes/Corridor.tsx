@@ -1,6 +1,4 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { GuideFigure } from '../components/GuideFigure';
-import type { GuideState } from '../components/GuideFigure';
 import { exhibitions } from '../museum/exhibitions';
 import type { Exhibition } from '../museum/exhibitions';
 import { guides } from '../museum/guides';
@@ -52,9 +50,7 @@ export function Corridor() {
   const { speak, line } = useGuideVoice();
   const sectionRef = useRef<HTMLElement>(null);
   const wallRef = useRef<HTMLDivElement>(null);
-  const phaseRef = useRef(0);
   const [size, setSize] = useState({ s: 1, vw: 1200, vh: 900 });
-  const [walk, setWalk] = useState<{ moving: boolean; facing: 1 | -1 }>({ moving: false, facing: 1 });
   const [near, setNear] = useState<number | null>(null);
   const guide = state.guide ? guides[state.guide] : null;
 
@@ -86,32 +82,12 @@ export function Corridor() {
   // Scroll-linked camera, guide walk phase and entrance proximity.
   useEffect(() => {
     let frame = 0;
-    let lastCam = -1;
-    let lastMove = 0;
-    let moving = false;
-    let facing: 1 | -1 = 1;
     let nearIndex: number | null = null;
-    const tick = (now: number) => {
+    const tick = () => {
       const section = sectionRef.current;
       if (section) {
         const local = window.scrollY - section.offsetTop;
         const cam = Math.min(distance, Math.max(0, local)) / size.s;
-        if (lastCam < 0) lastCam = cam;
-        const delta = cam - lastCam;
-        if (Math.abs(delta) > 0.2) {
-          phaseRef.current += Math.min(Math.abs(delta), 60) * 0.045;
-          lastMove = now;
-          const nextFacing: 1 | -1 = delta > 0 ? 1 : -1;
-          if (nextFacing !== facing || !moving) {
-            facing = nextFacing;
-            moving = true;
-            setWalk({ moving: true, facing });
-          }
-        } else if (moving && now - lastMove > 140) {
-          moving = false;
-          setWalk({ moving: false, facing });
-        }
-        lastCam = cam;
         wallRef.current?.style.setProperty('transform', `translate3d(${-cam}px,0,0)`);
         const guideX = cam + (size.vw / size.s) * GUIDE_SCREEN;
         let found: number | null = null;
@@ -146,7 +122,6 @@ export function Corridor() {
     window.scrollTo({ top: section.offsetTop + Math.max(0, cam * size.s), behavior: calm ? 'auto' : 'smooth' });
   };
 
-  const guideState: GuideState = walk.moving && !calm ? 'walk' : near !== null ? 'point' : 'idle';
   const nearExhibition = near !== null ? exhibitions[near] : null;
 
   return (
@@ -198,11 +173,6 @@ export function Corridor() {
               </div>
             </div>
 
-            {guide && state.prefs.guideVisible && (
-              <div className="corridor__guide" style={{ left: `${(size.vw / size.s) * GUIDE_SCREEN - 70}px`, top: `${PHOTO.floorY * WORLD_H - 300}px` }}>
-                <GuideFigure guide={guide.id} state={guideState} phaseRef={phaseRef} facing={walk.facing} calm={calm} />
-              </div>
-            )}
           </div>
           {nearExhibition && (
             <div className="nearby" aria-hidden="true">

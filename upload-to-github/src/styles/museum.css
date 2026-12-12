@@ -3689,3 +3689,64 @@ html[data-calm='true'] *::after {
 .stand__face--back { padding-top: 6px; padding-bottom: 6px; }
 .stands--framed .stand__face--back .stand__meta:last-of-type { display: none; }
 .stand.is-flipped .stand__face--back { pointer-events: auto; }
+
+/* ---------- Photographic guide portraits (companion, studio, pass) ---------- */
+.gphoto {
+  position: relative;
+  display: block;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border: 3px solid #b8924f;
+  border-radius: 50% 50% 6px 6px / 38% 38% 6px 6px;
+  background: radial-gradient(90% 70% at 40% 25%, rgba(255, 248, 232, 0.45), transparent 70%), linear-gradient(180deg, var(--ground), var(--ground-deep));
+  box-shadow: 0 10px 24px rgba(20, 10, 8, 0.45), inset 0 0 12px rgba(30, 20, 10, 0.4);
+}
+.gphoto__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; transition: opacity 0.3s; }
+.gphoto__img--wave { opacity: 0; }
+.gphoto.is-greeting .gphoto__img--still { opacity: 0; }
+.gphoto.is-greeting .gphoto__img--wave { opacity: 1; }
+.companion__figure { width: clamp(92px, 9.5vw, 150px); }
+.companion__figure .gphoto { width: 100%; }
+@media (max-width: 1080px) { .companion__figure { width: 92px; } }
+@media (max-width: 760px) { .companion__figure { width: 64px; } .companion__figure .gphoto { border-width: 2px; } }
+.sketch .gphoto { width: 100%; border-width: 2px; box-shadow: none; filter: none; }
+
+/* ---------- Depth: the standing companion and the tilting frames ---------- */
+.companion__figure { width: clamp(112px, 11vw, 176px); }
+@media (max-width: 1080px) { .companion__figure { width: 104px; } }
+@media (max-width: 760px) { .companion__figure { width: 76px; } }
+.gstand { position: relative; display: block; width: 100%; aspect-ratio: 4 / 5; perspective: 650px; }
+.gstand__floor {
+  position: absolute;
+  left: -8%;
+  right: -8%;
+  bottom: -2%;
+  height: 12%;
+  background: radial-gradient(50% 50% at 50% 50%, rgba(10, 4, 4, 0.55), transparent 72%);
+  filter: blur(3px);
+}
+.gstand__body {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transform-origin: 50% 100%;
+  transform: rotateY(calc(var(--px, 0) * 14deg)) rotateX(calc(var(--py, 0) * -5deg));
+  transition: transform 0.35s var(--ease);
+}
+.gstand__img, .gstand__shadow { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: bottom; }
+.gstand__img { transform: translateZ(0); filter: drop-shadow(0 10px 14px rgba(20, 10, 8, 0.5)) saturate(1.04) contrast(1.03); }
+.gstand__shadow { transform: translateZ(-46px) translate(calc(var(--px, 0) * -10px), 6px) scale(0.98); filter: brightness(0) blur(7px); opacity: 0.45; }
+.gstand__rim {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(100deg, rgba(255, 236, 196, calc(0.12 + var(--px, 0) * -0.08)), transparent 30%);
+  mix-blend-mode: soft-light;
+  -webkit-mask: linear-gradient(#000, #000);
+}
+.stands--framed .stand { perspective: 900px; }
+.stand:not(.is-flipped) .stand__card { transform: rotateY(calc(var(--px, 0) * 7deg)) rotateX(calc(var(--py, 0) * -6deg)); transition: transform 0.25s var(--ease); }
+.stand:not(.is-flipped) .stand__img { transform: translate(calc(var(--px, 0) * -6px), calc(var(--py, 0) * -4px)) scale(1.05); }
+.stand.is-open:not(.is-flipped) .stand__card { box-shadow: 0 22px 40px rgba(0, 0, 0, 0.55); }
+html[data-calm='true'] .gstand__body, html[data-calm='true'] .stand:not(.is-flipped) .stand__card, html[data-calm='true'] .stand:not(.is-flipped) .stand__img { transform: none !important; }
+.museum--reception .companion__figure { display: none; }

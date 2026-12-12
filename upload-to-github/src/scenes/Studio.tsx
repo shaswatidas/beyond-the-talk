@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { GuideFigure } from '../components/GuideFigure';
+import { GuidePhoto } from '../components/GuidePhoto';
 import { guideList, guides } from '../museum/guides';
 import { useGuideVoice } from '../museum/GuideVoice';
 import { useMuseum } from '../museum/MuseumProvider';
@@ -37,7 +37,7 @@ export function Studio() {
           <div className="sketches">
             {guideList.map((item) => (
               <div key={item.id} className="sketch">
-                <GuideFigure guide={item.id} state="idle" calm shadow={false} />
+                <GuidePhoto guide={item.id} />
                 <span>{item.name}</span>
               </div>
             ))}

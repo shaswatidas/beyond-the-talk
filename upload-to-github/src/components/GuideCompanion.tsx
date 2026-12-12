@@ -2,12 +2,12 @@ import { useEffect, useState } from 'react';
 import { guides } from '../museum/guides';
 import { useGuideVoice } from '../museum/GuideVoice';
 import { useMuseum } from '../museum/MuseumProvider';
-import { GuideFigure } from './GuideFigure';
+import { GuidePhoto } from './GuidePhoto';
 
 /**
  * The selected guide in its companion position: standing in the left gutter of a room, with a
  * museum-style caption panel beside it. It never sits over text or controls; rooms keep that gutter free.
- * `inScene` hides the figure (the corridor draws its own) but keeps the captions.
+ * `inScene` only changes the caption position in the corridor.
  */
 export function GuideCompanion({ inScene = false }: { inScene?: boolean }) {
   const { state, calm } = useMuseum();
@@ -27,14 +27,14 @@ export function GuideCompanion({ inScene = false }: { inScene?: boolean }) {
 
   if (!state.guide) return null;
   const guide = guides[state.guide];
-  const showFigure = !inScene && state.prefs.guideVisible;
+  const showFigure = state.prefs.guideVisible;
   const showLine = state.prefs.dialogue && line;
 
   return (
     <aside className={`companion${inScene ? ' companion--scene' : ''}`} aria-label={`Your guide, ${guide.name}`}>
       {showFigure && (
         <div className={`companion__figure${arrived ? '' : ' companion__figure--arriving'}`}>
-          <GuideFigure guide={guide.id} state={arrived ? pose : 'walk'} calm={calm} />
+          <GuidePhoto guide={guide.id} variant="stand" state={arrived ? pose : 'idle'} />
         </div>
       )}
       {showLine && (
