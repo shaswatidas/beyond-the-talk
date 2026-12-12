@@ -1195,11 +1195,6 @@ main:focus {
 .wall-text__rule { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 2px 0 10px; color: #b58a45; }
 .wall-text__rule::before, .wall-text__rule::after { content: ''; width: 46px; height: 1px; background: currentColor; opacity: .7; }
 .wall-text__rule i { width: 7px; height: 7px; transform: rotate(45deg); background: currentColor; }
-.wall-text__rooms { list-style: none; margin: 12px 0 0; padding: 9px 0 0; border-top: 1px solid rgba(62, 63, 57, .22); display: grid; gap: 7px; text-align: left; }
-.wall-text__rooms li { display: grid; grid-template-columns: 24px 1fr auto; gap: 8px; align-items: baseline; font-size: 11.5px; line-height: 1.25; color: #262724; }
-.wall-text__rooms b { font-family: var(--serif); font-size: 16px; font-weight: 500; color: var(--oxblood); }
-.wall-text__rooms span { font-weight: 700; }
-.wall-text__rooms em { font-style: normal; font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; color: #6b6a63; }
 .wall-text__arrow { display: inline-block; animation: wall-nudge 1.6s ease-in-out infinite; }
 @keyframes wall-nudge { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(6px); } }
 @media (prefers-reduced-motion: reduce) { .wall-text__arrow { animation: none; } }
