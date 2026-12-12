@@ -1615,7 +1615,8 @@ main:focus {
   padding: 10px var(--gutter) 70px calc(var(--gutter) + var(--companion));
 }
 .room__num {
-  margin: 0 0 -10px;
+  /* Clear space below so the figures never touch the eyebrow line, and a small pull to the left so the 0 lines up with the text edge. */
+  margin: 0 0 clamp(6px, 1.2vw, 16px) -0.035em;
   font-family: var(--serif);
   font-size: clamp(110px, 16vw, 220px);
   /* Same Bodoni as before, but heavier and with a lower optical size so the hairlines (the thin stroke of a 4) stay visible. */
@@ -1623,7 +1624,7 @@ main:focus {
   font-variation-settings: 'opsz' 14;
   font-weight: 700;
   font-variant-numeric: lining-nums;
-  line-height: 0.85;
+  line-height: 1;
   color: color-mix(in srgb, var(--accent) 80%, transparent);
 }
 .room .eyebrow {
