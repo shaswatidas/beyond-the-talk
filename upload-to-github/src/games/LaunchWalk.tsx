@@ -234,7 +234,14 @@ export function LaunchWalk({ exhibition }: { exhibition: Exhibition }) {
       );
       showPose(right ? 'celebrate' : 'think');
     } else if (station === 'route') {
-      if (visits.includes(spot.id) || routeDone) return;
+      if (visits.includes(spot.id)) {
+        // Choosing a placed step again takes it back, and the later steps move up.
+        setVisits((list) => list.filter((id) => id !== spot.id));
+        setFlash({ tone: 'good', text: `Taken back: "${spot.label}". The steps after it have moved up one place.` });
+        showPose('idle');
+        return;
+      }
+      if (routeDone) return;
       const index = visits.length;
       const right = correctOrder[index] === spot.id;
       setVisits((list) => [...list, spot.id]);
@@ -356,7 +363,7 @@ export function LaunchWalk({ exhibition }: { exhibition: Exhibition }) {
               ) : (
                 `All ${config.tools.tasks.length} tasks are placed. You got ${config.tools.tasks.filter((task) => answers[task.id] === task.answer).length} right.`
               ))}
-            {station === 'route' && <>{config.launch.framing} Visit the five steps in the order they have to happen.</>}
+            {station === 'route' && <>{config.launch.framing} Visit the five steps in the order they have to happen. Changed your mind? Choose a numbered step again to take it back.</>}
           </p>
 
           {station === 'tools' && (
