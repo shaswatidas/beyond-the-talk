@@ -3595,3 +3595,20 @@ html[data-calm='true'] *::after {
     transition-duration: 0.001ms !important;
   }
 }
+
+/* Reception hint: set on a dark plaque so it reads clearly against the wall and lamps. */
+.salon__head .atrium__lede {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 8px 22px 9px;
+  max-width: none;
+  font-size: clamp(13px, 1.15vw, 16px);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: #fbf3e2;
+  text-shadow: none;
+  background: rgba(22, 12, 14, 0.88);
+  border: 1px solid rgba(217, 181, 106, 0.7);
+  border-radius: 999px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+}
