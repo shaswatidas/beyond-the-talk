@@ -39,60 +39,60 @@ export function Reception() {
 
   const picked = (id: GuideId) => choose(id);
 
+  const renderGuide = (guide: (typeof guideList)[number], index: number, framed: boolean) => {
+    const isChosen = chosen === guide.id;
+    const open = hovered === guide.id;
+    return (
+      <li
+        key={guide.id}
+        className={`stand stand--${index + 1}${open ? ' is-open' : ''}${isChosen ? ' is-chosen' : ''}${chosen && !isChosen ? ' is-other' : ''}`}
+        style={{ ['--ground' as string]: guide.colours.ground, ['--ground-deep' as string]: guide.colours.groundDeep }}
+        onMouseEnter={() => setHovered(guide.id)}
+        onMouseLeave={() => setHovered(null)}
+      >
+        <div className="stand__about" aria-hidden="true">
+          <p className="stand__num">Guide {guide.number}</p>
+          <h2 className="stand__name">{guide.name}</h2>
+          <p className="stand__role">{guide.role}</p>
+          <p className="stand__quote">“{guide.introduction}”</p>
+          <p className="stand__meta">{guide.personality}</p>
+          <p className="stand__meta">
+            <em>Moves with</em> {guide.movement.toLowerCase()}
+          </p>
+          {framed && <p className="stand__hint">{isChosen ? `${guide.name} is your guide` : `Click the portrait to walk with ${guide.name}`}</p>}
+        </div>
+        <button
+          type="button"
+          className="stand__figure"
+          aria-pressed={isChosen}
+          aria-label={`${isChosen ? `${guide.name} is your guide` : `Walk with ${guide.name}`}, ${guide.role}. ${guide.personality}`}
+          onClick={() => picked(guide.id)}
+          onFocus={() => setHovered(guide.id)}
+          onBlur={() => setHovered(null)}
+        >
+          <img className="stand__img stand__img--still" src={`/museum/guides/${guide.id}.webp`} alt="" decoding="async" />
+          <img className="stand__img stand__img--wave" src={`/museum/guides/${guide.id}-wave.webp`} alt="" decoding="async" />
+        </button>
+        <p className="stand__plate" aria-hidden="true">
+          {guide.name} <span>{guide.role}</span>
+        </p>
+      </li>
+    );
+  };
+
   return (
     <main className="atrium" id="main">
       <section className="salon" aria-label="The Gallery of Guides">
         <div className="photo-stage salon__stage">
           <img className="photo-stage__img" src="/museum/reception.jpg" alt="" decoding="async" fetchPriority="high" />
+          <ul className="stands stands--framed">{guideList.map((g, i) => renderGuide(g, i, true))}</ul>
         </div>
         <header className="salon__head">
           <p className="eyebrow">Reception · The Gallery of Guides</p>
           <h1 className="atrium__title">Who will walk with you?</h1>
           <p className="atrium__lede">Meet the guides, then choose who walks with you.</p>
         </header>
-        <ul className="stands">
-          {guideList.map((guide, index) => {
-            const isChosen = chosen === guide.id;
-            const open = hovered === guide.id;
-            return (
-              <li
-                key={guide.id}
-                className={`stand stand--${index + 1}${open ? ' is-open' : ''}${isChosen ? ' is-chosen' : ''}${chosen && !isChosen ? ' is-other' : ''}`}
-                onMouseEnter={() => setHovered(guide.id)}
-                onMouseLeave={() => setHovered(null)}
-              >
-                <div className="stand__about" aria-hidden="true">
-                  <p className="stand__num">Guide {guide.number}</p>
-                  <h2 className="stand__name">{guide.name}</h2>
-                  <p className="stand__role">{guide.role}</p>
-                  <p className="stand__quote">“{guide.introduction}”</p>
-                  <p className="stand__meta">{guide.personality}</p>
-                  <p className="stand__meta">
-                    <em>Moves with</em> {guide.movement.toLowerCase()}
-                  </p>
-                </div>
-                <button
-                  type="button"
-                  className="stand__figure"
-                  aria-pressed={isChosen}
-                  aria-label={`${isChosen ? `${guide.name} is your guide` : `Walk with ${guide.name}`}, ${guide.role}. ${guide.personality}`}
-                  onClick={() => picked(guide.id)}
-                  onFocus={() => setHovered(guide.id)}
-                  onBlur={() => setHovered(null)}
-                >
-                  <img className="stand__img stand__img--still" src={`/museum/guides/${guide.id}.webp`} alt="" decoding="async" />
-                  <img className="stand__img stand__img--wave" src={`/museum/guides/${guide.id}-wave.webp`} alt="" decoding="async" />
-                </button>
-                <p className="stand__cta" aria-hidden="true">
-                  {isChosen ? `${guide.name} is your guide` : `Walk with ${guide.name}`} <span>→</span>
-                </p>
-                <p className="stand__plate" aria-hidden="true">
-                  {guide.name} <span>{guide.role}</span>
-                </p>
-              </li>
-            );
-          })}
-        </ul>
+        <ul className="stands stands--mobile">{guideList.map((g, i) => renderGuide(g, i, false))}</ul>
       </section>
 
       <div className="atrium__floor">
