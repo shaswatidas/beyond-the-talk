@@ -708,7 +708,7 @@ main:focus {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: linear-gradient(180deg, rgba(20, 10, 12, 0.55), transparent 22%, transparent 62%, rgba(26, 12, 15, 0.92) 100%);
+  background: linear-gradient(180deg, rgba(20, 10, 12, 0.78), rgba(20, 10, 12, 0.3) 32%, transparent 55%, rgba(26, 12, 15, 0.85) 100%);
 }
 /* The empty canvases in the photograph: the guides are painted into them. */
 .salon__canvas {
@@ -734,9 +734,9 @@ main:focus {
 }
 .salon__head {
   position: absolute;
-  z-index: 2;
+  z-index: 3;
   left: 50%;
-  bottom: 4vh;
+  top: calc(var(--header-h, 64px) + 2.5vh);
   transform: translateX(-50%);
   width: min(900px, calc(100% - 2 * var(--gutter)));
   text-align: center;
@@ -912,10 +912,16 @@ main:focus {
   width: clamp(110px, 12vw, 160px);
   animation: stepout 1.3s var(--ease) both;
 }
-.stepped svg {
+.stepped__img {
   width: 100%;
   height: auto;
   display: block;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: top;
+  border-radius: 50% 50% 8px 8px / 38% 38% 8px 8px;
+  border: 3px solid #b8924f;
+  background: #2a1a14;
 }
 @keyframes stepout {
   from { opacity: 0; transform: translateY(-60%) scale(0.7); }
@@ -3431,6 +3437,144 @@ main:focus {
     width: auto;
     padding: 26px var(--gutter) 0;
   }
+}
+
+
+/* ---------- Standing guides (realistic portraits) ---------- */
+.stands {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: clamp(8px, 3vw, 56px);
+  pointer-events: none;
+}
+.stand {
+  --fig-h: min(50vh, 36vw);
+  position: relative;
+  width: calc(var(--fig-h) * 0.8);
+  height: calc(var(--fig-h) + min(23vh, 20vw));
+  pointer-events: none;
+  transition: opacity 0.5s, filter 0.5s;
+}
+.stand.is-other { filter: saturate(0.5) brightness(0.65); }
+/* The about card sits behind the guide: it rises above their head on hover. */
+.stand__about {
+  position: absolute;
+  z-index: 1;
+  left: -12%;
+  right: -12%;
+  top: 0;
+  bottom: calc(var(--fig-h) * 0.42);
+  padding: clamp(12px, 1.4vw, 20px) clamp(14px, 1.8vw, 26px) 0;
+  background: linear-gradient(180deg, rgba(30, 18, 14, 0.98), rgba(46, 24, 28, 0.97));
+  border: 1px solid #b8924f;
+  border-radius: 14px 14px 0 0;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.5), inset 0 0 0 4px rgba(184, 146, 79, 0.12);
+  color: #f1e6d0;
+  text-align: center;
+  opacity: 0;
+  transform: translateY(22%);
+  transition: opacity 0.45s var(--ease), transform 0.6s var(--ease);
+  overflow: hidden;
+}
+.stand.is-open .stand__about,
+.stand.is-chosen .stand__about { opacity: 1; transform: none; }
+.stand.is-chosen:not(.is-open) .stand__about { opacity: 0; transform: translateY(22%); }
+.stand__num { margin: 0; font-size: 10px; font-weight: 800; letter-spacing: 0.22em; text-transform: uppercase; color: #d9b56a; }
+.stand__name { margin: 2px 0 0; font-family: var(--serif); font-size: clamp(20px, 2.2vw, 32px); font-weight: 500; line-height: 1.05; color: #fbf3e2; }
+.stand__role { margin: 2px 0 6px; font-family: var(--serif); font-style: italic; font-size: clamp(12px, 1.1vw, 16px); color: #d9b56a; }
+.stand__quote { margin: 0 0 6px; font-family: var(--serif); font-size: clamp(11px, 1vw, 14.5px); line-height: 1.35; }
+.stand__meta { margin: 0 0 4px; font-size: clamp(10px, 0.85vw, 12.5px); line-height: 1.4; color: rgba(241, 230, 208, 0.8); }
+.stand__meta em { font-style: normal; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; font-size: 0.85em; color: #d9b56a; }
+.stand__figure {
+  position: absolute;
+  z-index: 2;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: var(--fig-h);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  pointer-events: auto;
+  filter: drop-shadow(0 14px 22px rgba(0, 0, 0, 0.55));
+  transition: transform 0.6s var(--ease);
+  -webkit-tap-highlight-color: transparent;
+}
+.stand.is-open .stand__figure { transform: translateY(-1.5%) scale(1.015); }
+.stand__figure:focus-visible { outline: 2px solid #d9b56a; outline-offset: 4px; border-radius: 8px; }
+.stand__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: bottom;
+  transition: opacity 0.35s;
+}
+.stand__img--wave { opacity: 0; }
+.stand.is-open .stand__img--still { opacity: 0; }
+.stand.is-open .stand__img--wave { opacity: 1; }
+.stand__cta, .stand__plate {
+  position: absolute;
+  z-index: 3;
+  left: 50%;
+  transform: translateX(-50%);
+  margin: 0;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.stand__plate {
+  bottom: 2.2vh;
+  padding: 5px 16px 6px;
+  background: linear-gradient(180deg, #d9b56a, #a8803f);
+  border-radius: 3px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: clamp(13px, 1.2vw, 17px);
+  color: #2a1a10;
+  transition: opacity 0.3s;
+}
+.stand__plate span { font-family: var(--sans); font-size: 0.62em; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase; margin-left: 6px; opacity: 0.75; }
+.stand__cta {
+  bottom: 2.2vh;
+  padding: 8px 20px;
+  border-radius: 999px;
+  background: #792f3d;
+  border: 1px solid #d9b56a;
+  color: #fbf3e2;
+  font-weight: 800;
+  font-size: clamp(11px, 1vw, 14px);
+  letter-spacing: 0.08em;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.stand.is-open .stand__cta { opacity: 1; }
+.stand.is-open .stand__plate { opacity: 0; }
+.stand.is-chosen .stand__plate { opacity: 1; background: linear-gradient(180deg, #a9b08f, #777d68); }
+.stand.is-chosen.is-open .stand__plate { opacity: 0; }
+
+@media (max-aspect-ratio: 1/1) {
+  .salon { min-height: 0; height: auto; padding: calc(var(--header-h, 64px) + 20px) 0 40px; }
+  .salon::after { background: rgba(20, 10, 12, 0.7); }
+  .salon__stage { inset: 0; left: 0; top: 0; width: 100%; height: 100%; transform: none; aspect-ratio: auto; }
+  .salon__head { position: static; transform: none; width: auto; padding: 0 var(--gutter) 18px; }
+  .stands { position: relative; flex-direction: column; align-items: center; gap: 28px; padding: 0 var(--gutter); }
+  .stand { --fig-h: min(62vw, 300px); display: grid; grid-template-columns: calc(var(--fig-h) * 0.8) 1fr; gap: 14px; width: 100%; max-width: 560px; height: auto; align-items: end; }
+  .stand__about { position: static; opacity: 1; transform: none; grid-column: 2; grid-row: 1; align-self: stretch; text-align: left; border-radius: 12px; padding: 14px; }
+  .stand.is-chosen:not(.is-open) .stand__about { opacity: 1; transform: none; }
+  .stand__figure { position: relative; grid-column: 1; grid-row: 1; height: var(--fig-h); }
+  .stand__cta, .stand__plate { display: none; }
+  .stand.is-open .stand__figure { transform: none; }
 }
 
 /* ---------- Reduced motion ---------- */
