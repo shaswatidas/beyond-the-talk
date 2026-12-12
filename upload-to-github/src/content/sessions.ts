@@ -332,7 +332,7 @@ export const sessions: Session[] = [
       heading: 'The session in brief',
       headingAccent: 'in brief',
       intro:
-        'Vitaliy Nechaev, Head of ASEAN at Cape, spoke about two things: how to build a career in Asia, and how Cape helps teams scale their creative work.',
+        'Mr. Vitaliy Nechaev, Head of ASEAN at Cape, spoke about two things: how to build a career in Asia, and how Cape helps teams scale their creative work.',
       parts: [
         {
           title: 'A career is a run of moves.',
