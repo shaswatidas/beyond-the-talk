@@ -137,7 +137,7 @@ export const sessions: Session[] = [
       heading: 'The session in brief',
       headingAccent: 'in brief',
       intro:
-        'Nick rebuilt a real marketing team as a chain of specialised Claude agents - each a Skill with one job, one input, and one output.',
+        'Mr. Nick rebuilt a real marketing team as a chain of specialised Claude agents - each a Skill with one job, one input, and one output.',
       parts: [
         {
           title: 'The planning team.',
