@@ -30,9 +30,9 @@ const ROOM_PHOTOS: Record<string, { src: string; plates: { src: string; rect: Re
   'linkedin-influence': {
     src: '/museum/room-03.jpg',
     plates: [
-      { src: '/museum/plates/linkedin-buy.jpg', rect: { left: '16.5%', top: '39.4%', width: '9.9%', height: '30.1%' } },
-      { src: '/museum/plates/linkedin-eco.jpg', rect: { left: '37.4%', top: '40.8%', width: '25.2%', height: '27.1%' } },
-      { src: '/museum/plates/linkedin-ai.jpg', rect: { left: '73.5%', top: '39.4%', width: '9.9%', height: '30.1%' } },
+      { src: '/museum/plates/linkedin-buy.jpg', rect: { left: '17.7%', top: '41.7%', width: '8%', height: '26%' } },
+      { src: '/museum/plates/linkedin-eco.jpg', rect: { left: '38.3%', top: '44.6%', width: '23.6%', height: '22.4%' } },
+      { src: '/museum/plates/linkedin-ai.jpg', rect: { left: '74.3%', top: '41.6%', width: '7.9%', height: '26.1%' } },
     ],
   },
   'ai-marketing-team': {
