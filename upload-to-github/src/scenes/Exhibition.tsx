@@ -15,9 +15,25 @@ import { hrefs } from '../museum/routes';
  * the palette, artwork and installation make each room its own.
  */
 /** Each open room's photograph and where its central canvas sits in it (percent of the photo). */
-const ROOM_PHOTOS: Record<string, { src: string; canvas: { left: string; top: string; width: string; height: string } }> = {
-  launchlab: { src: '/museum/room-01.jpg', canvas: { left: '40.6%', top: '32.5%', width: '18.9%', height: '24.1%' } },
-  'ai-marketing-team': { src: '/museum/room-02.jpg', canvas: { left: '39.2%', top: '27.3%', width: '21.5%', height: '27.4%' } },
+type Rect = { left: string; top: string; width: string; height: string };
+/** Each open room's photograph and where its three hung plates sit in it (percent of the photo). The plates restate the session's own structure. */
+const ROOM_PHOTOS: Record<string, { src: string; plates: { src: string; rect: Rect }[] }> = {
+  launchlab: {
+    src: '/museum/room-01.jpg',
+    plates: [
+      { src: '/museum/plates/launchlab-left.jpg', rect: { left: '20.8%', top: '38.6%', width: '7.6%', height: '15.9%' } },
+      { src: '/museum/plates/launchlab-centre.jpg', rect: { left: '40.6%', top: '32.5%', width: '18.9%', height: '24.1%' } },
+      { src: '/museum/plates/launchlab-right.jpg', rect: { left: '71.7%', top: '38.8%', width: '7.8%', height: '15.6%' } },
+    ],
+  },
+  'ai-marketing-team': {
+    src: '/museum/room-02.jpg',
+    plates: [
+      { src: '/museum/plates/marketing-left.jpg', rect: { left: '17.5%', top: '36.4%', width: '8.7%', height: '13.6%' } },
+      { src: '/museum/plates/marketing-centre.jpg', rect: { left: '39.2%', top: '27.3%', width: '21.5%', height: '27.4%' } },
+      { src: '/museum/plates/marketing-right.jpg', rect: { left: '74%', top: '36.4%', width: '8.3%', height: '13.6%' } },
+    ],
+  },
 };
 const roomPhoto = (id: string) => ROOM_PHOTOS[id] ?? ROOM_PHOTOS.launchlab;
 
@@ -86,11 +102,11 @@ export function Exhibition({ id }: { id: string }) {
       <div className="room__view" aria-hidden="true">
         <div className="photo-stage">
           <img className="photo-stage__img" src={roomPhoto(exhibition.id).src} alt="" decoding="async" fetchPriority="high" />
-          {session.coverImage && (
-            <span className="room__canvas" style={roomPhoto(exhibition.id).canvas}>
-              <img src={session.coverImage} alt="" decoding="async" />
+          {roomPhoto(exhibition.id).plates.map((plate) => (
+            <span key={plate.src} className="room__canvas" style={plate.rect}>
+              <img src={plate.src} alt="" decoding="async" />
             </span>
-          )}
+          ))}
         </div>
       </div>
       <ReturnBar />
