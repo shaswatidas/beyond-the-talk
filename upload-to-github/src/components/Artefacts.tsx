@@ -44,6 +44,29 @@ export function ArtefactArt({ id, className }: { id: string; className?: string 
       </svg>
     );
   }
+  if (id === 'day-one-lantern') {
+    return (
+      <svg className={className} viewBox="0 0 240 240" role="img" aria-label="A brass lantern with a warm light">
+        <defs>
+          <linearGradient id="lamp" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stopColor="#E3C27E" />
+            <stop offset="0.5" stopColor="#B58A45" />
+            <stop offset="1" stopColor="#7C5A2A" />
+          </linearGradient>
+          <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+            <stop offset="0" stopColor="#FFF1C2" />
+            <stop offset="1" stopColor="#F2C46B" />
+          </radialGradient>
+        </defs>
+        <path d="M 120 30 a 16 16 0 0 1 16 16 M 120 30 a 16 16 0 0 0 -16 16" fill="none" stroke="url(#lamp)" strokeWidth="6" />
+        <path d="M 86 70 L 120 48 L 154 70 Z" fill="url(#lamp)" />
+        <rect x="88" y="70" width="64" height="104" rx="6" fill="url(#glow)" stroke="url(#lamp)" strokeWidth="7" />
+        <path d="M 120 70 V 174 M 88 122 H 152" stroke="#7C5A2A" strokeWidth="3" />
+        <ellipse cx="120" cy="122" rx="12" ry="18" fill="#FFF8DD" opacity="0.9" />
+        <path d="M 80 174 H 160 L 152 196 H 88 Z" fill="url(#lamp)" />
+      </svg>
+    );
+  }
   return null;
 }
 
@@ -65,6 +88,12 @@ export function ExhibitionStamp({ number, motif, accent, done }: { number: strin
         <g transform="rotate(-25 60 60)">
           <rect x="38" y="54" width="44" height="12" rx="6" fill="none" stroke={accent} strokeWidth="2.6" />
           <path d="M 50 54 v 12 M 60 54 v 12 M 70 54 v 12" stroke={accent} strokeWidth="2" />
+        </g>
+      )}
+      {motif === 'day-one-lantern' && (
+        <g fill="none" stroke={accent} strokeWidth="2.6">
+          <path d="M 50 46 L 60 38 L 70 46 M 49 46 H 71 V 78 H 49 Z M 46 78 H 74" />
+          <path d="M 60 52 V 74 M 49 62 H 71" strokeWidth="1.6" />
         </g>
       )}
       {done && (

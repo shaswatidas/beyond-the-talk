@@ -28,7 +28,7 @@ describe('Discovery Points', () => {
   it('calculates the total from high scores, capped by each game maximum', () => {
     const state = { ...initialState(), highScores: { launchlab: 100, 'ai-marketing-team': 500 } };
     expect(totalPoints(state, gameMaxima)).toBe(200);
-    expect(maxPoints).toBe(200);
+    expect(maxPoints).toBe(300);
   });
 
   it('marks a game completed through the reducer, once', () => {

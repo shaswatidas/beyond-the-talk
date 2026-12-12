@@ -8,7 +8,7 @@ import type { Session } from '../content/types';
  * then an entry to `museumDetails` below, then a room slot in floorplan.ts.
  */
 
-export type GameKind = 'launch-workshop' | 'relay';
+export type GameKind = 'launch-workshop' | 'relay' | 'quiz';
 
 export interface Artefact {
   id: string;
@@ -121,6 +121,36 @@ const museumDetails: Record<string, MuseumDetail> = {
       learning: 'Each role is a Skill with one job, one input and one output, and the output of one becomes the input of the next.',
       symbolism:
         'A baton marked with six bands, one for each role. The work only moves forward when it is handed on cleanly, and the Project carries the context from hand to hand.',
+    },
+  },
+  'linkedin-influence': {
+    stayedWhy:
+      'The idea of the Day One list: buyers start with brands they already know, so the work happens long before anyone searches.',
+    perspectiveQuestion: 'If a buyer asked an AI tool a question in your field today, would your name come up, and why?',
+    connections: [
+      {
+        to: 'ai-marketing-team',
+        text: 'Exhibition 02 built a marketing team from AI helpers. Here the question is how that work gets found, by buyers and by the AI tools they now ask.',
+      },
+    ],
+    theme: 'Be known before the buyer starts looking.',
+    minutes: 8,
+    palette: { accent: '#9A6B3E', wall: '#EAE4D8', deep: '#33281D', ink: '#241B12' },
+    game: {
+      id: 'linkedin-influence',
+      kind: 'quiz',
+      title: 'The Day One List',
+      objective: 'Answer six questions from the session to build your own Day One list of facts worth remembering.',
+      max: 100,
+      rationale:
+        'The session was full of numbers that explain how B2B buyers decide. A short question after each idea helps the key ones stay with you.',
+    },
+    artefact: {
+      id: 'day-one-lantern',
+      name: 'The Day One Lantern',
+      learning: 'Buyers choose from the brands they already know, so be useful and credible long before they start looking.',
+      symbolism:
+        'A lantern that stays lit in a harbour. Ships head for the lights they already know, and AI tools, like the buyers, recommend what they can find.',
     },
   },
 };

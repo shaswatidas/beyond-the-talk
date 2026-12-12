@@ -3,6 +3,7 @@ import { SlideViewer } from '../components/SlideViewer';
 import type { Speaker } from '../content/types';
 import { LaunchWalk } from '../games/LaunchWalk';
 import { Relay } from '../games/Relay';
+import { Quiz } from '../games/Quiz';
 import { exhibitions, findExhibition } from '../museum/exhibitions';
 import type { Exhibition as ExhibitionData } from '../museum/exhibitions';
 import { guides } from '../museum/guides';
@@ -24,6 +25,14 @@ const ROOM_PHOTOS: Record<string, { src: string; plates: { src: string; rect: Re
       { src: '/museum/plates/launchlab-left.jpg', rect: { left: '20.8%', top: '38.6%', width: '7.6%', height: '15.9%' } },
       { src: '/museum/plates/launchlab-centre.jpg', rect: { left: '40.6%', top: '32.5%', width: '18.9%', height: '24.1%' } },
       { src: '/museum/plates/launchlab-right.jpg', rect: { left: '71.7%', top: '38.8%', width: '7.8%', height: '15.6%' } },
+    ],
+  },
+  'linkedin-influence': {
+    src: '/museum/room-03.jpg',
+    plates: [
+      { src: '/museum/plates/linkedin-buy.jpg', rect: { left: '20.5%', top: '38.8%', width: '7.8%', height: '15.6%' } },
+      { src: '/museum/plates/linkedin-eco.jpg', rect: { left: '40.5%', top: '32.5%', width: '18.9%', height: '24.1%' } },
+      { src: '/museum/plates/linkedin-ai.jpg', rect: { left: '71.6%', top: '38.6%', width: '7.6%', height: '15.9%' } },
     ],
   },
   'ai-marketing-team': {
@@ -216,6 +225,9 @@ export function Exhibition({ id }: { id: string }) {
             <p className="room__lede">{exhibition.game.objective}</p>
             {exhibition.game.kind === 'launch-workshop' && <LaunchWalk exhibition={exhibition} />}
             {exhibition.game.kind === 'relay' && <Relay exhibition={exhibition} />}
+            {exhibition.game.kind === 'quiz' && exhibition.session?.activity?.type === 'quiz' && (
+              <Quiz exhibition={exhibition} config={exhibition.session.activity.config} />
+            )}
           </section>
         )}
 
@@ -285,7 +297,7 @@ function Contributor({ speaker, organisation }: { speaker: Speaker; organisation
       <div className="contributor__plaque">
         <p className="contributor__name">{speaker.name}</p>
         <p className="contributor__org">{organisation}</p>
-        <p className="contributor__bio">Biography to be added from verified information.</p>
+        <p className="contributor__bio">{speaker.role ?? 'Biography to be added from verified information.'}</p>
       </div>
     </li>
   );

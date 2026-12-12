@@ -3,6 +3,7 @@ import { launchLabActivity } from './launchlab-activity';
 import { launchLabSlides } from './launchlab-slides';
 import { nickGohSlides } from './nick-goh-slides';
 import { nickGohFlashcards } from './nick-goh-flashcards';
+import { linkedInQuiz } from './linkedin-quiz';
 
 /**
  * The session collection. Add a new real session by appending an entry here.
@@ -204,6 +205,104 @@ export const sessions: Session[] = [
       'Slide titles are taken from the slide text where the deck carried machine-readable text; image-only slides are labelled by number.',
     ],
     activity: { type: 'flashcards', config: nickGohFlashcards },
+  },
+  {
+    id: 'linkedin-influence',
+    order: 3,
+    navLabel: 'LinkedIn',
+    title: 'Connect and influence through LinkedIn',
+    collectionContext: 'LinkedIn Marketing Solutions · Audience and brand strategy',
+    topicLabel: 'Connect & Influence through LinkedIn: designing an audience strategy and a brand strategy for the age of AI search',
+    coverImage: null,
+    date: '2026-11-13',
+    speakerContext: 'LinkedIn Marketing Solutions',
+    speakers: [
+      {
+        name: 'Cindy Leong',
+        image: '/images/cindy-leong.jpg',
+        initials: 'CL',
+        imagePosition: '50% 30%',
+        linkedin: 'https://www.linkedin.com/in/cindy-leong/',
+        role: 'Head of Scaled Agency Growth, APAC',
+      },
+    ],
+    summary: {
+      heading: 'The session in brief',
+      headingAccent: 'in brief',
+      intro:
+        'Cindy Leong showed how LinkedIn helps a brand connect with the people who decide, and how to be found when buyers now ask AI for answers.',
+      parts: [
+        {
+          title: 'The LinkedIn ecosystem.',
+          text: 'LinkedIn has 1.3 billion members and 71 million company pages. People use it to hire, learn, market and sell, and it sits where their personal and professional lives meet.',
+        },
+        {
+          title: 'Design your audience strategy.',
+          text: 'B2B buying journeys are complex: 10.1 months on average, with 6 people in the buying group of a small business and 20 or more in an enterprise. Only about 5 percent of buyers are ready to buy today (the 95:5 rule), and buyers tend to choose brands they already know from day one. Vendors are 20 times more likely to be bought when the whole buying group knows them. Most B2B buyers are now Millennials or Gen Z, who expect ungated content, video and AI transparency.',
+        },
+        {
+          title: 'Design your brand for AI.',
+          text: 'B2B buyers increasingly ask AI tools for answers, and LinkedIn is the second most cited domain across the major AI search platforms. AI looks for experience, expertise, authority and trust. Short posts are for people; long articles with data are for AI tools. The advice: own the questions buyers ask, activate credible experts, turn winning topics into a repeatable system, and post educational content 2 to 3 times a week.',
+        },
+      ],
+      calloutLabel: 'The idea that stuck',
+      closing: 'If AI cannot find you, it cannot recommend you. Be useful, be credible, and answer the questions buyers are asking.',
+    },
+    previewSummary:
+      'How LinkedIn connects brands with decision makers, and how to be the trusted voice that buyers and AI tools find first.',
+    takeaway: 'If AI cannot find you, it cannot recommend you.',
+    activityInvitation: 'Six short questions from the session. Each right answer adds a brand to your Day One list.',
+    activityCta: 'Play The Day One List',
+    activityLabel: 'Six-question game',
+    learningPoints: [
+      {
+        title: 'LinkedIn is where professional and personal lives meet.',
+        summary:
+          'With 1.3 billion members and 71 million company pages, people use LinkedIn to hire, learn, market and sell. Its platform trust score is above 99 percent.',
+        detail: [
+          'APAC alone has more than 427 million members, and India is the largest market at 210 million.',
+          'LinkedIn creates unique customer segments that help brands enhance their own data.',
+        ],
+      },
+      {
+        title: 'Be known before the buyer starts looking.',
+        summary:
+          'B2B buyers often have a Day One list of brands in mind and buy from it. Vendors known by the whole buying group are 20 times more likely to be bought than those recommended only by experts.',
+        detail: [
+          'The average B2B buying journey is 10.1 months. Buying groups are large: about 6 people in a small business and 20 or more in an enterprise, from different functions.',
+          'The 95:5 rule: only about 5 percent of buyers are willing to buy today, so the work is to be remembered by the other 95 percent.',
+        ],
+      },
+      {
+        title: 'Digital natives expect a frictionless experience.',
+        summary:
+          'Most B2B buyers are Millennials or Gen Z, and the average age of a buyer group is 39.6 years. To reach them, offer ungated content, video and AI transparency.',
+        detail: [
+          'The session also noted that 75 percent of LinkedIn members share life moments and how they plan to reach them, which brands can learn from.',
+          'Investors across the wealth spectrum are active on LinkedIn. To understand an individual, you can look at their company and job role.',
+        ],
+      },
+      {
+        title: 'AI visibility is the new strategic advantage.',
+        summary:
+          'LinkedIn is the second most cited domain across the major AI search platforms. AI looks for experience, expertise, authority and trust when it recognises your content.',
+        detail: [
+          'Posts are for humans (short form). Articles are for AI tools (long form with data).',
+          'Best practice: own high-intent buyer questions, activate credible experts on those topics, and turn winning topics into a repeatable system. Educational content is your crown jewel, so post 2 to 3 times a week and start by reposting articles and adding comments.',
+        ],
+      },
+    ],
+    reflection: [
+      'These are my notes from the session, kept close to what was said. Cindy Leong\'s talk had three parts: the LinkedIn ecosystem, designing your audience strategy, and designing your brand.',
+      'The points I wrote down most carefully were the Day One list, the 95:5 rule, and that AI visibility is the new strategic advantage. Her pointer to the LinkedIn Marketing Academy is where to go next.',
+    ],
+    sourceNotes: [
+      'Source presentation: "LinkedIn_AI Building Campaigns_13 Nov.pdf" (63 slides), titled "Connect & Influence Through LinkedIn". The session date of 13 November 2026 was supplied by Shaswati Das.',
+      'Speaker name, role and organisation are taken from slide 1 of the deck. The portrait was supplied by Shaswati Das. No further biography is shown because none was supplied; the LinkedIn link is the one supplied.',
+      'Figures are quoted from the slides as presented (including the slide sources). Slide footers mark the deck "Proprietary and confidential", so the slides themselves are not published and no slide images or PDF download are offered. Check with the speaker or LinkedIn before publishing the deck.',
+      'The notes in "My notes" and the learnings come from Shaswati\'s handwritten notes and the slide text.',
+    ],
+    activity: { type: 'quiz', config: linkedInQuiz },
   },
 ];
 
