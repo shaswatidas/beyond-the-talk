@@ -85,6 +85,11 @@ export function Corridor() {
   }, []);
 
   const distance = Math.max(0, WORLD_W * size.s - size.vw);
+  // Once the camera reaches the end wall, the guide keeps walking right until it stands at the Curator's Studio arch.
+  const studioCentre = END_X + (PHOTO.endArches[1].x + PHOTO.endArches[1].w / 2) * END_W;
+  const extra = Math.max(0, studioCentre - (WORLD_W - size.vw / size.s) - (size.vw / size.s) * GUIDE_SCREEN);
+  const [guideOff, setGuideOff] = useState(0);
+  const [atEnd, setAtEnd] = useState<'collection' | 'studio' | null>(null);
 
   // Restore the corridor position when returning from a room.
   useLayoutEffect(() => {
@@ -101,6 +106,8 @@ export function Corridor() {
   useEffect(() => {
     let frame = 0;
     let lastCam = -1;
+    let lastOff = -1;
+    let endNow: 'collection' | 'studio' | null = null;
     let lastMove = 0;
     let moving = false;
     let facing: 1 | -1 = 1;
@@ -109,9 +116,16 @@ export function Corridor() {
       const section = sectionRef.current;
       if (section) {
         const local = window.scrollY - section.offsetTop;
-        const cam = Math.min(distance, Math.max(0, local)) / size.s;
-        if (lastCam < 0) lastCam = cam;
-        const delta = cam - lastCam;
+        const travel = Math.min(distance + extra * size.s, Math.max(0, local));
+        const cam = Math.min(distance, travel) / size.s;
+        const off = Math.max(0, travel - distance) / size.s;
+        if (off !== lastOff) {
+          lastOff = off;
+          setGuideOff(off);
+        }
+        const total = cam + off;
+        if (lastCam < 0) lastCam = total;
+        const delta = total - lastCam;
         if (Math.abs(delta) > 0.2) {
           phaseRef.current += Math.min(Math.abs(delta), 60) * 0.045;
           lastMove = now;
@@ -125,9 +139,15 @@ export function Corridor() {
           moving = false;
           setWalk({ moving: false, facing });
         }
-        lastCam = cam;
+        lastCam = total;
         wallRef.current?.style.setProperty('transform', `translate3d(${-cam}px,0,0)`);
-        const guideX = cam + (size.vw / size.s) * GUIDE_SCREEN;
+        const guideX = cam + (size.vw / size.s) * GUIDE_SCREEN + off;
+        const archAt = (i: number) => END_X + (PHOTO.endArches[i].x + PHOTO.endArches[i].w / 2) * END_W;
+        const nowEnd = Math.abs(guideX - archAt(0)) < 230 ? 'collection' : Math.abs(guideX - archAt(1)) < 230 ? 'studio' : null;
+        if (nowEnd !== endNow) {
+          endNow = nowEnd;
+          setAtEnd(nowEnd);
+        }
         let found: number | null = null;
         exhibitions.forEach((_, index) => {
           const dx = doorX(index) + BAY / 2 - guideX;
@@ -142,7 +162,7 @@ export function Corridor() {
     };
     frame = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(frame);
-  }, [distance, size.s, size.vw]);
+  }, [distance, extra, size.s, size.vw]);
 
   // Arrow keys (and W A S D) walk the guide forward and back along the corridor.
   useEffect(() => {
@@ -214,11 +234,20 @@ export function Corridor() {
 
   const guideState: GuideState = walk.moving && !calm ? 'walk' : near !== null ? 'point' : 'idle';
   const nearExhibition = near !== null ? exhibitions[near] : null;
+  const flipBubble = (size.vw / size.s) * GUIDE_SCREEN + guideOff > (size.vw / size.s) * 0.6;
+  const bubbleText =
+    atEnd === 'collection'
+      ? 'This is Your Collection, where the artefacts you earn are kept. Click the archway to go in.'
+      : atEnd === 'studio'
+        ? "This is the Curator's Studio, where the museum began on Shaswati's desk. Click the archway to go in."
+        : nearExhibition && nearExhibition.status === 'open'
+          ? 'Click the archway to enter the gallery.'
+          : null;
 
   return (
     <main id="main" className="gallery-page">
       <h1 className="visually-hidden">Gallery I: the guest lecture exhibitions</h1>
-      <section ref={sectionRef} className="corridor" style={{ height: `${distance + size.vh}px` }} aria-label="Gallery corridor. Scroll to walk; use Tab to move between entrances.">
+      <section ref={sectionRef} className="corridor" style={{ height: `${distance + extra * size.s + size.vh}px` }} aria-label="Gallery corridor. Scroll to walk; use Tab to move between entrances.">
         <div className="corridor__stage">
           <div className="corridor__world" style={{ width: `${WORLD_W}px`, height: `${WORLD_H}px`, transform: `scale(${size.s})` }}>
             <div className="corridor__wall" ref={wallRef}>
@@ -266,18 +295,18 @@ export function Corridor() {
             </div>
 
             {guide && state.prefs.guideVisible && (
-              <div className="corridor__guide" style={{ left: `${(size.vw / size.s) * GUIDE_SCREEN - 63}px`, top: `${PHOTO.floorY * WORLD_H - 186}px` }}>
+              <div className="corridor__guide" style={{ left: `${(size.vw / size.s) * GUIDE_SCREEN - 63 + guideOff}px`, top: `${PHOTO.floorY * WORLD_H - 186}px` }}>
                 <GuideFigure guide={guide.id} state={guideState} facing={walk.facing} calm={calm} height={190} />
               </div>
             )}
-            {guide && state.prefs.guideVisible && nearExhibition && nearExhibition.status === 'open' && (
+            {guide && state.prefs.guideVisible && bubbleText && (
               <p
-                className="corridor__bubble"
+                className={`corridor__bubble${flipBubble ? ' corridor__bubble--left' : ''}`}
                 role="status"
-                style={{ left: `${(size.vw / size.s) * GUIDE_SCREEN + 70}px`, top: `${PHOTO.floorY * WORLD_H - 250}px` }}
+                style={{ left: `${(size.vw / size.s) * GUIDE_SCREEN + (flipBubble ? -70 : 70) + guideOff}px`, top: `${PHOTO.floorY * WORLD_H - 250}px` }}
               >
                 <strong>{guide.name}</strong>
-                Click the archway to enter the gallery.
+                {bubbleText}
               </p>
             )}
           </div>

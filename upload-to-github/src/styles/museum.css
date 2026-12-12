@@ -4213,3 +4213,8 @@ html[data-calm='true'] .gstand__body, html[data-calm='true'] .stand:not(.is-flip
 .rl__option { border-left-width: 2px !important; }
 .rl__option::first-letter { text-transform: uppercase; }
 .rl__chain li.is-right, .rl__chain li.is-wrong, .rl__feedback p.is-right, .rl__feedback p.is-wrong { box-shadow: none !important; border-color: transparent !important; }
+
+.corridor__bubble--left { transform: translateX(-100%); }
+.corridor__bubble--left::after { left: auto; right: -9px; transform: rotate(225deg); }
+.corridor__bubble--left { animation-name: bubble-in-left; }
+@keyframes bubble-in-left { from { opacity: 0; transform: translate(-100%, 6px); } to { opacity: 1; transform: translate(-100%, 0); } }
