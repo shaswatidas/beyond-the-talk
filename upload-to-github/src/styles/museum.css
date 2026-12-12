@@ -3750,3 +3750,95 @@ html[data-calm='true'] *::after {
 .stand.is-open:not(.is-flipped) .stand__card { box-shadow: 0 22px 40px rgba(0, 0, 0, 0.55); }
 html[data-calm='true'] .gstand__body, html[data-calm='true'] .stand:not(.is-flipped) .stand__card, html[data-calm='true'] .stand:not(.is-flipped) .stand__img { transform: none !important; }
 .museum--reception .companion__figure { display: none; }
+
+/* ---------- The block-built 3D guide ---------- */
+.bgw { position: relative; display: block; perspective: 1000px; perspective-origin: 50% 30%; }
+.bg { position: absolute; left: 0; top: 0; width: 180px; height: 270px; transform-origin: 0 0; transform-style: preserve-3d; --dur: 0.95s; --dir: 1; }
+.bg span, .bg i { transform-style: preserve-3d; }
+.bg__shadow { position: absolute; left: 20px; right: 20px; top: 250px; height: 26px; background: radial-gradient(50% 50% at 50% 50%, rgba(10, 4, 4, 0.5), transparent 72%); transform: rotateX(90deg) translateZ(-4px); filter: blur(2px); }
+.bg__turn { position: absolute; inset: 0; transform-origin: 90px 135px; transform: rotateY(calc(var(--yaw, 18deg) + var(--look, 0) * 22deg)); transition: transform 0.7s var(--ease); }
+.bg__bob, .bg__upper, .bg__head { position: absolute; inset: 0; }
+.bgj { position: absolute; width: 0; height: 0; transform-style: preserve-3d; transform-origin: 0 0; }
+.cub { position: absolute; display: block; transform-style: preserve-3d; }
+.cub__f { position: absolute; display: block; background: var(--c); border-radius: var(--r); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1), inset 0 -10px 18px -10px rgba(0, 0, 0, 0.25); }
+.cub__front { width: var(--w); height: var(--h); left: 0; top: 0; transform: translateZ(calc(var(--d) / 2)); }
+.cub__back { width: var(--w); height: var(--h); left: 0; top: 0; transform: rotateY(180deg) translateZ(calc(var(--d) / 2)); filter: brightness(0.82); }
+.cub__left { width: var(--d); height: var(--h); left: calc(var(--w) / 2 - var(--d) / 2); top: 0; transform: rotateY(-90deg) translateZ(calc(var(--w) / 2)); filter: brightness(0.76); }
+.cub__right { width: var(--d); height: var(--h); left: calc(var(--w) / 2 - var(--d) / 2); top: 0; transform: rotateY(90deg) translateZ(calc(var(--w) / 2)); filter: brightness(0.88); }
+.cub__top { width: var(--w); height: var(--d); left: 0; top: calc(var(--h) / 2 - var(--d) / 2); transform: rotateX(90deg) translateZ(calc(var(--h) / 2)); filter: brightness(1.14); }
+.cub__bottom { width: var(--w); height: var(--d); left: 0; top: calc(var(--h) / 2 - var(--d) / 2); transform: rotateX(-90deg) translateZ(calc(var(--h) / 2)); filter: brightness(0.55); }
+/* Face and clothing details painted on front faces */
+.bgx { position: absolute; display: block; }
+.bgx--eye { top: 22px; width: 7px; height: 9px; background: #1b1411; border-radius: 3px; }
+.bgx--brow { top: 15px; width: 13px; height: 3px; background: rgba(30, 18, 12, 0.7); border-radius: 2px; }
+.bgx--mouth { left: 50%; top: 38px; width: 16px; height: 7px; transform: translateX(-50%); border-bottom: 3px solid #7a3b34; border-radius: 0 0 12px 12px; }
+.bgx--grin { background: #fff; border: 0; height: 6px; top: 39px; border-radius: 0 0 8px 8px; box-shadow: 0 2px 0 #7a3b34; z-index: 2; }
+.bgx--beard { left: 3px; right: 3px; bottom: 0; height: 22px; background: #3A2616; border-radius: 3px 3px 7px 7px; }
+.bgx--lens { top: 17px; width: 17px; height: 17px; border: 2px solid #c9a24e; border-radius: 50%; }
+.bgx--bridge { left: 50%; top: 24px; width: 8px; height: 2px; transform: translateX(-50%); background: #c9a24e; }
+.bgx--blouse { left: 50%; top: 0; width: 22px; height: 52px; transform: translateX(-50%); clip-path: polygon(0 0, 100% 0, 50% 100%); }
+.bgx--lapel { top: 0; width: 20px; height: 60px; background: rgba(0, 0, 0, 0.22); }
+.bgx--lapel-l { left: 14px; clip-path: polygon(0 0, 100% 0, 100% 100%); }
+.bgx--lapel-r { right: 14px; clip-path: polygon(0 0, 100% 0, 0 100%); }
+.bgx--button { left: 50%; width: 5px; height: 5px; margin-left: -2px; background: #c9a24e; border-radius: 50%; }
+.bgx--henley { left: 50%; top: 0; width: 20px; height: 88px; transform: translateX(-50%); }
+.bgx--strap { left: -10px; top: 0; width: 14px; height: 120px; background: #6b4426; transform-origin: top left; transform: rotate(-38deg) translate(36px, -4px); box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.25); }
+.bgx--pocket { right: 8px; top: 46px; width: 22px; height: 18px; background: rgba(0, 0, 0, 0.2); border-radius: 2px; }
+.bgx--blazer-v { left: 50%; top: 0; width: 24px; height: 54px; transform: translateX(-50%); clip-path: polygon(0 0, 100% 0, 50% 100%); }
+.bgx--pin { right: 12px; top: 40px; width: 7px; height: 7px; background: #d9b56a; border-radius: 50%; }
+
+/* Poses. Limb joints rotate about their own pivot. */
+.bga, .bgl { transition: transform 0.5s var(--ease); }
+.bga__elbow, .bgl__knee, .bg__head, .bg__upper, .bg__bob { transition: transform 0.5s var(--ease); }
+.bga--sl { transform: rotateZ(5deg); }
+.bga--sr { transform: rotateZ(-5deg); }
+.bga__elbow { transform: rotateX(-10deg); }
+/* Idle: a slow breath and a glance */
+.bg--idle .bg__upper { animation: bg-breathe 4.2s ease-in-out infinite; }
+.bg--idle .bg__head { animation: bg-glance 7s ease-in-out infinite; }
+@keyframes bg-breathe { 50% { transform: translateY(-1.5px); } }
+@keyframes bg-glance { 0%, 100% { transform: rotateY(0); } 35% { transform: rotateY(10deg); } 70% { transform: rotateY(-8deg); } }
+/* Walk */
+.bg--walk .bg__bob { animation: bg-bob calc(var(--dur) / 2) ease-in-out infinite; }
+.bg--walk .bgl--a { animation: bg-thigh var(--dur) ease-in-out infinite; }
+.bg--walk .bgl--b { animation: bg-thigh var(--dur) ease-in-out infinite; animation-delay: calc(var(--dur) / -2); }
+.bg--walk .bgl--a .bgl__knee { animation: bg-shin var(--dur) ease-in-out infinite; }
+.bg--walk .bgl--b .bgl__knee { animation: bg-shin var(--dur) ease-in-out infinite; animation-delay: calc(var(--dur) / -2); }
+.bg--walk .bga--sl { animation: bg-arm var(--dur) ease-in-out infinite; }
+.bg--walk .bga--sr { animation: bg-arm var(--dur) ease-in-out infinite; animation-delay: calc(var(--dur) / -2); }
+.bg--walk .bga__elbow { transform: rotateX(-34deg); }
+.bg--walk .bg__upper { animation: bg-twist var(--dur) ease-in-out infinite; }
+.bg--walk .bg__head { animation: bg-counter var(--dur) ease-in-out infinite; }
+@keyframes bg-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+@keyframes bg-thigh { 0%, 100% { transform: rotateX(calc(var(--dir) * -34deg)); } 50% { transform: rotateX(calc(var(--dir) * 34deg)); } }
+@keyframes bg-shin { 0%, 50% { transform: rotateX(0deg); } 75% { transform: rotateX(calc(var(--dir) * 62deg)); } 100% { transform: rotateX(0deg); } }
+@keyframes bg-arm { 0%, 100% { transform: rotateX(calc(var(--dir) * 30deg)); } 50% { transform: rotateX(calc(var(--dir) * -30deg)); } }
+@keyframes bg-twist { 0%, 100% { transform: rotateY(-9deg); } 50% { transform: rotateY(9deg); } }
+@keyframes bg-counter { 0%, 100% { transform: rotateY(6deg); } 50% { transform: rotateY(-6deg); } }
+/* Wave: the screen-left arm lifts out to the side and the forearm waves */
+.bg--wave .bga--sl { transform: rotateZ(148deg); }
+.bg--wave .bga--sl .bga__elbow { animation: bg-wave 0.7s ease-in-out infinite; transform: rotateZ(0deg); }
+@keyframes bg-wave { 0%, 100% { transform: rotateZ(-22deg); } 50% { transform: rotateZ(26deg); } }
+.bg--wave .bg__head { transform: rotateZ(-4deg); }
+/* Point: the screen-right arm extends forward */
+.bg--point .bga--sr { transform: rotateX(calc(var(--dir) * -88deg)) rotateZ(-8deg); }
+.bg--point .bga--sr .bga__elbow { transform: rotateX(0deg); }
+/* Think: a hand to the chin */
+.bg--think .bga--sr { transform: rotateX(calc(var(--dir) * -52deg)); }
+.bg--think .bga--sr .bga__elbow { transform: rotateX(calc(var(--dir) * -118deg)); }
+.bg--think .bg__head { transform: rotateX(6deg) rotateZ(4deg); }
+/* Read: both arms forward holding something */
+.bg--read .bga--sl, .bg--read .bga--sr { transform: rotateX(calc(var(--dir) * -52deg)); }
+.bg--read .bga__elbow { transform: rotateX(calc(var(--dir) * -62deg)); }
+.bg--read .bg__head { transform: rotateX(14deg); }
+/* Celebrate: a hop with both arms up */
+.bg--celebrate .bg__bob { animation: bg-hop 0.6s ease-in-out infinite; }
+.bg--celebrate .bga--sl { transform: rotateZ(158deg); }
+.bg--celebrate .bga--sr { transform: rotateZ(-158deg); }
+@keyframes bg-hop { 0%, 100% { transform: translateY(0); } 40% { transform: translateY(-16px); } }
+.bg--calm *, .bg--calm { animation: none !important; transition: none !important; }
+
+.companion__figure { width: auto; }
+.companion__figure .bgw { margin-left: 4px; }
+.corridor__guide { width: auto; }
+.bg__hair { position: absolute; inset: 0; display: block; transform-style: preserve-3d; }
