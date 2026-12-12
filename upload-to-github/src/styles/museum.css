@@ -3601,3 +3601,10 @@ html[data-calm='true'] *::after {
 @media (max-aspect-ratio: 1/1) {
   .salon__head { position: relative; margin: 0 var(--gutter) 18px; max-width: none; }
 }
+
+/* Reception heading plaque stands low, beside the bench, so the guides own the wall. */
+@media (min-aspect-ratio: 1/1) {
+  .salon__head { top: auto; bottom: 3.2vh; padding: 10px clamp(20px, 2.4vw, 36px) 12px; }
+  .salon__head .atrium__title { font-size: clamp(24px, 2.7vw, 40px); }
+  .salon__head .atrium__lede { margin-top: 4px; }
+}
