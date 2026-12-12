@@ -1615,14 +1615,16 @@ main:focus {
   padding: 10px var(--gutter) 70px calc(var(--gutter) + var(--companion));
 }
 .room__num {
-  margin: 0 0 14px;
-  font-family: 'Manrope', var(--sans, sans-serif);
-  font-size: clamp(96px, 14vw, 190px);
-  font-weight: 800;
-  letter-spacing: -0.02em;
+  margin: 0 0 -10px;
+  font-family: var(--serif);
+  font-size: clamp(110px, 16vw, 220px);
+  /* Same Bodoni as before, but heavier and with a lower optical size so the hairlines (the thin stroke of a 4) stay visible. */
+  font-optical-sizing: none;
+  font-variation-settings: 'opsz' 14;
+  font-weight: 700;
   font-variant-numeric: lining-nums;
   line-height: 0.85;
-  color: var(--accent);
+  color: color-mix(in srgb, var(--accent) 80%, transparent);
 }
 .room .eyebrow {
   color: var(--accent);
