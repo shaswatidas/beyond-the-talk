@@ -3863,3 +3863,39 @@ html[data-calm='true'] .gstand__body, html[data-calm='true'] .stand:not(.is-flip
   line-height: 1.06;
   text-wrap: balance;
 }
+
+/* Speaker portraits are the LinkedIn links: no separate text link. */
+.contributor__portrait--link {
+  position: relative;
+  display: block;
+  cursor: pointer;
+  transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease), filter 0.35s var(--ease);
+}
+.contributor__portrait--link::after {
+  content: 'in';
+  position: absolute;
+  right: 14%;
+  bottom: 10%;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: #f5f0e6;
+  color: #0a66c2;
+  font: 800 14px/1 Manrope, sans-serif;
+  box-shadow: 0 2px 8px rgba(38, 39, 36, 0.45);
+}
+.contributor__portrait--link:hover,
+.contributor__portrait--link:focus-visible {
+  transform: translateY(-4px);
+  filter: brightness(1.06);
+}
+.contributor__portrait--link:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 4px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .contributor__portrait--link { transition: none; }
+  .contributor__portrait--link:hover { transform: none; }
+}

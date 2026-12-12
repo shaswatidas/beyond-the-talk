@@ -144,7 +144,7 @@ export function Exhibition({ id }: { id: string }) {
       <div className="room__body">
         {/* B. Meet the contributors */}
         <section className="room__section" aria-labelledby="contributors">
-          <SectionHead id="contributors" letter="B" title={session.speakers.length > 1 ? 'Meet the contributors' : 'Meet the contributor'} />
+          <SectionHead id="contributors" letter="B" title={session.speakers.length > 1 ? 'The speakers' : 'The speaker'} />
           <ul className="contributors">
             {session.speakers.map((speaker) => (
               <Contributor key={speaker.name} speaker={speaker} organisation={exhibition.organisation} />
@@ -288,26 +288,33 @@ function SectionHead({ id, letter, title }: { id: string; letter: string; title:
 }
 
 function Contributor({ speaker, organisation }: { speaker: Speaker; organisation: string }) {
+  const portrait = speaker.image ? (
+    <img src={speaker.image} alt={`Portrait of ${speaker.name}`} style={{ objectPosition: speaker.imagePosition }} loading="lazy" decoding="async" />
+  ) : (
+    <span className="contributor__initial" aria-hidden="true">
+      {speaker.initials}
+    </span>
+  );
   return (
     <li className="contributor">
-      <div className="contributor__portrait">
-        {speaker.image ? (
-          <img src={speaker.image} alt={`Portrait of ${speaker.name}`} style={{ objectPosition: speaker.imagePosition }} loading="lazy" decoding="async" />
-        ) : (
-          <span className="contributor__initial" aria-hidden="true">
-            {speaker.initials}
-          </span>
-        )}
-      </div>
+      {speaker.linkedin ? (
+        <a
+          className="contributor__portrait contributor__portrait--link"
+          href={speaker.linkedin}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`${speaker.name} on LinkedIn (opens in a new tab)`}
+          title={`${speaker.name} on LinkedIn`}
+        >
+          {portrait}
+        </a>
+      ) : (
+        <div className="contributor__portrait">{portrait}</div>
+      )}
       <div className="contributor__plaque">
         <p className="contributor__name">{speaker.name}</p>
         <p className="contributor__org">{organisation}</p>
         <p className="contributor__bio">Biography to be added from verified information.</p>
-        {speaker.linkedin && (
-          <a href={speaker.linkedin} target="_blank" rel="noopener noreferrer">
-            LinkedIn<span className="visually-hidden"> profile of {speaker.name}, opens in a new tab</span>
-          </a>
-        )}
       </div>
     </li>
   );
