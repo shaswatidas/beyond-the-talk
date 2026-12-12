@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { guides } from '../museum/guides';
 import { GuideFigure } from '../components/GuideFigure';
 import type { GuideState } from '../components/GuideFigure';
 import { launchLabActivity as config } from '../content/launchlab-activity';
@@ -6,7 +7,7 @@ import type { Exhibition } from '../museum/exhibitions';
 import { useMuseum } from '../museum/MuseumProvider';
 import { GameResult } from './GameShell';
 import { StationControls } from './StationControls';
-import { BRIEF_POINTS, ORDER_POINTS, TOOL_POINTS, briefScore, matchScore, orderScore, stableShuffle } from './scoring';
+import { ORDER_POINTS, TOOL_POINTS, briefScore, matchScore, orderScore, stableShuffle } from './scoring';
 import { useGame } from './useGame';
 
 /**
@@ -195,12 +196,33 @@ export function LaunchWalk({ exhibition }: { exhibition: Exhibition }) {
     if (station === 'brief') {
       if (briefChecked || picked.includes(spot.id)) return;
       if (picked.length >= config.brief.requiredSelections) {
-        setFlash({ tone: 'bad', text: 'Your hands are full. Lock the brief, or put one back by choosing it again.' });
+        setFlash({ tone: 'bad', text: 'Your hands are full. Put one back by choosing it again.' });
         return;
       }
-      setPicked((list) => [...list, spot.id]);
-      setFlash(null);
-      showPose('point');
+      const next = [...picked, spot.id];
+      setPicked(next);
+      if (next.length < config.brief.requiredSelections) {
+        setFlash(null);
+        showPose('point');
+        return;
+      }
+      // Three in hand: the guide checks them straight away.
+      const wrong = next.filter((id) => !helpful.includes(id));
+      if (wrong.length === 0) {
+        const points = briefScore(next, helpful);
+        setScores((value) => ({ ...value, brief: points }));
+        setBriefChecked(true);
+        setFlash({ tone: 'good', text: 'All three help. Well chosen. Head to the next station when you are ready.' });
+        showPose('celebrate');
+        game.react(true);
+      } else {
+        const names = wrong.map((id) => `"${config.brief.choices.find((choice) => choice.id === id)!.label}"`).join(' and ');
+        setFlash({
+          tone: 'bad',
+          text: `${wrong.length === 1 ? 'One of these is' : `${wrong.length} of these are`} not right: ${names}. ${wrong.length === 1 ? 'It does' : 'They do'} not help the brief. Choose ${wrong.length === 1 ? 'it' : 'one'} again to put ${wrong.length === 1 ? 'it' : 'it'} back, then pick another.`,
+        });
+        showPose('think');
+      }
     } else if (station === 'tools') {
       if (!currentTask || toolsDone) return;
       const right = spot.id === currentTask.answer;
@@ -225,6 +247,7 @@ export function LaunchWalk({ exhibition }: { exhibition: Exhibition }) {
     // Choosing a picked brief card again puts it back, until the brief is locked.
     if (station === 'brief' && !briefChecked && picked.includes(spot.id)) {
       setPicked((list) => list.filter((id) => id !== spot.id));
+      setFlash(null);
       return;
     }
     interact(spot);
@@ -362,6 +385,12 @@ export function LaunchWalk({ exhibition }: { exhibition: Exhibition }) {
                 <span className="lw__post" aria-hidden="true" />
               </button>
             ))}
+            {station === 'brief' && flash && (
+              <div className={`lw__bubble is-${flash.tone}`} role="status" style={walker.x > 50 ? { left: '3%' } : { right: '3%' }}>
+                <strong>{guides[guideId].name}</strong>
+                {flash.text}
+              </div>
+            )}
             <div className="lw__guide" style={{ left: `${walker.x}%` }} aria-hidden="true">
               <GuideFigure guide={guideId} state={guideState} facing={walker.facing} calm={calm} height={128} />
             </div>
@@ -440,15 +469,9 @@ export function LaunchWalk({ exhibition }: { exhibition: Exhibition }) {
               showHint={hint}
               onHint={() => setHint(true)}
               checked={briefChecked}
-              canCheck={picked.length === config.brief.requiredSelections}
-              checkLabel={`Lock the brief (${picked.length} of ${config.brief.requiredSelections})`}
-              onCheck={() => {
-                const points = briefScore(picked, helpful);
-                setScores((value) => ({ ...value, brief: points }));
-                setBriefChecked(true);
-                setFlash(null);
-                game.react(points === helpful.length * BRIEF_POINTS);
-              }}
+              canCheck={false}
+              checkLabel={`Pick the three that help (${picked.length} of ${config.brief.requiredSelections})`}
+              onCheck={() => undefined}
               score={scores.brief}
               max={30}
               onNext={() => go('tools')}

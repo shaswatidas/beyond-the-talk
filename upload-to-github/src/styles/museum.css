@@ -4156,3 +4156,12 @@ html[data-calm='true'] .gstand__body, html[data-calm='true'] .stand:not(.is-flip
 .room .section-head span::before { content: 'Section '; }
 .room__title { font-size: clamp(38px, 4.3vw, 62px); }
 .room .section-head span { text-transform: uppercase; }
+
+/* The guide speaks beside the harbour when a brief pick is checked. */
+.lw__bubble { position: absolute; top: 4%; z-index: 6; max-width: min(340px, 44%); padding: 12px 16px; border-radius: 14px; background: #faf8f3; border: 2px solid #792f3d; color: #262724; font: 500 15px/1.45 'Manrope', sans-serif; box-shadow: 0 8px 20px rgba(38,39,36,.28); }
+.lw__bubble strong { display: block; margin-bottom: 4px; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: #792f3d; }
+.lw__bubble.is-good { border-color: #2d6a27; }
+.lw__bubble.is-good strong { color: #2d6a27; }
+.lw__bubble { top: auto; bottom: 3%; max-width: min(430px, 56%); padding: 8px 14px; font-size: 14px; line-height: 1.4; }
+.lw__bubble strong { display: inline; margin: 0 8px 0 0; }
+@media (max-width: 640px) { .lw__bubble { max-width: 94%; left: 3% !important; right: auto !important; bottom: 2%; font-size: 13px; } }
