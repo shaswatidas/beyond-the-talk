@@ -42,7 +42,7 @@ describe('Discovery Points', () => {
 describe('stored state', () => {
   it('falls back safely on missing, outdated or invalid data', () => {
     expect(sanitize(null)).toEqual(initialState());
-    expect(sanitize({ v: 0, guide: 'iris' })).toEqual(initialState());
+    expect(sanitize({ v: 0, guide: 'hazel' })).toEqual(initialState());
     const cleaned = sanitize({ v: 1, guide: 'nobody', visited: ['a', 'a', 3], highScores: { a: 'x', b: 40, c: -2 }, prefs: { dialogue: 'yes' } });
     expect(cleaned.guide).toBeNull();
     expect(cleaned.visited).toEqual(['a']);
@@ -50,8 +50,14 @@ describe('stored state', () => {
     expect(cleaned.prefs.dialogue).toBe(true);
   });
 
+  it('keeps a guide for visitors who chose one of the original three', () => {
+    expect(sanitize({ ...initialState(), guide: 'iris' }).guide).toBe('hazel');
+    expect(sanitize({ ...initialState(), guide: 'august' }).guide).toBe('asha');
+    expect(sanitize({ ...initialState(), guide: 'cleo' }).guide).toBe('ren');
+  });
+
   it('round-trips a real state and resets completely', () => {
-    let state = reducer(initialState(), { type: 'chooseGuide', guide: 'cleo' });
+    let state = reducer(initialState(), { type: 'chooseGuide', guide: 'ren' });
     state = reducer(state, { type: 'visit', id: 'launchlab' });
     state = reducer(state, { type: 'collect', artefactId: 'four-part-key' });
     expect(sanitize(JSON.parse(JSON.stringify(state)))).toEqual(state);

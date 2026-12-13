@@ -6,8 +6,11 @@
  * highest score of each game. There is no separately stored total that could drift.
  */
 
-export type GuideId = 'iris' | 'august' | 'cleo';
-export const guideIds: GuideId[] = ['iris', 'august', 'cleo'];
+export type GuideId = 'hazel' | 'asha' | 'ren';
+export const guideIds: GuideId[] = ['hazel', 'asha', 'ren'];
+
+/** The first three guides were replaced in December 2026; a visitor who chose one keeps a guide. */
+const renamedGuides: Record<string, GuideId> = { iris: 'hazel', august: 'asha', cleo: 'ren' };
 
 export interface MuseumPrefs {
   /** Show the guide's caption panels. */
@@ -64,7 +67,8 @@ const stringList = (value: unknown): string[] =>
 export function sanitize(raw: unknown): MuseumState {
   const base = initialState();
   if (!isObject(raw) || raw.v !== 1) return base;
-  const guide = guideIds.includes(raw.guide as GuideId) ? (raw.guide as GuideId) : null;
+  const rawGuide = typeof raw.guide === 'string' ? (renamedGuides[raw.guide] ?? raw.guide) : null;
+  const guide = guideIds.includes(rawGuide as GuideId) ? (rawGuide as GuideId) : null;
   const highScores: Record<string, number> = {};
   if (isObject(raw.highScores)) {
     for (const [key, value] of Object.entries(raw.highScores)) {

@@ -69,8 +69,8 @@ export function GuidePhoto({
       className={`gphoto${greeting ? ' is-greeting' : ''} ${className}`}
       style={{ ['--ground' as string]: g.colours.ground, ['--ground-deep' as string]: g.colours.groundDeep }}
     >
-      <img className="gphoto__img gphoto__img--still" src={`/museum/guides/${guide}.webp`} alt="" decoding="async" />
-      <img className="gphoto__img gphoto__img--wave" src={`/museum/guides/${guide}-wave.webp`} alt="" decoding="async" />
+      <img className="gphoto__img gphoto__img--still" src={`/museum/guides/${guide}-portrait.webp`} alt="" decoding="async" />
+      <img className="gphoto__img gphoto__img--wave" src={`/museum/guides/${guide}-portrait-wave.webp`} alt="" decoding="async" />
     </span>
   );
 }
