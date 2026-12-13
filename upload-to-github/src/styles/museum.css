@@ -3772,7 +3772,7 @@ html[data-calm='true'] .gstand__body, html[data-calm='true'] .stand:not(.is-flip
 
 /* ---------- The block-built 3D guide ---------- */
 .bgw { position: relative; display: block; perspective: 1000px; perspective-origin: 50% 30%; }
-.bg { position: absolute; left: 0; top: 0; width: 180px; height: 270px; transform-origin: 0 0; transform-style: preserve-3d; --dur: 0.95s; --dir: 1; }
+.bg { position: absolute; left: 0; top: 0; width: 180px; height: 270px; transform-origin: 0 0; transform-style: preserve-3d; --dur: 0.63s; /* walk cycle, 1.5x the original 0.95s */ --dir: 1; }
 .bg span, .bg i { transform-style: preserve-3d; }
 .bg__shadow { position: absolute; left: 20px; right: 20px; top: 250px; height: 26px; background: radial-gradient(50% 50% at 50% 50%, rgba(10, 4, 4, 0.5), transparent 72%); transform: rotateX(90deg) translateZ(-4px); filter: blur(2px); }
 .bg__turn { position: absolute; inset: 0; transform-origin: 90px 135px; transform: rotateY(calc(var(--yaw, 18deg) + var(--look, 0) * var(--lookk, 22deg))); transition: transform 0.45s var(--ease); }

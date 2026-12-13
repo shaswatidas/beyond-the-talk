@@ -45,7 +45,7 @@ interface Spot {
 }
 
 const REACH = 5.5; // how close (in % of the lane) counts as standing at something
-const SPEED = 34; // % of the lane per second
+const SPEED = 51; // % of the lane per second (1.5x the original 34)
 
 /** Walking and interaction for one stage: position, facing, keyboard and button control, click-to-walk. */
 function useWalker(active: boolean, spots: Spot[], onInteract: (spot: Spot) => void) {
@@ -82,6 +82,7 @@ function useWalker(active: boolean, spots: Spot[], onInteract: (spot: Spot) => v
       const dt = Math.min(0.05, (now - last) / 1000);
       last = now;
       let dir = 0;
+      let limit = Infinity;
       if (held.current.left) dir -= 1;
       if (held.current.right) dir += 1;
       if (dir !== 0) target.current = null;
@@ -92,10 +93,13 @@ function useWalker(active: boolean, spots: Spot[], onInteract: (spot: Spot) => v
           target.current = null;
           const spot = spotsRef.current.find((item) => item.id === spotId);
           if (spot) interactRef.current(spot);
-        } else dir = gap > 0 ? 1 : -1;
+        } else {
+          dir = gap > 0 ? 1 : -1;
+          limit = Math.abs(gap); // never overshoot the spot at the faster pace
+        }
       }
       if (dir !== 0) {
-        const next = Math.max(4, Math.min(96, xRef.current + dir * SPEED * dt));
+        const next = Math.max(4, Math.min(96, xRef.current + dir * Math.min(SPEED * dt, limit)));
         xRef.current = next;
         setX(next);
         setFacing(dir > 0 ? 1 : -1);
