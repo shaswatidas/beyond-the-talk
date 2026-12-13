@@ -144,7 +144,7 @@ function useWalker(active: boolean, spots: Spot[], onInteract: (spot: Spot) => v
 export function LaunchWalk({ exhibition }: { exhibition: Exhibition }) {
   const game = useGame(exhibition);
   const { state } = useMuseum();
-  const guideId = state.guide ?? 'iris';
+  const guideId = state.guide ?? 'hazel';
   const [station, setStation] = useState<Station>('intro');
   const [scores, setScores] = useState({ brief: 0, tools: 0, route: 0 });
   const [hint, setHint] = useState(false);

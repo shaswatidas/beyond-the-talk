@@ -63,8 +63,8 @@ export function Reception() {
     );
     const photos = (
       <>
-        <img className="stand__img stand__img--still" src={`/museum/guides/${guide.id}.webp`} alt="" decoding="async" />
-        <img className="stand__img stand__img--wave" src={`/museum/guides/${guide.id}-wave.webp`} alt="" decoding="async" />
+        <img className="stand__img stand__img--still" src={`/museum/guides/${guide.id}-portrait.webp`} alt="" decoding="async" />
+        <img className="stand__img stand__img--wave" src={`/museum/guides/${guide.id}-portrait-wave.webp`} alt="" decoding="async" />
       </>
     );
     if (framed) {
@@ -151,7 +151,7 @@ export function Reception() {
       <div className="atrium__floor" id="atrium-floor">
         {chosen && (
           <div className="stepped" key={chosen}>
-            <img className="stepped__img" src={`/museum/guides/${chosen}.webp`} alt={`${guides[chosen].name}, your guide`} />
+            <img className="stepped__img" src={`/museum/guides/${chosen}-portrait-wave.webp`} alt={`${guides[chosen].name}, your guide`} />
           </div>
         )}
         {chosen && issued && (
