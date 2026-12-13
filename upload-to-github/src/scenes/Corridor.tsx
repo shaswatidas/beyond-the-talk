@@ -186,7 +186,7 @@ export function Corridor() {
         if (forward.has(k)) dir += 1;
         if (backward.has(k)) dir -= 1;
       });
-      if (dir !== 0) window.scrollBy(0, dir * dt * 0.62);
+      if (dir !== 0) window.scrollBy(0, dir * dt * 0.93); // 1.5x the original 0.62 px per ms
       frame = held.size ? requestAnimationFrame(step) : 0;
     };
     const textEntry = (el: EventTarget | null) => el instanceof HTMLElement && (el.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName));
