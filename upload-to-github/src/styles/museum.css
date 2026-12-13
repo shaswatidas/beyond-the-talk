@@ -3773,7 +3773,7 @@ html[data-calm='true'] .gstand__body, html[data-calm='true'] .stand:not(.is-flip
 
 /* ---------- The illustrated guide (animated film style) ---------- */
 .tg { position: relative; display: block; --dur: 0.63s; /* one step; a full stride is two steps */ height: calc(var(--h) * var(--tg-scale, 1)); width: calc(var(--h) * var(--tg-scale, 1) * 2 / 3); }
-@media (max-width: 760px) { .companion__figure .tg { --tg-scale: 0.62; } .corridor__guide .tg { --tg-scale: 0.88; } }
+@media (max-width: 760px) { .companion__figure .tg { --tg-scale: 0.42; } .corridor__guide .tg { --tg-scale: 0.7; } }
 .tg__shadow { position: absolute; left: 50%; bottom: 0; width: 52%; height: 5%; transform: translate(-50%, 40%); border-radius: 50%; background: radial-gradient(closest-side, rgba(20, 10, 6, 0.45), transparent); }
 .tg__flip { position: absolute; inset: 0; display: block; transform-origin: 50% 100%; }
 .tg--left .tg__flip { transform: scaleX(-1); }

@@ -301,15 +301,15 @@ export function Corridor() {
             </div>
 
             {guide && state.prefs.guideVisible && (
-              <div className="corridor__guide" style={{ left: `${(size.vw / size.s) * GUIDE_SCREEN - 63 + guideOff}px`, top: `${PHOTO.floorY * WORLD_H - 186}px` }}>
-                <GuideFigure guide={guide.id} state={guideState} facing={walk.facing} calm={calm} height={260} />
+              <div className="corridor__guide" style={{ left: `${(size.vw / size.s) * GUIDE_SCREEN + guideOff}px`, top: `${PHOTO.floorY * WORLD_H + 4}px`, transform: 'translate(-50%, -100%)' }}>
+                <GuideFigure guide={guide.id} state={guideState} facing={walk.facing} calm={calm} height={400} />
               </div>
             )}
             {guide && state.prefs.guideVisible && bubbleText && (
               <p
                 className={`corridor__bubble${flipBubble ? ' corridor__bubble--left' : ''}`}
                 role="status"
-                style={{ left: `${(size.vw / size.s) * GUIDE_SCREEN + (flipBubble ? -70 : 70) + guideOff}px`, top: `${PHOTO.floorY * WORLD_H - 250}px` }}
+                style={{ left: `${(size.vw / size.s) * GUIDE_SCREEN + (flipBubble ? -110 : 110) + guideOff}px`, top: `${PHOTO.floorY * WORLD_H - (size.vw <= 760 ? 250 : 360)}px` }}
               >
                 <strong>{guide.name}</strong>
                 {bubbleText}
