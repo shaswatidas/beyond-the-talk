@@ -3784,7 +3784,7 @@ html[data-calm='true'] .gstand__body, html[data-calm='true'] .stand:not(.is-flip
 .tg__walk.is-on { opacity: 1; }
 .tg__walk { overflow: hidden; }
 .tg__sprite { position: absolute; left: 0; top: 0; width: calc(var(--n, 5) * 100%); height: 100%; max-width: none; object-fit: fill; pointer-events: none; user-select: none; -webkit-user-drag: none; }
-.tg--walk .tg__sprite { animation: tg-loop var(--dur) steps(var(--n, 5), end) infinite; }
+.tg--walk .tg__sprite { animation: tg-loop calc(var(--dur) * var(--cyc, 1)) steps(var(--n, 5), end) infinite; }
 @keyframes tg-loop { from { transform: translateX(0); } to { transform: translateX(-100%); } }
 .tg--idle .tg__body, .tg--think .tg__body, .tg--read .tg__body { animation: tg-breathe 4.2s ease-in-out infinite; }
 .tg--walk .tg__body { animation: tg-step var(--dur) ease-in-out infinite; }

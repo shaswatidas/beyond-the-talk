@@ -11,7 +11,9 @@ const poseFor = (state: GuideState): Pose =>
   state === 'walk' ? 'walk' : state === 'wave' || state === 'point' || state === 'celebrate' ? 'wave' : 'still';
 
 /** Drawings in one step of each guide's walk sheet (contact, in-between, down, passing, up). */
-const WALK_FRAMES: Record<GuideId, number> = { hazel: 5, asha: 5, ren: 5 };
+const WALK_FRAMES: Record<GuideId, number> = { hazel: 5, asha: 16, ren: 5 };
+/** Steps in one walk sheet: the posed sheets cover one step, the rigged sheet a full two-step stride. */
+const WALK_CYCLE: Record<GuideId, number> = { hazel: 1, asha: 2, ren: 1 };
 
 const TURN_MS = 260;
 
@@ -73,7 +75,7 @@ export function GuideFigure({
 
   const wanted = poseFor(state);
   const pose: Pose = turning ? 'still' : wanted === 'walk' && !loopReady ? 'still' : wanted;
-  const style = { ['--h' as string]: `${height}px`, ['--n' as string]: WALK_FRAMES[guide] } as CSSProperties;
+  const style = { ['--h' as string]: `${height}px`, ['--n' as string]: WALK_FRAMES[guide], ['--cyc' as string]: WALK_CYCLE[guide] } as CSSProperties;
   const left = pose === 'walk' && shown === -1;
   const src = (file: string) => `/museum/guides/${guide}${file ? `-${file}` : ''}.webp`;
   const img = (key: string, file: string, on: boolean, extra = '') => (
