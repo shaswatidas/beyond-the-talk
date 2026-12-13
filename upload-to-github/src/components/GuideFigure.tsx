@@ -10,15 +10,12 @@ type Pose = 'still' | 'wave' | 'walk';
 const poseFor = (state: GuideState): Pose =>
   state === 'walk' ? 'walk' : state === 'wave' || state === 'point' || state === 'celebrate' ? 'wave' : 'still';
 
-/** The three drawings of the walk cycle: stride, legs passing, the other leg forward. */
-const WALK_FRAMES = ['walk', 'walk-pass', 'walk-b'] as const;
-
 const TURN_MS = 260;
 
 /**
  * The guide as a full-body illustrated character. Drawn poses are stacked and cross-faded:
- * standing, waving, and a three-drawing walk cycle (stride, passing, other stride, passing) that CSS
- * steps through in time with a small bob. Walking frames are drawn facing right and mirrored for
+ * standing, waving, and a 16-frame walk loop (four drawn key poses with in-betweens) that CSS plays as a
+ * sprite sheet in time with a small bob. Walking frames are drawn facing right and mirrored for
  * leftward travel; when the direction changes the guide briefly turns through the front-facing pose.
  */
 export function GuideFigure({
@@ -81,7 +78,7 @@ export function GuideFigure({
           {img('still', '', pose === 'still')}
           {img('wave', 'wave', pose === 'wave')}
           <span className={`tg__walk${pose === 'walk' ? ' is-on' : ''}`}>
-            {WALK_FRAMES.map((f, i) => img(f, f, false, ` tg__frame tg__frame--${i + 1}`))}
+            <img className="tg__sprite" src={src('walk-loop')} alt="" draggable={false} decoding="async" />
           </span>
         </span>
       </span>
