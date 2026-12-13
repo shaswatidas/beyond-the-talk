@@ -3782,14 +3782,10 @@ html[data-calm='true'] .gstand__body, html[data-calm='true'] .stand:not(.is-flip
 .tg__img.is-on { opacity: 1; }
 .tg__walk { position: absolute; inset: 0; display: block; opacity: 0; transition: opacity 0.12s; }
 .tg__walk.is-on { opacity: 1; }
-.tg__frame { transition: none; }
-.tg__frame--1 { opacity: 1; }
-.tg--walk .tg__frame--1 { animation: tg-f1 calc(var(--dur) * 2) step-end infinite; }
-.tg--walk .tg__frame--2 { animation: tg-f2 calc(var(--dur) * 2) step-end infinite; }
-.tg--walk .tg__frame--3 { animation: tg-f3 calc(var(--dur) * 2) step-end infinite; }
-@keyframes tg-f1 { 0% { opacity: 1; } 25% { opacity: 0; } 100% { opacity: 0; } }
-@keyframes tg-f2 { 0% { opacity: 0; } 25% { opacity: 1; } 50% { opacity: 0; } 75% { opacity: 1; } 100% { opacity: 1; } }
-@keyframes tg-f3 { 0% { opacity: 0; } 50% { opacity: 1; } 75% { opacity: 0; } 100% { opacity: 0; } }
+.tg__walk { overflow: hidden; }
+.tg__sprite { position: absolute; left: 0; top: 0; width: 1600%; height: 100%; max-width: none; object-fit: fill; pointer-events: none; user-select: none; -webkit-user-drag: none; }
+.tg--walk .tg__sprite { animation: tg-loop calc(var(--dur) * 2) steps(16, end) infinite; }
+@keyframes tg-loop { from { transform: translateX(0); } to { transform: translateX(-100%); } }
 .tg--idle .tg__body, .tg--think .tg__body, .tg--read .tg__body { animation: tg-breathe 4.2s ease-in-out infinite; }
 .tg--walk .tg__body { animation: tg-step var(--dur) ease-in-out infinite; }
 .tg--walk .tg__shadow { animation: tg-shadow var(--dur) ease-in-out infinite; }
@@ -3797,8 +3793,8 @@ html[data-calm='true'] .gstand__body, html[data-calm='true'] .stand:not(.is-flip
 .tg--celebrate .tg__body { animation: tg-hop 0.9s ease-in-out infinite; }
 .tg--turn .tg__body { animation: tg-turn 0.26s ease-in-out both; }
 .tg--think .tg__body { transform: rotate(-1.5deg); }
-.tg--calm .tg__body, .tg--calm .tg__shadow, .tg--calm .tg__frame { animation: none !important; }
-html[data-calm='true'] .tg__body, html[data-calm='true'] .tg__shadow, html[data-calm='true'] .tg__frame { animation: none !important; }
+.tg--calm .tg__body, .tg--calm .tg__shadow, .tg--calm .tg__sprite { animation: none !important; }
+html[data-calm='true'] .tg__body, html[data-calm='true'] .tg__shadow, html[data-calm='true'] .tg__sprite { animation: none !important; }
 @keyframes tg-breathe { 0%, 100% { transform: scale(1, 1); } 50% { transform: scale(1.006, 1.012); } }
 /* Down on the stride, up as the legs pass. */
 @keyframes tg-step { 0%, 45%, 100% { transform: translateY(0); } 72% { transform: translateY(-2.2%); } }
