@@ -10,11 +10,14 @@ type Pose = 'still' | 'wave' | 'walk';
 const poseFor = (state: GuideState): Pose =>
   state === 'walk' ? 'walk' : state === 'wave' || state === 'point' || state === 'celebrate' ? 'wave' : 'still';
 
+/** Drawings in one step of each guide's walk sheet (contact, in-between, down, passing, up). */
+const WALK_FRAMES: Record<GuideId, number> = { hazel: 5, asha: 5, ren: 4 };
+
 const TURN_MS = 260;
 
 /**
  * The guide as a full-body illustrated character. Drawn poses are stacked and cross-faded:
- * standing, waving, and a 16-frame walk loop (four drawn key poses with in-betweens) that CSS plays as a
+ * standing, waving, and a walk sheet (the drawn poses of one step) that CSS plays as a
  * sprite sheet in time with a small bob. Walking frames are drawn facing right and mirrored for
  * leftward travel; when the direction changes the guide briefly turns through the front-facing pose.
  */
@@ -70,7 +73,7 @@ export function GuideFigure({
 
   const wanted = poseFor(state);
   const pose: Pose = turning ? 'still' : wanted === 'walk' && !loopReady ? 'still' : wanted;
-  const style = { ['--h' as string]: `${height}px` } as CSSProperties;
+  const style = { ['--h' as string]: `${height}px`, ['--n' as string]: WALK_FRAMES[guide] } as CSSProperties;
   const left = pose === 'walk' && shown === -1;
   const src = (file: string) => `/museum/guides/${guide}${file ? `-${file}` : ''}.webp`;
   const img = (key: string, file: string, on: boolean, extra = '') => (
