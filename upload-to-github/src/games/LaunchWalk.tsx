@@ -424,7 +424,7 @@ export function LaunchWalk({ exhibition }: { exhibition: Exhibition }) {
               </div>
             )}
             <div className="lw__guide" style={{ left: `${walker.x}%` }} aria-hidden="true">
-              <GuideFigure guide={guideId} state={guideState} facing={walker.facing} calm={calm} height={128} />
+              <GuideFigure guide={guideId} state={guideState} facing={walker.facing} calm={calm} height={265} />
             </div>
           </div>
 

@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from 'react';
 import type { CSSProperties } from 'react';
 import { guides } from '../museum/guides';
 import type { GuideId } from '../museum/state';
@@ -9,13 +10,16 @@ type Pose = 'still' | 'wave' | 'walk';
 const poseFor = (state: GuideState): Pose =>
   state === 'walk' ? 'walk' : state === 'wave' || state === 'point' || state === 'celebrate' ? 'wave' : 'still';
 
-const srcFor = (guide: GuideId, pose: Pose) => `/museum/guides/${guide}${pose === 'still' ? '' : `-${pose}`}.webp`;
+/** The three drawings of the walk cycle: stride, legs passing, the other leg forward. */
+const WALK_FRAMES = ['walk', 'walk-pass', 'walk-b'] as const;
+
+const TURN_MS = 260;
 
 /**
- * The guide as a full-body illustrated character. Three drawn poses (standing, waving, walking) are
- * stacked and cross-faded, and CSS gives each state its motion: a stepping bob while walking, a small
- * sway while greeting, a hop to celebrate and slow breathing at rest. The walking pose is drawn facing
- * right and mirrored for leftward travel.
+ * The guide as a full-body illustrated character. Drawn poses are stacked and cross-faded:
+ * standing, waving, and a three-drawing walk cycle (stride, passing, other stride, passing) that CSS
+ * steps through in time with a small bob. Walking frames are drawn facing right and mirrored for
+ * leftward travel; when the direction changes the guide briefly turns through the front-facing pose.
  */
 export function GuideFigure({
   guide,
@@ -36,12 +40,37 @@ export function GuideFigure({
   /** Rendered height in pixels. */
   height?: number;
 }) {
-  const pose = poseFor(state);
-  const style = { width: Math.round(height * (2 / 3)), height } as CSSProperties;
-  const left = state === 'walk' && facing === -1;
+  const [shown, setShown] = useState(facing);
+  const [turning, setTurning] = useState(false);
+  const timer = useRef(0);
+
+  useEffect(() => {
+    if (facing === shown) return;
+    if (calm) {
+      setShown(facing);
+      return;
+    }
+    setTurning(true);
+    window.clearTimeout(timer.current);
+    timer.current = window.setTimeout(() => {
+      setShown(facing);
+      setTurning(false);
+    }, TURN_MS);
+  }, [facing, shown, calm]);
+
+  useEffect(() => () => window.clearTimeout(timer.current), []);
+
+  const pose: Pose = turning ? 'still' : poseFor(state);
+  const style = { ['--h' as string]: `${height}px` } as CSSProperties;
+  const left = pose === 'walk' && shown === -1;
+  const src = (file: string) => `/museum/guides/${guide}${file ? `-${file}` : ''}.webp`;
+  const img = (key: string, file: string, on: boolean, extra = '') => (
+    <img key={key} className={`tg__img${on ? ' is-on' : ''}${extra}`} src={src(file)} alt="" draggable={false} decoding="async" />
+  );
+
   return (
     <span
-      className={`tg tg--${state}${left ? ' tg--left' : ''}${calm ? ' tg--calm' : ''} ${className}`}
+      className={`tg tg--${turning ? 'turn' : state}${left ? ' tg--left' : ''}${calm ? ' tg--calm' : ''} ${className}`}
       style={style}
       role="img"
       aria-label={`${guides[guide].name}, your guide`}
@@ -49,9 +78,11 @@ export function GuideFigure({
       {shadow && <span className="tg__shadow" aria-hidden="true" />}
       <span className="tg__flip">
         <span className="tg__body">
-          {(['still', 'wave', 'walk'] as Pose[]).map((p) => (
-            <img key={p} className={`tg__img${p === pose ? ' is-on' : ''}`} src={srcFor(guide, p)} alt="" draggable={false} decoding="async" />
-          ))}
+          {img('still', '', pose === 'still')}
+          {img('wave', 'wave', pose === 'wave')}
+          <span className={`tg__walk${pose === 'walk' ? ' is-on' : ''}`}>
+            {WALK_FRAMES.map((f, i) => img(f, f, false, ` tg__frame tg__frame--${i + 1}`))}
+          </span>
         </span>
       </span>
     </span>
