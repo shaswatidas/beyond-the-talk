@@ -3778,13 +3778,13 @@ html[data-calm='true'] .gstand__body, html[data-calm='true'] .stand:not(.is-flip
 .tg__flip { position: absolute; inset: 0; display: block; transform-origin: 50% 100%; }
 .tg--left .tg__flip { transform: scaleX(-1); }
 .tg__body { position: absolute; inset: 0; display: block; transform-origin: 50% 100%; }
-.tg__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%; opacity: 0; transition: opacity 0.18s; pointer-events: none; user-select: none; -webkit-user-drag: none; }
+.tg__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%; opacity: 0; transition: opacity 0.06s; pointer-events: none; user-select: none; -webkit-user-drag: none; }
 .tg__img.is-on { opacity: 1; }
-.tg__walk { position: absolute; inset: 0; display: block; opacity: 0; transition: opacity 0.12s; }
+.tg__walk { position: absolute; inset: 0; display: block; opacity: 0; }
 .tg__walk.is-on { opacity: 1; }
 .tg__walk { overflow: hidden; }
-.tg__sprite { position: absolute; left: 0; top: 0; width: 1600%; height: 100%; max-width: none; object-fit: fill; pointer-events: none; user-select: none; -webkit-user-drag: none; }
-.tg--walk .tg__sprite { animation: tg-loop calc(var(--dur) * 2) steps(16, end) infinite; }
+.tg__sprite { position: absolute; left: 0; top: 0; width: calc(var(--n, 5) * 100%); height: 100%; max-width: none; object-fit: fill; pointer-events: none; user-select: none; -webkit-user-drag: none; }
+.tg--walk .tg__sprite { animation: tg-loop calc(var(--dur) * var(--cyc, 1)) steps(var(--n, 5), end) infinite; }
 @keyframes tg-loop { from { transform: translateX(0); } to { transform: translateX(-100%); } }
 .tg--idle .tg__body, .tg--think .tg__body, .tg--read .tg__body { animation: tg-breathe 4.2s ease-in-out infinite; }
 .tg--walk .tg__body { animation: tg-step var(--dur) ease-in-out infinite; }
