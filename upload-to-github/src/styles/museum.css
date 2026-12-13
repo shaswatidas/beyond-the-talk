@@ -3773,7 +3773,7 @@ html[data-calm='true'] .gstand__body, html[data-calm='true'] .stand:not(.is-flip
 
 /* ---------- The illustrated guide (animated film style) ---------- */
 .tg { position: relative; display: block; --dur: 0.63s; /* one step; a full stride is two steps */ height: calc(var(--h) * var(--tg-scale, 1)); width: calc(var(--h) * var(--tg-scale, 1) * 2 / 3); }
-@media (max-width: 760px) { .companion__figure .tg { --tg-scale: 0.42; } .corridor__guide .tg { --tg-scale: 0.7; } }
+@media (max-width: 760px) { .lw__guide .tg { --tg-scale: 0.7; } .companion__figure .tg { --tg-scale: 0.42; } .corridor__guide .tg { --tg-scale: 0.7; } }
 .tg__shadow { position: absolute; left: 50%; bottom: 0; width: 52%; height: 5%; transform: translate(-50%, 40%); border-radius: 50%; background: radial-gradient(closest-side, rgba(20, 10, 6, 0.45), transparent); }
 .tg__flip { position: absolute; inset: 0; display: block; transform-origin: 50% 100%; }
 .tg--left .tg__flip { transform: scaleX(-1); }
@@ -3932,8 +3932,11 @@ html[data-calm='true'] .tg__body, html[data-calm='true'] .tg__shadow, html[data-
 .lw__task { margin-bottom: 14px; }
 .lw__stage {
   position: relative;
-  aspect-ratio: 16 / 8.6;
+  aspect-ratio: 16 / 10.4;
   min-height: 320px;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
   overflow: hidden;
   border: 6px solid #a7792e;
   outline: 1px solid #6e4f1d;
@@ -3996,7 +3999,7 @@ html[data-calm='true'] .tg__body, html[data-calm='true'] .tg__shadow, html[data-
   box-shadow: 0 6px 12px rgba(0, 0, 0, 0.4);
   transition: transform 0.25s var(--ease), background 0.25s, box-shadow 0.25s;
 }
-.lw__post { width: 6px; height: 56px; background: linear-gradient(90deg, #5b3d1c, #8a6234); }
+.lw__post { width: 6px; height: 124px; background: linear-gradient(90deg, #5b3d1c, #8a6234); }
 .lw__spot.is-near .lw__sign { transform: translateY(-6px) scale(1.06); background: #fff7df; box-shadow: 0 0 0 3px var(--accent), 0 12px 20px rgba(0, 0, 0, 0.45); }
 .lw__spot.is-taken .lw__sign { background: #ead9a8; border-color: var(--accent); }
 .lw__spot.is-right .lw__sign { background: #d7e8cc; border-color: #3f7a36; }
@@ -4044,9 +4047,10 @@ html[data-calm='true'] .tg__body, html[data-calm='true'] .tg__shadow, html[data-
 .lw__feedback .is-right strong { color: #2d6a27; }
 .lw__feedback .is-wrong strong { color: #8d3329; }
 @media (max-width: 700px) {
-  .lw__stage { aspect-ratio: 4 / 3; }
+  .lw__stage { aspect-ratio: 1 / 1; }
   .lw__spot { width: 21%; }
-  .lw__sign { font-size: 11px; padding: 6px 3px; }
+  .lw__sign { font-size: 8.6px; padding: 6px 2px; overflow-wrap: normal; }
+  .lw__post { height: 96px; }
 }
 
 /* ---------- The keepsake postcard ---------- */
