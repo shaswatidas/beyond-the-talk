@@ -2,15 +2,17 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { guides } from '../museum/guides';
 import { useMuseum } from '../museum/MuseumProvider';
 import { go, hrefs } from '../museum/routes';
+import { guardLines } from '../museum/greeting';
 
-/** The two guards standing in the facade photograph, as percentages of the photo, with what each says. */
+/** The two guards standing in the facade photograph, as percentages of the photo. What each says comes from guardLines(). */
 const GUARDS = [
-  { id: 'left', side: 'left', line: 'Good evening, and welcome to Beyond the Talk.', rect: { left: '40.5%', top: '57.5%', width: '2.8%', height: '12%' } },
-  { id: 'right', side: 'right', line: 'Welcome in. The galleries are open, take your time.', rect: { left: '56.3%', top: '57.5%', width: '2.8%', height: '12%' } },
+  { id: 'left', side: 'left', rect: { left: '40.5%', top: '57.5%', width: '2.8%', height: '12%' } },
+  { id: 'right', side: 'right', rect: { left: '56.3%', top: '57.5%', width: '2.8%', height: '12%' } },
 ];
 
 /**
  * The first screen: the visitor stands at the foot of the museum steps at dusk.
+ * The guards greet the visitor according to the visitor's local time of day.
  * "Enter the Museum" opens the great doors, moves the view through the central arch and fades
  * into the reception. Skippable at any moment (button or Escape); a simple fade with reduced motion.
  */
@@ -23,6 +25,9 @@ export function Exterior() {
   const destination = state.guide ? hrefs.gallery : hrefs.reception;
   const returning = state.guide ? guides[state.guide] : null;
   const [greeting, setGreeting] = useState<string | null>(null);
+  // Read the visitor's own clock on each render (hover re-renders), so the greeting stays right
+  // even if the page was left open across a change of day part.
+  const lines = guardLines();
 
   const arrive = useCallback(() => {
     timers.current.forEach((id) => window.clearTimeout(id));
@@ -72,22 +77,25 @@ export function Exterior() {
             <span className="ext-title__name">Beyond the Talk</span>
             <span className="ext-title__sub">A Museum of Learning</span>
           </span>
-          {GUARDS.map((guard) => (
+          {GUARDS.map((guard) => {
+            const line = guard.id === 'left' ? lines.left : lines.right;
+            return (
             <button
               key={guard.id}
               type="button"
               className={`ext-guard${greeting === guard.id ? ' is-greeting' : ''}`}
               style={guard.rect}
-              aria-label={`Museum guard. ${guard.line}`}
+              aria-label={`Museum guard. ${line}`}
               onMouseEnter={() => setGreeting(guard.id)}
               onMouseLeave={() => setGreeting((current) => (current === guard.id ? null : current))}
               onFocus={() => setGreeting(guard.id)}
               onBlur={() => setGreeting((current) => (current === guard.id ? null : current))}
               onClick={() => setGreeting(guard.id)}
             >
-              <span className={`ext-guard__bubble ext-guard__bubble--${guard.side}`} aria-hidden="true">{guard.line}</span>
+              <span className={`ext-guard__bubble ext-guard__bubble--${guard.side}`} aria-hidden="true">{line}</span>
             </button>
-          ))}
+            );
+          })}
         </div>
       </div>
       <div className="ext-enter-wrap">
