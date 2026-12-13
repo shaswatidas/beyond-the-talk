@@ -302,7 +302,7 @@ export function Corridor() {
 
             {guide && state.prefs.guideVisible && (
               <div className="corridor__guide" style={{ left: `${(size.vw / size.s) * GUIDE_SCREEN - 63 + guideOff}px`, top: `${PHOTO.floorY * WORLD_H - 186}px` }}>
-                <GuideFigure guide={guide.id} state={guideState} facing={walk.facing} calm={calm} height={190} />
+                <GuideFigure guide={guide.id} state={guideState} facing={walk.facing} calm={calm} height={260} />
               </div>
             )}
             {guide && state.prefs.guideVisible && bubbleText && (

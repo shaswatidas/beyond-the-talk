@@ -3328,6 +3328,7 @@ main:focus {
   }
   .return-bar {
     padding-top: 64px;
+    padding-left: 96px;
   }
   .entrance__plaque {
     display: none;
@@ -3771,31 +3772,41 @@ html[data-calm='true'] .gstand__body, html[data-calm='true'] .stand:not(.is-flip
 .museum--reception .companion__figure { display: none; }
 
 /* ---------- The illustrated guide (animated film style) ---------- */
-.tg { position: relative; display: block; --dur: 0.63s; /* one step; two steps make a stride */ }
-.tg__shadow { position: absolute; left: 50%; bottom: 0; width: 46%; height: 5%; transform: translate(-50%, 40%); border-radius: 50%; background: radial-gradient(closest-side, rgba(20, 10, 6, 0.45), transparent); }
+.tg { position: relative; display: block; --dur: 0.63s; /* one step; a full stride is two steps */ height: calc(var(--h) * var(--tg-scale, 1)); width: calc(var(--h) * var(--tg-scale, 1) * 2 / 3); }
+@media (max-width: 760px) { .companion__figure .tg { --tg-scale: 0.62; } .corridor__guide .tg { --tg-scale: 0.88; } }
+.tg__shadow { position: absolute; left: 50%; bottom: 0; width: 52%; height: 5%; transform: translate(-50%, 40%); border-radius: 50%; background: radial-gradient(closest-side, rgba(20, 10, 6, 0.45), transparent); }
 .tg__flip { position: absolute; inset: 0; display: block; transform-origin: 50% 100%; }
 .tg--left .tg__flip { transform: scaleX(-1); }
 .tg__body { position: absolute; inset: 0; display: block; transform-origin: 50% 100%; }
 .tg__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%; opacity: 0; transition: opacity 0.18s; pointer-events: none; user-select: none; -webkit-user-drag: none; }
 .tg__img.is-on { opacity: 1; }
+.tg__walk { position: absolute; inset: 0; display: block; opacity: 0; transition: opacity 0.12s; }
+.tg__walk.is-on { opacity: 1; }
+.tg__frame { transition: none; }
+.tg__frame--1 { opacity: 1; }
+.tg--walk .tg__frame--1 { animation: tg-f1 calc(var(--dur) * 2) step-end infinite; }
+.tg--walk .tg__frame--2 { animation: tg-f2 calc(var(--dur) * 2) step-end infinite; }
+.tg--walk .tg__frame--3 { animation: tg-f3 calc(var(--dur) * 2) step-end infinite; }
+@keyframes tg-f1 { 0% { opacity: 1; } 25% { opacity: 0; } 100% { opacity: 0; } }
+@keyframes tg-f2 { 0% { opacity: 0; } 25% { opacity: 1; } 50% { opacity: 0; } 75% { opacity: 1; } 100% { opacity: 1; } }
+@keyframes tg-f3 { 0% { opacity: 0; } 50% { opacity: 1; } 75% { opacity: 0; } 100% { opacity: 0; } }
 .tg--idle .tg__body, .tg--think .tg__body, .tg--read .tg__body { animation: tg-breathe 4.2s ease-in-out infinite; }
 .tg--walk .tg__body { animation: tg-step var(--dur) ease-in-out infinite; }
 .tg--walk .tg__shadow { animation: tg-shadow var(--dur) ease-in-out infinite; }
 .tg--wave .tg__body, .tg--point .tg__body { animation: tg-greet 1.6s ease-in-out infinite; }
 .tg--celebrate .tg__body { animation: tg-hop 0.9s ease-in-out infinite; }
+.tg--turn .tg__body { animation: tg-turn 0.26s ease-in-out both; }
 .tg--think .tg__body { transform: rotate(-1.5deg); }
-.tg--calm .tg__body, .tg--calm .tg__shadow { animation: none !important; }
-html[data-calm='true'] .tg__body, html[data-calm='true'] .tg__shadow { animation: none !important; }
+.tg--calm .tg__body, .tg--calm .tg__shadow, .tg--calm .tg__frame { animation: none !important; }
+html[data-calm='true'] .tg__body, html[data-calm='true'] .tg__shadow, html[data-calm='true'] .tg__frame { animation: none !important; }
 @keyframes tg-breathe { 0%, 100% { transform: scale(1, 1); } 50% { transform: scale(1.006, 1.012); } }
-@keyframes tg-step {
-  0%, 100% { transform: translateY(0) rotate(-1.2deg); }
-  25% { transform: translateY(-3.5%) rotate(0deg); }
-  50% { transform: translateY(0) rotate(1.2deg); }
-  75% { transform: translateY(-3.5%) rotate(0deg); }
-}
-@keyframes tg-shadow { 0%, 50%, 100% { transform: translate(-50%, 40%) scale(1); } 25%, 75% { transform: translate(-50%, 40%) scale(0.86); opacity: 0.8; } }
+/* Down on the stride, up as the legs pass. */
+@keyframes tg-step { 0%, 45%, 100% { transform: translateY(0); } 72% { transform: translateY(-2.2%); } }
+@keyframes tg-shadow { 0%, 45%, 100% { transform: translate(-50%, 40%) scale(1); } 72% { transform: translate(-50%, 40%) scale(0.9); opacity: 0.85; } }
 @keyframes tg-greet { 0%, 100% { transform: rotate(0deg); } 30% { transform: rotate(-1.4deg); } 60% { transform: rotate(0.8deg); } }
 @keyframes tg-hop { 0%, 100% { transform: translateY(0) scale(1, 1); } 15% { transform: translateY(0) scale(1.03, 0.97); } 45% { transform: translateY(-9%) scale(0.98, 1.03); } 75% { transform: translateY(0) scale(1.02, 0.98); } }
+/* Turning round: the figure narrows as it pivots through the front-facing pose. */
+@keyframes tg-turn { 0% { transform: scaleX(0.55); } 50% { transform: scaleX(1.02) translateY(-1.5%); } 100% { transform: scaleX(1); } }
 .companion__figure { width: auto; }
 .corridor__guide { width: auto; }
 
