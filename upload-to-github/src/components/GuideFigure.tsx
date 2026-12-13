@@ -11,7 +11,7 @@ const poseFor = (state: GuideState): Pose =>
   state === 'walk' ? 'walk' : state === 'wave' || state === 'point' || state === 'celebrate' ? 'wave' : 'still';
 
 /** Drawings in one step of each guide's walk sheet (contact, in-between, down, passing, up). */
-const WALK_FRAMES: Record<GuideId, number> = { hazel: 5, asha: 5, ren: 5 };
+const WALK_FRAMES: Record<GuideId, number> = { hazel: 5, asha: 6, ren: 5 };
 
 const TURN_MS = 260;
 
