@@ -39,6 +39,7 @@ export function GuideFigure({
 }) {
   const [shown, setShown] = useState(facing);
   const [turning, setTurning] = useState(false);
+  const [loopReady, setLoopReady] = useState(false);
   const timer = useRef(0);
 
   useEffect(() => {
@@ -57,7 +58,18 @@ export function GuideFigure({
 
   useEffect(() => () => window.clearTimeout(timer.current), []);
 
-  const pose: Pose = turning ? 'still' : poseFor(state);
+  useEffect(() => {
+    // Fetch and decode the walk sheet up front so the guide never blinks out when the first step starts.
+    setLoopReady(false);
+    const im = new Image();
+    im.src = `/museum/guides/${guide}-walk-loop.webp`;
+    const done = () => setLoopReady(true);
+    if (im.decode) im.decode().then(done, done);
+    else im.onload = done;
+  }, [guide]);
+
+  const wanted = poseFor(state);
+  const pose: Pose = turning ? 'still' : wanted === 'walk' && !loopReady ? 'still' : wanted;
   const style = { ['--h' as string]: `${height}px` } as CSSProperties;
   const left = pose === 'walk' && shown === -1;
   const src = (file: string) => `/museum/guides/${guide}${file ? `-${file}` : ''}.webp`;
