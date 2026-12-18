@@ -88,7 +88,7 @@ export function Corridor() {
   }, []);
 
   const distance = Math.max(0, WORLD_W * size.s - size.vw);
-  // Once the camera reaches the end wall, the guide keeps walking right until it stands at the Curator's Studio arch.
+  // Once the camera reaches the end wall, the guide keeps walking right until it stands at the About the creator arch.
   const studioCentre = END_X + (PHOTO.endArches[1].x + PHOTO.endArches[1].w / 2) * END_W;
   const extra = Math.max(0, studioCentre - (WORLD_W - size.vw / size.s) - (size.vw / size.s) * GUIDE_SCREEN);
   const [guideOff, setGuideOff] = useState(0);
@@ -247,7 +247,7 @@ export function Corridor() {
     atEnd === 'collection'
       ? 'This is Your Collection, where the artefacts you earn are kept. Click the archway to go in.'
       : atEnd === 'studio'
-        ? "This is the Curator's Studio, where the museum began on Shaswati's desk. Click the archway to go in."
+        ? "This is About the creator, a place to get to know Shaswati. Click the archway to go in."
         : nearExhibition && nearExhibition.status === 'open'
           ? 'Click the archway to enter the gallery.'
           : null;
@@ -296,7 +296,7 @@ export function Corridor() {
                   <span className="end-door__label">Your Collection</span>
                 </a>
                 <a className="end-door" style={rect(PHOTO.endArches[1], END_W)} href={hrefs.studio} onClick={remember}>
-                  <span className="end-door__label">The Curator&apos;s Studio</span>
+                  <span className="end-door__label">About the creator</span>
                 </a>
                 {PHOTO.endFrames.map((frame) => (
                   <div key={frame.src} className="bay__canvas bay__painting" style={rect(frame, END_W)} aria-hidden="true">
@@ -350,7 +350,7 @@ export function Corridor() {
           ))}
         </ol>
         <p className="directory__more">
-          <a href={hrefs.plan}>Floor plan</a> · <a href={hrefs.collection}>Your Collection</a> · <a href={hrefs.studio}>The Curator&apos;s Studio</a>
+          <a href={hrefs.plan}>Floor plan</a> · <a href={hrefs.collection}>Your Collection</a> · <a href={hrefs.studio}>About the creator</a>
         </p>
       </section>
     </main>

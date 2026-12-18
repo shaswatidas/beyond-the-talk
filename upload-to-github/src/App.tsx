@@ -24,7 +24,7 @@ const titles: Record<string, string> = {
   gallery: 'Gallery I · Beyond the Talk',
   plan: 'Floor plan · Beyond the Talk',
   collection: 'Your Collection · Beyond the Talk',
-  studio: "The Curator's Studio · Beyond the Talk",
+  studio: "About the creator · Beyond the Talk",
   notFound: 'Room not found · Beyond the Talk',
 };
 

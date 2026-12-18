@@ -95,7 +95,7 @@ export function MuseumNav({ place, passOpen, setPassOpen }: { place: Place; pass
             ))}
             <li><a href={hrefs.plan}>Floor plan</a></li>
             <li><a href={hrefs.collection}>Your Collection</a></li>
-            <li><a href={hrefs.studio}>The Curator&apos;s Studio</a></li>
+            <li><a href={hrefs.studio}>About the creator</a></li>
             <li className="menu__soon">Archive <small>In preparation</small></li>
             <li>
               <button type="button" className="menu__link" onClick={() => { setMenuOpen(false); setPassOpen(true); }}>

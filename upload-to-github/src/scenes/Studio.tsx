@@ -1,32 +1,13 @@
-import { useEffect, useRef, type ReactNode } from 'react';
-import { curator } from '../content/studio';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { curator, type StudioPhoto } from '../content/studio';
 import { useMuseum } from '../museum/MuseumProvider';
 
 /**
- * The Curator's Studio: a room for getting to know Shaswati. A photographed studio opens the visit;
- * the objects in it lead to About me, the food she loves exploring, the
- * places and sunsets she loves, and how to reach her. Text and photos live in content/studio.ts;
- * anything she has not written yet shows as a labelled gap.
+ * About the creator: a space for getting to know Shaswati. It opens on one scene, About me, with
+ * photo cards that keep moving through her portraits and the things she loves. Below it: the food
+ * she loves exploring, beautiful places and sunsets, how she learns and how to reach her. Text and
+ * photos live in content/studio.ts; anything she has not written yet shows as a labelled gap.
  */
-
-type Rect = { left: string; top: string; width: string; height: string };
-
-interface StudioObject {
-  id: string;
-  object: string;
-  title: string;
-  rect: Rect;
-  label?: 'above' | 'below';
-}
-
-/** Hotspots, as percentages of the studio photograph (2720 x 1530). */
-const OBJECTS: StudioObject[] = [
-  { id: 'about', object: 'Framed photograph', title: 'About me', rect: { left: '61.3%', top: '52.6%', width: '4.6%', height: '9.6%' }, label: 'above' },
-  { id: 'food', object: 'Moodboard', title: 'Exploring new food', rect: { left: '32.3%', top: '24.1%', width: '22.5%', height: '27.2%' }, label: 'above' },
-  { id: 'places', object: 'The window', title: 'Places and sunsets', rect: { left: '1.6%', top: '4%', width: '9.2%', height: '74%' }, label: 'below' },
-  { id: 'learning', object: 'Bookshelf', title: 'How I learn', rect: { left: '79.4%', top: '4%', width: '20%', height: '58%' }, label: 'below' },
-  { id: 'letters', object: 'Letter tray', title: 'Say hello', rect: { left: '84.6%', top: '62.2%', width: '12.4%', height: '10.4%' }, label: 'below' },
-];
 
 function Gap({ children }: { children: ReactNode }) {
   return (
@@ -38,6 +19,39 @@ function Gap({ children }: { children: ReactNode }) {
 
 function goTo(id: string, calm: boolean) {
   document.getElementById(`studio-${id}`)?.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' });
+}
+
+/** A card of photos that dissolve into one another, each drifting slowly. Still when motion is reduced. */
+function MovingPhotos({ photos, delay = 0, every = 4200 }: { photos: StudioPhoto[]; delay?: number; every?: number }) {
+  const { calm } = useMuseum();
+  const [index, setIndex] = useState(0);
+  useEffect(() => {
+    if (calm || photos.length < 2) return;
+    let timer = 0;
+    const start = window.setTimeout(() => {
+      setIndex((i) => (i + 1) % photos.length);
+      timer = window.setInterval(() => setIndex((i) => (i + 1) % photos.length), every);
+    }, delay);
+    return () => {
+      window.clearTimeout(start);
+      window.clearInterval(timer);
+    };
+  }, [calm, photos.length, delay, every]);
+  return (
+    <div className="moving">
+      {photos.map((item, i) => (
+        <img
+          key={item.src}
+          className={`moving__img${i === index ? ' is-current' : ''}`}
+          src={item.src}
+          alt={item.alt}
+          aria-hidden={i !== index}
+          decoding="async"
+          loading={i === 0 ? 'eager' : 'lazy'}
+        />
+      ))}
+    </div>
+  );
 }
 
 export function Studio() {
@@ -76,66 +90,24 @@ export function Studio() {
 
   const { linkedin, portfolio, email } = curator.links;
   const [sunset, ...otherPlaces] = curator.places;
+  // Three moving cards: the food she explores, the curator herself, and the places she loves.
+  const placesCard = [...curator.places, ...curator.food.slice(0, 2)];
 
   return (
     <main id="main" className="studio">
-      <section className="studio__view" aria-label="The curator's studio. Choose an object to look closer.">
-        <div className="photo-stage">
-          <img className="photo-stage__img" src="/museum/studio.jpg" alt="" decoding="async" fetchPriority="high" />
-          {OBJECTS.map((item, index) => (
-            <button
-              key={item.id}
-              type="button"
-              className={`studio-object studio-object--${item.label ?? 'above'}`}
-              style={item.rect}
-              onClick={() => goTo(item.id, calm)}
-            >
-              <span className="studio-object__dot" aria-hidden="true">{index + 1}</span>
-              <span className="studio-object__label">
-                <span>{item.object}</span>
-                {item.title}
-              </span>
-            </button>
-          ))}
-        </div>
-      </section>
-
-      <header className="studio__intro">
-        <p className="eyebrow">{curator.role}</p>
-        <h1 className="studio__title">The Curator&apos;s Studio</h1>
-        <p className="studio__hint">
-          This is my corner of the museum, a place to get to know me. Pick up anything in the room, or wander down the page.
-        </p>
-        <ul className="studio__index">
-          {OBJECTS.map((item, index) => (
-            <li key={item.id}>
-              <button type="button" onClick={() => goTo(item.id, calm)}>
-                <span aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
-                <strong>{item.title}</strong>
-                <em>{item.object}</em>
-              </button>
-            </li>
-          ))}
-        </ul>
-      </header>
-
-      {/* 01 About me: one still scene of glass cards fanned in a hall, inspired by a gallery carousel, but nothing slides */}
+      {/* 01 About me: one scene of glass cards over the blurred studio. The photo cards keep moving. */}
       <section className="hall" id="studio-about" aria-labelledby="studio-about-title">
         <nav className="hall__nav" aria-label="Sections of the studio">
-          <span>{curator.name}</span>
+          <h1>About the creator</h1>
           <button type="button" onClick={() => goTo('about', calm)} aria-current="true">About</button>
           <button type="button" onClick={() => goTo('food', calm)}>Food</button>
           <button type="button" onClick={() => goTo('places', calm)}>Places</button>
           <button type="button" onClick={() => goTo('letters', calm)}>Say hello</button>
         </nav>
         <div className="hall__stage">
-          <figure className="gcard gcard--photo gcard--far-left">
-            <img src={curator.portraits[1].src} alt={curator.portraits[1].alt} decoding="async" />
-            <figcaption>
-              <span>Moments</span>
-              {curator.portraits[1].caption}
-            </figcaption>
-          </figure>
+          <div className="gcard gcard--photo gcard--far-left">
+            <MovingPhotos photos={curator.food} delay={1400} />
+          </div>
           <article className="gcard gcard--text gcard--focus">
             <p className="gcard__kicker">01 · About me</p>
             <h2 className="gcard__name" id="studio-about-title">{curator.name}</h2>
@@ -151,24 +123,22 @@ export function Studio() {
                 </div>
               ))}
             </dl>
+            <p className="gcard__kicker gcard__kicker--loves">Things I love</p>
+            <ul className="gcard__loves">
+              {curator.loves.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
           </article>
-          <figure className="gcard gcard--photo gcard--focus-photo">
-            <img src={curator.portraits[0].src} alt={curator.portraits[0].alt} decoding="async" />
-            <figcaption>
-              <span>The curator</span>
-              {curator.portraits[0].caption}
-            </figcaption>
-          </figure>
-          <figure className="gcard gcard--photo gcard--far-right">
-            <img src={curator.portraits[2].src} alt={curator.portraits[2].alt} decoding="async" loading="lazy" />
-            <figcaption>
-              <span>Around the table</span>
-              {curator.portraits[2].caption}
-            </figcaption>
-          </figure>
+          <div className="gcard gcard--photo gcard--focus-photo">
+            <MovingPhotos photos={curator.portraits} />
+          </div>
+          <div className="gcard gcard--photo gcard--far-right">
+            <MovingPhotos photos={placesCard} delay={2800} />
+          </div>
         </div>
         <div className="hall__bar">
-          <span>The Curator&apos;s Studio</span>
+          <span>{curator.name} · {curator.role}</span>
           <button type="button" onClick={() => goTo('food', calm)} aria-label="Go on to the food board">
             ↓
           </button>
@@ -189,7 +159,6 @@ export function Studio() {
             <li key={item.src} className={`pin pin--${i + 1}`}>
               <figure>
                 <img src={item.src} alt={item.alt} decoding="async" loading="lazy" />
-                <figcaption>{item.caption}</figcaption>
               </figure>
             </li>
           ))}
@@ -207,12 +176,10 @@ export function Studio() {
         <div className="golden__wall">
           <figure className="golden__hero">
             <img src={sunset.src} alt={sunset.alt} decoding="async" loading="lazy" />
-            <figcaption>{sunset.caption}</figcaption>
           </figure>
           {otherPlaces.map((item) => (
             <figure key={item.src} className="golden__frame">
               <img src={item.src} alt={item.alt} decoding="async" loading="lazy" />
-              <figcaption>{item.caption}</figcaption>
             </figure>
           ))}
         </div>
@@ -223,7 +190,6 @@ export function Studio() {
         <section className="studio__chapter" id="studio-learning" aria-labelledby="studio-learning-title">
           <p className="studio__chapter-num" aria-hidden="true">04</p>
           <div>
-            <p className="eyebrow">Bookshelf</p>
             <h2 className="studio__h" id="studio-learning-title">How I learn</h2>
             {curator.approachToLearning ? (
               curator.approachToLearning.map((paragraph) => <p key={paragraph}>{paragraph}</p>)
@@ -235,7 +201,6 @@ export function Studio() {
         <section className="studio__chapter" id="studio-letters" aria-labelledby="studio-letters-title">
           <p className="studio__chapter-num" aria-hidden="true">05</p>
           <div>
-            <p className="eyebrow">Letter tray</p>
             <h2 className="studio__h" id="studio-letters-title">Say hello</h2>
             {(linkedin || portfolio || email) && (
               <ul className="letters">
