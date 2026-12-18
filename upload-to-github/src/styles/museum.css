@@ -3042,7 +3042,7 @@ main:focus {
   font-weight: 600;
 }
 
-/* 01 About me + slideshow */
+/* 01 About me + one framed slide */
 .meet {
   display: grid;
   grid-template-columns: minmax(260px, 420px) minmax(0, 1fr);
@@ -3053,79 +3053,41 @@ main:focus {
   padding: 0 var(--gutter);
   scroll-margin-top: 90px;
 }
-.slideshow {
+.slide {
   position: sticky;
   top: 90px;
   margin: 0;
 }
-.slideshow__frame {
-  position: relative;
-  aspect-ratio: 3 / 4;
+.slide__frame {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 8px;
   padding: 14px;
   background: linear-gradient(135deg, #d9b56a, #a77c35 40%, #e6c98a 60%, #8f6a2c);
   box-shadow: 0 30px 50px -24px rgba(38, 39, 36, 0.6), inset 0 0 0 2px rgba(255, 255, 255, 0.25);
 }
-.slideshow__frame::before {
-  content: '';
-  position: absolute;
-  inset: 14px;
+.slide__frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
   background: #2a2118;
 }
-.slideshow__img {
-  position: absolute;
-  inset: 14px;
-  width: calc(100% - 28px);
-  height: calc(100% - 28px);
-  object-fit: cover;
-  opacity: 0;
-  transform: scale(1.04);
-  transition: opacity 1.1s var(--ease), transform 6s linear;
+.slide__main {
+  aspect-ratio: 3 / 4.6;
 }
-.slideshow__img.is-current {
-  opacity: 1;
-  transform: scale(1);
-}
-[data-calm='true'] .slideshow__img {
-  transition: opacity 0.2s;
-  transform: none;
-}
-.slideshow__bar {
+.slide__side {
   display: grid;
-  grid-template-columns: auto 1fr auto auto;
-  align-items: center;
-  gap: 12px;
+  grid-template-rows: 1fr 1fr;
+  gap: 8px;
+}
+.slide__side img {
+  min-height: 0;
+}
+.slide__caption {
   margin-top: 14px;
-}
-.slideshow__bar button {
-  width: 38px;
-  height: 38px;
-  border: 1px solid rgba(38, 39, 36, 0.25);
-  border-radius: 50%;
-  background: var(--soft-white);
-  font-size: 16px;
-  cursor: pointer;
-}
-.slideshow__bar button:hover {
-  background: var(--charcoal);
-  color: var(--soft-white);
-}
-.slideshow__caption {
-  font: italic 500 15px/1.3 var(--serif);
+  font: italic 500 15px/1.4 var(--serif);
   color: var(--ink-soft);
-}
-.slideshow__dots {
-  display: flex;
-  gap: 6px;
-}
-.slideshow__dots span {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--sand);
-  transition: background 0.3s;
-}
-.slideshow__dots span.is-current {
-  background: var(--oxblood);
 }
 .meet__name {
   margin: 6px 0 18px;
@@ -4556,9 +4518,9 @@ html[data-calm='true'] .tg__body, html[data-calm='true'] .tg__shadow, html[data-
   .meet {
     grid-template-columns: 1fr;
   }
-  .slideshow {
+  .slide {
     position: static;
-    max-width: 420px;
+    max-width: 460px;
   }
   .tasting__board {
     grid-template-columns: repeat(2, 1fr);

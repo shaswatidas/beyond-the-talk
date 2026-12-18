@@ -1,10 +1,10 @@
-import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useRef, type ReactNode } from 'react';
 import { curator, type StudioPhoto } from '../content/studio';
 import { useMuseum } from '../museum/MuseumProvider';
 
 /**
  * The Curator's Studio: a room for getting to know Shaswati. A photographed studio opens the visit;
- * the objects in it lead to her portrait slideshow and About me, the food she loves exploring, the
+ * the objects in it lead to her photos and About me, the food she loves exploring, the
  * places and sunsets she loves, and how to reach her. Text and photos live in content/studio.ts;
  * anything she has not written yet shows as a labelled gap.
  */
@@ -40,57 +40,20 @@ function goTo(id: string, calm: boolean) {
   document.getElementById(`studio-${id}`)?.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' });
 }
 
-/** Portrait slideshow in a gilt frame. Advances on its own unless the visitor prefers calm motion or is hovering. */
-function Slideshow({ photos }: { photos: StudioPhoto[] }) {
-  const { calm } = useMuseum();
-  const [index, setIndex] = useState(0);
-  const [paused, setPaused] = useState(false);
-  const step = useCallback((by: number) => setIndex((i) => (i + by + photos.length) % photos.length), [photos.length]);
-
-  useEffect(() => {
-    if (calm || paused) return;
-    const id = window.setInterval(() => step(1), 4500);
-    return () => window.clearInterval(id);
-  }, [calm, paused, step]);
-
+/** One still slide: all the portraits together in a single gilt frame, a tall photo beside two stacked ones. */
+function PortraitSlide({ photos }: { photos: StudioPhoto[] }) {
+  const [main, ...rest] = photos;
   return (
-    <figure
-      className="slideshow"
-      aria-roledescription="carousel"
-      aria-label="Photos of Shaswati"
-      onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => setPaused(false)}
-      onFocus={() => setPaused(true)}
-      onBlur={() => setPaused(false)}
-    >
-      <div className="slideshow__frame">
-        {photos.map((item, i) => (
-          <img
-            key={item.src}
-            className={`slideshow__img${i === index ? ' is-current' : ''}`}
-            src={item.src}
-            alt={item.alt}
-            aria-hidden={i !== index}
-            decoding="async"
-          />
-        ))}
-      </div>
-      <figcaption className="slideshow__bar">
-        <button type="button" onClick={() => step(-1)} aria-label="Previous photo">
-          ←
-        </button>
-        <span className="slideshow__caption" aria-live="polite">
-          {photos[index].caption}
-        </span>
-        <span className="slideshow__dots" aria-hidden="true">
-          {photos.map((item, i) => (
-            <span key={item.src} className={i === index ? 'is-current' : ''} />
+    <figure className="slide" aria-label="Photos of Shaswati">
+      <div className="slide__frame">
+        <img className="slide__main" src={main.src} alt={main.alt} decoding="async" />
+        <div className="slide__side">
+          {rest.map((item) => (
+            <img key={item.src} src={item.src} alt={item.alt} decoding="async" loading="lazy" />
           ))}
-        </span>
-        <button type="button" onClick={() => step(1)} aria-label="Next photo">
-          →
-        </button>
-      </figcaption>
+        </div>
+      </div>
+      <figcaption className="slide__caption">{photos.map((item) => item.caption).join(' · ')}</figcaption>
     </figure>
   );
 }
@@ -174,9 +137,9 @@ export function Studio() {
         </ul>
       </header>
 
-      {/* 01 About me, beside a slideshow of photos */}
+      {/* 01 About me, beside one framed slide of photos */}
       <section className="meet" id="studio-about" aria-labelledby="studio-about-title">
-        <Slideshow photos={curator.portraits} />
+        <PortraitSlide photos={curator.portraits} />
         <div className="meet__text">
           <p className="eyebrow">01 · About me</p>
           <h2 className="meet__name" id="studio-about-title">
