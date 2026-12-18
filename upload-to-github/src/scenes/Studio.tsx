@@ -54,6 +54,74 @@ function MovingPhotos({ photos, delay = 0, every = 4200 }: { photos: StudioPhoto
   );
 }
 
+/** The About me card as revolving slides: one idea at a time, so each can be said properly. */
+function AboutSlides() {
+  const { calm } = useMuseum();
+  const slides = curator.slides;
+  const [index, setIndex] = useState(0);
+  const [paused, setPaused] = useState(false);
+  useEffect(() => {
+    if (calm || paused) return;
+    const id = window.setInterval(() => setIndex((i) => (i + 1) % slides.length), 9000);
+    return () => window.clearInterval(id);
+  }, [calm, paused, slides.length]);
+  const go = (by: number) => setIndex((i) => (i + by + slides.length) % slides.length);
+  return (
+    <article
+      className="gcard gcard--text gcard--focus"
+      aria-roledescription="carousel"
+      aria-label="About me"
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+      onFocus={() => setPaused(true)}
+      onBlur={() => setPaused(false)}
+    >
+      <p className="gcard__kicker">About me · {curator.name}</p>
+      <div className="aslides">
+        {slides.map((slide, i) => (
+          <section
+            key={slide.id}
+            className={`aslide${i === index ? ' is-current' : ''}`}
+            aria-hidden={i !== index}
+            aria-label={`${i + 1} of ${slides.length}`}
+          >
+            <p className="aslide__kicker">{slide.kicker}</p>
+            <h2 className="aslide__title" id={i === 0 ? 'studio-about-title' : undefined}>{slide.title}</h2>
+            {slide.quote && (
+              <blockquote className="aslide__quote">
+                {slide.quote}
+                {slide.source && <cite>{slide.source}</cite>}
+              </blockquote>
+            )}
+            {slide.body.map((line) => (
+              <p key={line} className="aslide__body">{line}</p>
+            ))}
+            {slide.link && (
+              <a className="aslide__link" href={slide.link.href} target="_blank" rel="noreferrer" tabIndex={i === index ? 0 : -1}>
+                {slide.link.label} →
+              </a>
+            )}
+            {slide.gap && (
+              <p className="aslide__gap">
+                <strong>To be written by Shaswati.</strong> {slide.gap}
+              </p>
+            )}
+          </section>
+        ))}
+      </div>
+      <div className="aslides__bar">
+        <button type="button" onClick={() => go(-1)} aria-label="Previous slide">←</button>
+        <span className="aslides__dots">
+          {slides.map((slide, i) => (
+            <button key={slide.id} type="button" className={i === index ? 'is-current' : ''} onClick={() => setIndex(i)} aria-label={`Slide ${i + 1}: ${slide.kicker}`} />
+          ))}
+        </span>
+        <button type="button" onClick={() => go(1)} aria-label="Next slide">→</button>
+      </div>
+    </article>
+  );
+}
+
 export function Studio() {
   const { calm } = useMuseum();
   const placesRef = useRef<HTMLElement>(null);
@@ -106,26 +174,7 @@ export function Studio() {
           <div className="gcard gcard--photo gcard--far-left">
             <MovingPhotos photos={curator.places} delay={1400} every={5200} />
           </div>
-          <article className="gcard gcard--text gcard--focus">
-            <p className="gcard__kicker">About me</p>
-            <h2 className="gcard__name" id="studio-about-title">{curator.name}</h2>
-            <blockquote className="gcard__quote">
-              {curator.quote}
-              <cite>From my blog, <a href={curator.blog.href} target="_blank" rel="noreferrer">{curator.blog.label}</a></cite>
-            </blockquote>
-            <p className="gcard__lede">{curator.summary}</p>
-            <p className="gcard__becoming">
-              {curator.becoming.map((line) => (
-                <span key={line}>{line}</span>
-              ))}
-            </p>
-            <p className="gcard__kicker gcard__kicker--loves">Things I love</p>
-            <ul className="gcard__loves">
-              {curator.loves.map((item) => (
-                <li key={item}>{item}</li>
-              ))}
-            </ul>
-          </article>
+          <AboutSlides />
           <div className="gcard gcard--photo gcard--focus-photo">
             <MovingPhotos photos={curator.portraits} every={5200} />
           </div>
