@@ -90,8 +90,6 @@ export function Studio() {
 
   const { linkedin, portfolio, email } = curator.links;
   const [sunset, ...otherPlaces] = curator.places;
-  // Three moving cards: the food she explores, the curator herself, and the places she loves.
-  const placesCard = [...curator.places, ...curator.food.slice(0, 2)];
 
   return (
     <main id="main" className="studio">
@@ -106,23 +104,21 @@ export function Studio() {
         </nav>
         <div className="hall__stage">
           <div className="gcard gcard--photo gcard--far-left">
-            <MovingPhotos photos={curator.food} delay={1400} />
+            <MovingPhotos photos={curator.places} delay={1400} every={5200} />
           </div>
           <article className="gcard gcard--text gcard--focus">
-            <p className="gcard__kicker">01 · About me</p>
+            <p className="gcard__kicker">About me</p>
             <h2 className="gcard__name" id="studio-about-title">{curator.name}</h2>
-            <p className="gcard__lede">{curator.introduction[0]}</p>
-            {curator.introduction.slice(1).map((paragraph) => (
-              <p key={paragraph} className="gcard__more">{paragraph}</p>
-            ))}
-            <dl className="gcard__facts">
-              {curator.facts.map((fact) => (
-                <div key={fact.label}>
-                  <dt>{fact.label}</dt>
-                  <dd>{fact.value}</dd>
-                </div>
+            <blockquote className="gcard__quote">
+              {curator.quote}
+              <cite>From my blog, <a href={curator.blog.href} target="_blank" rel="noreferrer">{curator.blog.label}</a></cite>
+            </blockquote>
+            <p className="gcard__lede">{curator.summary}</p>
+            <p className="gcard__becoming">
+              {curator.becoming.map((line) => (
+                <span key={line}>{line}</span>
               ))}
-            </dl>
+            </p>
             <p className="gcard__kicker gcard__kicker--loves">Things I love</p>
             <ul className="gcard__loves">
               {curator.loves.map((item) => (
@@ -131,10 +127,7 @@ export function Studio() {
             </ul>
           </article>
           <div className="gcard gcard--photo gcard--focus-photo">
-            <MovingPhotos photos={curator.portraits} />
-          </div>
-          <div className="gcard gcard--photo gcard--far-right">
-            <MovingPhotos photos={placesCard} delay={2800} />
+            <MovingPhotos photos={curator.portraits} every={5200} />
           </div>
         </div>
         <div className="hall__bar">
@@ -145,21 +138,19 @@ export function Studio() {
         </div>
       </section>
 
-      {/* 02 Food, as a pinned moodboard */}
+      {/* 02 Food, a quiet row of small plates */}
       <section className="tasting" id="studio-food" aria-labelledby="studio-food-title">
         <div className="tasting__head">
           <p className="eyebrow">02 · Things I love</p>
           <h2 className="tasting__title" id="studio-food-title">
             Exploring new food
           </h2>
-          <p>I love trying dishes I haven&apos;t had before. This is my tasting board.</p>
+          {curator.loveLines.food ? <p>{curator.loveLines.food}</p> : <Gap>Why you love trying new food, in a line or two.</Gap>}
         </div>
         <ul className="tasting__board">
-          {curator.food.map((item, i) => (
-            <li key={item.src} className={`pin pin--${i + 1}`}>
-              <figure>
-                <img src={item.src} alt={item.alt} decoding="async" loading="lazy" />
-              </figure>
+          {curator.food.map((item) => (
+            <li key={item.src} className="pin">
+              <img src={item.src} alt={item.alt} decoding="async" loading="lazy" />
             </li>
           ))}
         </ul>
@@ -172,6 +163,11 @@ export function Studio() {
           <h2 className="golden__title" id="studio-places-title">
             Beautiful places, <em>and sunsets</em>
           </h2>
+          {curator.loveLines.places || curator.loveLines.sunsets ? (
+            <p>{[curator.loveLines.places, curator.loveLines.sunsets].filter(Boolean).join(' ')}</p>
+          ) : (
+            <Gap>What beautiful places and sunsets mean to you, in a line or two.</Gap>
+          )}
         </div>
         <div className="golden__wall">
           <figure className="golden__hero">

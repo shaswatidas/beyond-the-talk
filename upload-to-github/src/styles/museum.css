@@ -2960,7 +2960,7 @@ main:focus {
 }
 .hall__stage {
   display: grid;
-  grid-template-columns: 0.55fr 1.5fr 0.95fr 0.55fr;
+  grid-template-columns: 0.7fr 1.5fr 1fr;
   align-items: center;
   gap: clamp(12px, 1.6vw, 24px);
   max-width: 1280px;
@@ -3019,6 +3019,30 @@ main:focus {
 .gcard__lede {
   margin: 0 0 12px;
   font: 400 clamp(14.5px, 1.1vw, 16.5px)/1.5 var(--serif);
+}
+.gcard__quote {
+  margin: 0 0 16px;
+  font: italic 500 clamp(21px, 2.1vw, 29px)/1.3 var(--serif);
+}
+.gcard__quote cite {
+  display: block;
+  margin-top: 10px;
+  font: 600 12px/1.4 var(--sans);
+  font-style: normal;
+  letter-spacing: 0.04em;
+  color: #f0cf9c;
+}
+.gcard__quote cite a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.gcard__becoming {
+  display: grid;
+  gap: 2px;
+  margin: 0 0 4px;
+  font: italic 400 17px/1.4 var(--serif);
+  opacity: 0.92;
 }
 .gcard__more {
   margin: 0 0 12px;
@@ -3084,86 +3108,40 @@ main:focus {
   transform: rotateY(6deg);
   transform-origin: right center;
 }
-/* 02 Food moodboard */
+/* 02 Food: small plates in a quiet row */
 .tasting {
-  margin: 110px 0 0;
-  padding: 80px var(--gutter) 100px;
-  background-color: #a4835f;
-  background-image:
-    radial-gradient(rgba(60, 40, 20, 0.18) 1px, transparent 1.4px),
-    radial-gradient(rgba(255, 240, 210, 0.12) 1px, transparent 1.6px);
-  background-size: 7px 7px, 11px 11px;
-  box-shadow: inset 0 0 0 14px #5b3f28, inset 0 0 60px rgba(0, 0, 0, 0.35);
+  padding: 90px var(--gutter) 90px;
+  background: var(--travertine);
   scroll-margin-top: 40px;
 }
 .tasting__head {
   max-width: 1180px;
-  margin: 0 auto 40px;
-  color: #fbf6ea;
-}
-.tasting__head .eyebrow {
-  color: #f3e3c4;
+  margin: 0 auto 34px;
 }
 .tasting__head p {
-  max-width: 520px;
+  max-width: 560px;
   font-size: 17px;
 }
 .tasting__title {
-  margin: 6px 0 10px;
+  margin: 6px 0 14px;
   font: 500 clamp(38px, 5vw, 68px)/1 var(--serif);
 }
 .tasting__board {
   display: grid;
-  grid-template-columns: repeat(6, 1fr);
-  gap: 28px 24px;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 14px;
   max-width: 1180px;
   margin: 0 auto;
   padding: 0;
   list-style: none;
 }
-.pin figure {
-  position: relative;
-  margin: 0;
-  padding: 10px;
-  background: #fffdf7;
-  box-shadow: 0 18px 26px -14px rgba(30, 18, 8, 0.7);
-  transition: transform 0.4s var(--ease), box-shadow 0.4s var(--ease);
-}
-.pin figure::before {
-  content: '';
-  position: absolute;
-  left: 50%;
-  top: -9px;
-  width: 18px;
-  height: 18px;
-  margin-left: -9px;
-  border-radius: 50%;
-  background: radial-gradient(circle at 35% 35%, #c2566a, var(--oxblood) 60%, #4a1b25);
-  box-shadow: 0 3px 4px rgba(0, 0, 0, 0.4);
-  z-index: 1;
-}
 .pin img {
   display: block;
   width: 100%;
-  aspect-ratio: 4 / 5;
+  aspect-ratio: 1;
   object-fit: cover;
-}
-.pin--1 { grid-column: 1 / span 2; transform: rotate(-2.5deg); }
-.pin--2 { grid-column: 3 / span 2; transform: rotate(1.5deg) translateY(30px); }
-.pin--3 { grid-column: 5 / span 2; transform: rotate(-1deg); }
-.pin--4 { grid-column: 2 / span 2; transform: rotate(2deg); }
-.pin--5 { grid-column: 4 / span 2; transform: rotate(-2deg) translateY(20px); }
-.pin--2 img,
-.pin--3 img {
-  aspect-ratio: 4 / 3;
-}
-.pin:hover figure,
-.pin:focus-within figure {
-  transform: scale(1.04) rotate(0);
-  box-shadow: 0 30px 40px -18px rgba(30, 18, 8, 0.8);
-}
-[data-calm='true'] .pin figure {
-  transition: none;
+  border: 6px solid #fffdf7;
+  box-shadow: 0 14px 22px -14px rgba(38, 39, 36, 0.55);
 }
 
 /* 03 Places and sunsets */
@@ -3201,8 +3179,13 @@ main:focus {
 .golden__head .eyebrow {
   color: rgba(251, 246, 234, 0.75);
 }
+.golden__head p {
+  max-width: 560px;
+  margin: 0 0 40px;
+  font-size: 17px;
+}
 .golden__title {
-  margin: 6px 0 44px;
+  margin: 6px 0 20px;
   font: 500 clamp(38px, 5vw, 68px)/1.05 var(--serif);
 }
 .golden__title em {
@@ -4512,19 +4495,10 @@ html[data-calm='true'] .tg__body, html[data-calm='true'] .tg__shadow, html[data-
     opacity: 1;
   }
   .gcard--far-left { grid-column: 1; grid-row: 2; }
-  .gcard--focus-photo { grid-column: 2; grid-row: 2; }
-  .gcard--far-right { grid-column: 3; grid-row: 2; }
+  .gcard--focus-photo { grid-column: 2 / span 2; grid-row: 2; }
   .tasting__board {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 26px 16px;
-  }
-  .pin--1, .pin--2, .pin--3, .pin--4, .pin--5 {
-    grid-column: auto;
-  }
-  .pin--5 {
-    grid-column: 1 / -1;
-    width: 60%;
-    justify-self: center;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
   }
   .golden__wall {
     grid-template-columns: 1fr;
@@ -4544,7 +4518,11 @@ html[data-calm='true'] .tg__body, html[data-calm='true'] .tg__shadow, html[data-
     font-size: 40px;
   }
   .tasting {
-    box-shadow: inset 0 0 0 8px #5b3f28, inset 0 0 40px rgba(0, 0, 0, 0.35);
     padding: 60px 20px 70px;
   }
+}
+.golden .placeholder-note {
+  border-color: rgba(251, 246, 234, 0.5);
+  background: rgba(251, 246, 234, 0.12);
+  color: #fbf6ea;
 }

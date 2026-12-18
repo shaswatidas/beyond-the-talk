@@ -21,10 +21,16 @@ const photo = (file: string, alt: string): StudioPhoto => ({ src: `/museum/curat
 export const curator = {
   name: 'Shaswati Das',
   role: 'Founder and curator',
-  introduction: [
-    'Some ideas stay with you long after a talk ends. I am Shaswati Das, studying for an MSc in Marketing Management and Digital at ESSEC Business School in Singapore, and I am drawn to the places where creativity meets evidence: advertising, storytelling, brand strategy, and analytics. Guest speakers have a way of opening doors into those worlds, sometimes with a single remark I keep turning over for days.',
-    'Beyond the Talk is where I follow those ideas further. It is a record of what each speaker shared, what I took from it, and how, little by little, it is shaping the marketer I am becoming.',
-  ],
+  /** Her own words, from her profile on her blog "Under the quiet skies". */
+  quote: 'I am someone who thinks a little too much and observes a little too deeply.',
+  /** The short factual line about her studies and interests (supplied earlier). */
+  summary:
+    'I am studying for an MSc in Marketing Management and Digital at ESSEC Business School in Singapore, and I am drawn to advertising, storytelling, brand strategy and analytics.',
+  /** Lines from her December 2025 post "The Art of Being Unfinished". Only short, public, first-person lines. */
+  becoming: ['Who am I becoming?', 'Maybe I am still becoming.'],
+  blog: { label: 'Under the quiet skies', href: 'https://under-quiet-skies.blogspot.com/' },
+  /** One line in her own words for each love. Null until she writes it. */
+  loveLines: { food: null as string | null, places: null as string | null, sunsets: null as string | null },
   facts: [
     { label: 'Studying', value: 'MSc in Marketing Management and Digital, ESSEC Business School, Singapore' },
     { label: 'Drawn to', value: 'Advertising, storytelling, brand strategy and analytics' },
