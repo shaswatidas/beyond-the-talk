@@ -24,7 +24,7 @@ const titles: Record<string, string> = {
   gallery: 'Gallery I · Beyond the Talk',
   plan: 'Floor plan · Beyond the Talk',
   collection: 'Your Collection · Beyond the Talk',
-  studio: "The Curator's Studio · Beyond the Talk",
+  studio: "About the creator · Beyond the Talk",
   notFound: 'Room not found · Beyond the Talk',
 };
 
@@ -47,7 +47,7 @@ function Museum() {
     document.getElementById('main')?.focus({ preventScroll: true });
   }, [place]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  const withCompanion = route.name !== 'entrance' && route.name !== 'reception' && state.guide;
+  const withCompanion = route.name !== 'entrance' && route.name !== 'reception' && route.name !== 'studio' && state.guide;
 
   return (
     <div className={`museum museum--${route.name}`}>

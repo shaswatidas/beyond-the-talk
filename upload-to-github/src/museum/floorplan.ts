@@ -23,7 +23,7 @@ export const planSpaces: PlanSpace[] = [
   { id: 'entrance', label: 'Entrance', x: 450, y: 650, w: 100, h: 50, href: '#entrance' },
   { id: 'reception', label: 'Reception', x: 380, y: 540, w: 240, h: 110, href: '#reception' },
   { id: 'gallery', label: 'Gallery corridor', x: 90, y: 370, w: 820, h: 80, href: '#gallery' },
-  { id: 'studio', label: "Curator's Studio", x: 90, y: 450, w: 230, h: 150, href: '#studio' },
+  { id: 'studio', label: 'About the creator', x: 90, y: 450, w: 230, h: 150, href: '#studio' },
   { id: 'collection', label: 'Your Collection', x: 680, y: 450, w: 230, h: 120, href: '#collection' },
   { id: 'archive', label: 'Archive', x: 680, y: 570, w: 230, h: 90, href: null, note: 'In preparation' },
 ];

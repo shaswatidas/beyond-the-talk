@@ -28,7 +28,7 @@ The site is fully static. On Vercel, import the repository with `upload-to-githu
 2. **Reception** (`Reception.tsx`): three living portraits. The chosen guide steps out of the frame and the museum pass is issued.
 3. **Gallery corridor** (`Corridor.tsx`): normal page scrolling moves the view along a 2.5D corridor. The guide walks while you scroll, faces the direction of travel and stops when you stop. Entrances are real links, reachable by Tab, and a plain Directory follows the corridor.
 4. **Exhibition rooms** (`Exhibition.tsx`): introduction, contributors, the curator's note, the lecture in brief, learnings as artefact cases, the moment that stayed, beyond the exhibition, the installation, the artefact and the wall of perspectives.
-5. **Floor plan**, **Your Collection**, **The Curator's Studio**, and the **Museum pass** dialog.
+5. **Floor plan**, **Your Collection**, **About the creator**, and the **Museum pass** dialog.
 
 ## Project structure
 
@@ -61,7 +61,7 @@ The guides are rigged in `src/components/GuideFigure.tsx` with shoulder, elbow, 
 - Speaker biographies (none supplied, so each contributor plaque says so).
 - The LaunchLab lecture date (unconfirmed, shown as "To be confirmed").
 - "Beyond the exhibition" research, examples and open questions for each room.
-- Curator's Studio: approach to learning, creative philosophy, portfolio, LinkedIn and contact links, and the process notes that need her own evidence (no user testing has been done, so none is reported).
+- About the creator: approach to learning, creative philosophy, portfolio, LinkedIn and contact links, and the process notes that need her own evidence (no user testing has been done, so none is reported).
 - The Archive and the Unfinished Gallery are shown as "In preparation" and are not built yet.
 
 ## Source notes for the LaunchLab session
