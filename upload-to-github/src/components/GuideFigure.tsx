@@ -16,6 +16,8 @@ const WALK_FRAMES: Record<GuideId, number> = { hazel: 5, asha: 6, ren: 5 };
 const WALK_CYCLE: Record<GuideId, number> = { hazel: 1, asha: 1, ren: 1 };
 /** Seconds per step where it differs from the stylesheet default. Asha steps quicker so her feet keep up with the floor. */
 const WALK_STEP: Partial<Record<GuideId, string>> = { asha: '0.42s' };
+/** Extra body bounce on each step. Asha's drawn poses already carry their own bob, so she gets none on top. */
+const WALK_BOB: Partial<Record<GuideId, string>> = { asha: '0%' };
 /** Ground speed (px per second) at which a guide's own step time looks right. */
 const NOMINAL_SPEED = 930;
 
@@ -107,7 +109,7 @@ export function GuideFigure({
 
   const wanted = poseFor(state);
   const pose: Pose = turning ? 'still' : wanted === 'walk' && !loopReady ? 'still' : wanted;
-  const style = { ['--h' as string]: `${height}px`, ['--n' as string]: WALK_FRAMES[guide], ['--cyc' as string]: WALK_CYCLE[guide], ...(WALK_STEP[guide] ? { ['--dur' as string]: WALK_STEP[guide] } : {}) } as CSSProperties;
+  const style = { ['--h' as string]: `${height}px`, ['--n' as string]: WALK_FRAMES[guide], ['--cyc' as string]: WALK_CYCLE[guide], ...(WALK_STEP[guide] ? { ['--dur' as string]: WALK_STEP[guide] } : {}), ...(WALK_BOB[guide] ? { ['--bob' as string]: WALK_BOB[guide] } : {}) } as CSSProperties;
   const left = pose === 'walk' && shown === -1;
   const src = (file: string) => `/museum/guides/${guide}${file ? `-${file}` : ''}.webp`;
   const img = (key: string, file: string, on: boolean, extra = '') => (
