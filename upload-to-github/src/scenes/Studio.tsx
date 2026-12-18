@@ -1,10 +1,10 @@
 import { useEffect, useRef, type ReactNode } from 'react';
-import { curator, type StudioPhoto } from '../content/studio';
+import { curator } from '../content/studio';
 import { useMuseum } from '../museum/MuseumProvider';
 
 /**
  * The Curator's Studio: a room for getting to know Shaswati. A photographed studio opens the visit;
- * the objects in it lead to her photos and About me, the food she loves exploring, the
+ * the objects in it lead to About me, the food she loves exploring, the
  * places and sunsets she loves, and how to reach her. Text and photos live in content/studio.ts;
  * anything she has not written yet shows as a labelled gap.
  */
@@ -38,24 +38,6 @@ function Gap({ children }: { children: ReactNode }) {
 
 function goTo(id: string, calm: boolean) {
   document.getElementById(`studio-${id}`)?.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' });
-}
-
-/** One still slide: all the portraits together in a single gilt frame, a tall photo beside two stacked ones. */
-function PortraitSlide({ photos }: { photos: StudioPhoto[] }) {
-  const [main, ...rest] = photos;
-  return (
-    <figure className="slide" aria-label="Photos of Shaswati">
-      <div className="slide__frame">
-        <img className="slide__main" src={main.src} alt={main.alt} decoding="async" />
-        <div className="slide__side">
-          {rest.map((item) => (
-            <img key={item.src} src={item.src} alt={item.alt} decoding="async" loading="lazy" />
-          ))}
-        </div>
-      </div>
-      <figcaption className="slide__caption">{photos.map((item) => item.caption).join(' · ')}</figcaption>
-    </figure>
-  );
 }
 
 export function Studio() {
@@ -137,26 +119,59 @@ export function Studio() {
         </ul>
       </header>
 
-      {/* 01 About me, beside one framed slide of photos */}
-      <section className="meet" id="studio-about" aria-labelledby="studio-about-title">
-        <PortraitSlide photos={curator.portraits} />
-        <div className="meet__text">
-          <p className="eyebrow">01 · About me</p>
-          <h2 className="meet__name" id="studio-about-title">
-            {curator.name}
-          </h2>
-          <p className="studio__lede">{curator.introduction[0]}</p>
-          {curator.introduction.slice(1).map((paragraph) => (
-            <p key={paragraph}>{paragraph}</p>
-          ))}
-          <dl className="studio__facts">
-            {curator.facts.map((fact) => (
-              <div key={fact.label}>
-                <dt>{fact.label}</dt>
-                <dd>{fact.value}</dd>
-              </div>
+      {/* 01 About me: one still scene of glass cards fanned in a hall, inspired by a gallery carousel, but nothing slides */}
+      <section className="hall" id="studio-about" aria-labelledby="studio-about-title">
+        <nav className="hall__nav" aria-label="Sections of the studio">
+          <span>{curator.name}</span>
+          <button type="button" onClick={() => goTo('about', calm)} aria-current="true">About</button>
+          <button type="button" onClick={() => goTo('food', calm)}>Food</button>
+          <button type="button" onClick={() => goTo('places', calm)}>Places</button>
+          <button type="button" onClick={() => goTo('letters', calm)}>Say hello</button>
+        </nav>
+        <div className="hall__stage">
+          <figure className="gcard gcard--photo gcard--far-left">
+            <img src={curator.portraits[1].src} alt={curator.portraits[1].alt} decoding="async" />
+            <figcaption>
+              <span>Moments</span>
+              {curator.portraits[1].caption}
+            </figcaption>
+          </figure>
+          <article className="gcard gcard--text gcard--focus">
+            <p className="gcard__kicker">01 · About me</p>
+            <h2 className="gcard__name" id="studio-about-title">{curator.name}</h2>
+            <p className="gcard__lede">{curator.introduction[0]}</p>
+            {curator.introduction.slice(1).map((paragraph) => (
+              <p key={paragraph} className="gcard__more">{paragraph}</p>
             ))}
-          </dl>
+            <dl className="gcard__facts">
+              {curator.facts.map((fact) => (
+                <div key={fact.label}>
+                  <dt>{fact.label}</dt>
+                  <dd>{fact.value}</dd>
+                </div>
+              ))}
+            </dl>
+          </article>
+          <figure className="gcard gcard--photo gcard--focus-photo">
+            <img src={curator.portraits[0].src} alt={curator.portraits[0].alt} decoding="async" />
+            <figcaption>
+              <span>The curator</span>
+              {curator.portraits[0].caption}
+            </figcaption>
+          </figure>
+          <figure className="gcard gcard--photo gcard--far-right">
+            <img src={curator.portraits[2].src} alt={curator.portraits[2].alt} decoding="async" loading="lazy" />
+            <figcaption>
+              <span>Around the table</span>
+              {curator.portraits[2].caption}
+            </figcaption>
+          </figure>
+        </div>
+        <div className="hall__bar">
+          <span>The Curator&apos;s Studio</span>
+          <button type="button" onClick={() => goTo('food', calm)} aria-label="Go on to the food board">
+            ↓
+          </button>
         </div>
       </section>
 
