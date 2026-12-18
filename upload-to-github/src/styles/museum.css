@@ -3778,7 +3778,7 @@ html[data-calm='true'] .gstand__body, html[data-calm='true'] .stand:not(.is-flip
 .tg__flip { position: absolute; inset: 0; display: block; transform-origin: 50% 100%; }
 .tg--left .tg__flip { transform: scaleX(-1); }
 .tg__body { position: absolute; inset: 0; display: block; transform-origin: 50% 100%; }
-.tg__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%; opacity: 0; transition: opacity 0.06s; pointer-events: none; user-select: none; -webkit-user-drag: none; }
+.tg__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%; opacity: 0; pointer-events: none; user-select: none; -webkit-user-drag: none; }
 .tg__img.is-on { opacity: 1; }
 .tg__walk { position: absolute; inset: 0; display: block; opacity: 0; }
 .tg__walk.is-on { opacity: 1; }
@@ -3797,7 +3797,7 @@ html[data-calm='true'] .gstand__body, html[data-calm='true'] .stand:not(.is-flip
 html[data-calm='true'] .tg__body, html[data-calm='true'] .tg__shadow, html[data-calm='true'] .tg__sprite { animation: none !important; }
 @keyframes tg-breathe { 0%, 100% { transform: scale(1, 1); } 50% { transform: scale(1.006, 1.012); } }
 /* Down on the stride, up as the legs pass. */
-@keyframes tg-step { 0%, 45%, 100% { transform: translateY(0); } 72% { transform: translateY(-2.2%); } }
+@keyframes tg-step { 0%, 45%, 100% { transform: translateY(0); } 72% { transform: translateY(var(--bob, -2.2%)); } }
 @keyframes tg-shadow { 0%, 45%, 100% { transform: translate(-50%, 40%) scale(1); } 72% { transform: translate(-50%, 40%) scale(0.9); opacity: 0.85; } }
 @keyframes tg-greet { 0%, 100% { transform: rotate(0deg); } 30% { transform: rotate(-1.4deg); } 60% { transform: rotate(0.8deg); } }
 @keyframes tg-hop { 0%, 100% { transform: translateY(0) scale(1, 1); } 15% { transform: translateY(0) scale(1.03, 0.97); } 45% { transform: translateY(-9%) scale(0.98, 1.03); } 75% { transform: translateY(0) scale(1.02, 0.98); } }
