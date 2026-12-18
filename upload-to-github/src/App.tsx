@@ -47,7 +47,7 @@ function Museum() {
     document.getElementById('main')?.focus({ preventScroll: true });
   }, [place]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  const withCompanion = route.name !== 'entrance' && route.name !== 'reception' && state.guide;
+  const withCompanion = route.name !== 'entrance' && route.name !== 'reception' && route.name !== 'studio' && state.guide;
 
   return (
     <div className={`museum museum--${route.name}`}>

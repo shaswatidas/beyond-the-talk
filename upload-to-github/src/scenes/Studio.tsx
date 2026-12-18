@@ -1,40 +1,31 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react';
-import { curator, gameReasoning, journal, processGaps } from '../content/studio';
-import { exhibitions } from '../museum/exhibitions';
-import { guideList, guides } from '../museum/guides';
-import { useGuideVoice } from '../museum/GuideVoice';
+import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
+import { curator, type StudioPhoto } from '../content/studio';
 import { useMuseum } from '../museum/MuseumProvider';
-import { hrefs } from '../museum/routes';
 
 /**
- * The Curator's Studio (About). A photographed studio with objects you can pick up: each one opens a
- * chapter about the curator or about how the museum was made. The same chapters are printed below the
- * room for visitors who would rather read straight through. Text lives in content/studio.ts; only
- * supplied facts are used, and anything not yet written shows as a labelled gap.
+ * The Curator's Studio: a room for getting to know Shaswati. A photographed studio opens the visit;
+ * the objects in it lead to her portrait slideshow and About me, the food she loves exploring, the
+ * places and sunsets she loves, and how to reach her. Text and photos live in content/studio.ts;
+ * anything she has not written yet shows as a labelled gap.
  */
 
 type Rect = { left: string; top: string; width: string; height: string };
 
 interface StudioObject {
   id: string;
-  /** What the object is, as on a museum label. */
   object: string;
-  /** The chapter it opens. */
   title: string;
   rect: Rect;
-  /** Where the label sits relative to the object. */
   label?: 'above' | 'below';
 }
 
 /** Hotspots, as percentages of the studio photograph (2720 x 1530). */
 const OBJECTS: StudioObject[] = [
-  { id: 'curator', object: 'Framed photograph', title: 'The curator', rect: { left: '61.3%', top: '52.6%', width: '4.6%', height: '9.6%' }, label: 'above' },
-  { id: 'journal', object: 'Development journal', title: 'Behind the museum', rect: { left: '39.4%', top: '57.4%', width: '9.6%', height: '6.4%' }, label: 'below' },
-  { id: 'sketchbook', object: 'Sketchbooks', title: 'Drawing the guides', rect: { left: '51.8%', top: '54.6%', width: '8.2%', height: '8.6%' }, label: 'below' },
-  { id: 'moodboard', object: 'Moodboard', title: 'The look of the museum', rect: { left: '32.3%', top: '24.1%', width: '22.5%', height: '27.2%' }, label: 'above' },
-  { id: 'plan', object: 'Architectural drawing', title: 'Planning the building', rect: { left: '56.4%', top: '25.9%', width: '13.6%', height: '24.2%' }, label: 'above' },
-  { id: 'shelf', object: 'Bookshelf', title: 'How I learn', rect: { left: '79.4%', top: '4%', width: '20%', height: '58%' }, label: 'below' },
-  { id: 'letters', object: 'Letter tray', title: 'Write to the curator', rect: { left: '84.6%', top: '62.2%', width: '12.4%', height: '10.4%' }, label: 'below' },
+  { id: 'about', object: 'Framed photograph', title: 'About me', rect: { left: '61.3%', top: '52.6%', width: '4.6%', height: '9.6%' }, label: 'above' },
+  { id: 'food', object: 'Moodboard', title: 'Exploring new food', rect: { left: '32.3%', top: '24.1%', width: '22.5%', height: '27.2%' }, label: 'above' },
+  { id: 'places', object: 'The window', title: 'Places and sunsets', rect: { left: '1.6%', top: '4%', width: '9.2%', height: '74%' }, label: 'below' },
+  { id: 'learning', object: 'Bookshelf', title: 'How I learn', rect: { left: '79.4%', top: '4%', width: '20%', height: '58%' }, label: 'below' },
+  { id: 'letters', object: 'Letter tray', title: 'Say hello', rect: { left: '84.6%', top: '62.2%', width: '12.4%', height: '10.4%' }, label: 'below' },
 ];
 
 function Gap({ children }: { children: ReactNode }) {
@@ -45,249 +36,101 @@ function Gap({ children }: { children: ReactNode }) {
   );
 }
 
-function ChapterBody({ id }: { id: string }) {
-  switch (id) {
-    case 'curator':
-      return (
-        <div className="chapter chapter--curator">
-          <figure className="chapter__portrait">
-            <img src={curator.portrait} alt={`Portrait of ${curator.name}`} decoding="async" loading="lazy" />
-          </figure>
-          <div>
-            <p className="studio__lede">{curator.introduction[0]}</p>
-            {curator.introduction.slice(1).map((paragraph) => (
-              <p key={paragraph}>{paragraph}</p>
-            ))}
-            <dl className="studio__facts">
-              {curator.facts.map((fact) => (
-                <div key={fact.label}>
-                  <dt>{fact.label}</dt>
-                  <dd>{fact.value}</dd>
-                </div>
-              ))}
-            </dl>
-          </div>
-        </div>
-      );
-    case 'journal':
-      return (
-        <div className="chapter">
-          <ol className="journal">
-            {journal.map((entry) => (
-              <li key={entry.date + entry.title}>
-                <p className="journal__date">{entry.date}</p>
-                <h4 className="journal__title">{entry.title}</h4>
-                <p>{entry.text}</p>
-              </li>
-            ))}
-          </ol>
-          <h4 className="chapter__h">Why each game looks the way it does</h4>
-          <ul className="reasoning">
-            {gameReasoning.map((item) => (
-              <li key={item.game}>
-                <span className="reasoning__room">{item.exhibition}</span>
-                <strong>{item.game}.</strong> {item.text}
-              </li>
-            ))}
-          </ul>
-          <h4 className="chapter__h">Still to add</h4>
-          <Gap>
-            {processGaps.join(' ')}
-          </Gap>
-        </div>
-      );
-    case 'sketchbook':
-      return (
-        <div className="chapter">
-          <p>
-            Every visitor chooses a guide at reception. The first three guides were replaced by Hazel, Asha and Ren, drawn in an animated-film style,
-            each with a standing pose, a wave and a walk.
-          </p>
-          <div className="sketch-sheet">
-            {guideList.map((item) => (
-              <figure key={item.id} className="sketch-card">
-                <img src={`/museum/guides/${item.id}-portrait.webp`} alt={`${item.name}, ${item.role}`} decoding="async" loading="lazy" />
-                <figcaption>
-                  <strong>{item.name}</strong>
-                  <span>{item.role}</span>
-                </figcaption>
-              </figure>
-            ))}
-          </div>
-          <h4 className="chapter__h">The walk, frame by frame</h4>
-          <p>
-            The walk took the most rounds. A three-frame cycle looked stiff, and blending between poses left ghosting, so the final walks are
-            built from poses drawn one by one.
-          </p>
-          <div className="walk-strips">
-            {guideList.map((item) => (
-              <div key={item.id} className="walk-strip" role="img" aria-label={`${item.name}'s walk cycle, every frame side by side`}>
-                <img src={`/museum/guides/${item.id}-walk-loop.webp`} alt="" decoding="async" loading="lazy" />
-              </div>
-            ))}
-          </div>
-        </div>
-      );
-    case 'moodboard':
-      return (
-        <div className="chapter">
-          <p>
-            The brief asked for a contemporary European museum: limestone and travertine, high ceilings, framed paintings, refined signage and
-            soft natural light. Warm and welcoming, never a corporate site or a children&apos;s game.
-          </p>
-          <ul className="palette">
-            {[
-              ['Limestone', '#F1EEE6'],
-              ['Charcoal', '#262724'],
-              ['Oxblood', '#792F3D'],
-              ['Muted olive', '#777D68'],
-              ['Warm sand', '#C4B8A5'],
-              ['Soft white', '#FAF8F3'],
-            ].map(([name, hex]) => (
-              <li key={hex}>
-                <span className="palette__chip" style={{ background: hex }} />
-                <strong>{name}</strong>
-                <code>{hex}</code>
-              </li>
-            ))}
-          </ul>
-          <div className="type-specimens">
-            <p className="type-specimen type-specimen--serif">
-              <span>Bodoni Moda</span>Exhibition titles and signage
-            </p>
-            <p className="type-specimen type-specimen--sans">
-              <span>Manrope</span>Body text, labels and navigation
-            </p>
-          </div>
-          <p>Each exhibition then adds its own accent colour, so the rooms feel related but never identical.</p>
-          <ul className="accent-row" aria-label="Exhibition accent colours">
-            {exhibitions
-              .filter((item) => item.status === 'open')
-              .map((item) => (
-                <li key={item.id}>
-                  <span className="palette__chip" style={{ background: item.palette.accent }} />
-                  {item.number}
-                </li>
-              ))}
-          </ul>
-        </div>
-      );
-    case 'plan':
-      return (
-        <div className="chapter">
-          <p>
-            The museum is laid out like a real building, so the floor plan can be a map rather than a menu: the entrance and its guards,
-            the reception where you choose a guide, a long gallery corridor, a numbered room for each lecture, a room kept for the next one,
-            this studio, and your collection.
-          </p>
-          <p>
-            Rooms can be visited in any order, and new exhibitions are added as room definitions, so the plan grows without being redrawn.
-          </p>
-          <p>
-            <a className="studio__link" href={hrefs.plan}>
-              Open the floor plan <span aria-hidden="true">→</span>
-            </a>
-          </p>
-        </div>
-      );
-    case 'shelf':
-      return (
-        <div className="chapter">
-          {curator.approachToLearning ? (
-            curator.approachToLearning.map((paragraph) => <p key={paragraph}>{paragraph}</p>)
-          ) : (
-            <Gap>Her approach to learning.</Gap>
-          )}
-          <h4 className="chapter__h">Creative philosophy</h4>
-          {curator.creativePhilosophy ? (
-            curator.creativePhilosophy.map((paragraph) => <p key={paragraph}>{paragraph}</p>)
-          ) : (
-            <Gap>Her creative philosophy, and her interest in understanding people, ideas and brands.</Gap>
-          )}
-        </div>
-      );
-    case 'letters': {
-      const { linkedin, portfolio, email } = curator.links;
-      const any = linkedin || portfolio || email;
-      return (
-        <div className="chapter">
-          {any && (
-            <ul className="letters">
-              {linkedin && (
-                <li>
-                  <a href={linkedin.href} target="_blank" rel="noreferrer">{linkedin.label}</a>
-                </li>
-              )}
-              {portfolio && (
-                <li>
-                  <a href={portfolio.href} target="_blank" rel="noreferrer">{portfolio.label}</a>
-                </li>
-              )}
-              {email && (
-                <li>
-                  <a href={`mailto:${email}`}>{email}</a>
-                </li>
-              )}
-            </ul>
-          )}
-          {(!linkedin || !portfolio || !email) && (
-            <Gap>
-              {[!linkedin && 'LinkedIn link', !portfolio && 'portfolio link', !email && 'contact email'].filter(Boolean).join(', ')}.
-            </Gap>
-          )}
-        </div>
-      );
-    }
-    default:
-      return null;
-  }
+function goTo(id: string, calm: boolean) {
+  document.getElementById(`studio-${id}`)?.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' });
 }
 
-function ObjectDialog({ object, onClose }: { object: StudioObject | null; onClose: () => void }) {
-  const ref = useRef<HTMLDialogElement>(null);
+/** Portrait slideshow in a gilt frame. Advances on its own unless the visitor prefers calm motion or is hovering. */
+function Slideshow({ photos }: { photos: StudioPhoto[] }) {
+  const { calm } = useMuseum();
+  const [index, setIndex] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const step = useCallback((by: number) => setIndex((i) => (i + by + photos.length) % photos.length), [photos.length]);
+
   useEffect(() => {
-    const dialog = ref.current;
-    if (!dialog) return;
-    if (object && !dialog.open) dialog.showModal();
-    if (!object && dialog.open) dialog.close();
-  }, [object]);
+    if (calm || paused) return;
+    const id = window.setInterval(() => step(1), 4500);
+    return () => window.clearInterval(id);
+  }, [calm, paused, step]);
+
   return (
-    <dialog
-      ref={ref}
-      className="object-dialog"
-      onClose={onClose}
-      onCancel={onClose}
-      onClick={(event) => {
-        if (event.target === ref.current) onClose();
-      }}
-      aria-labelledby="object-dialog-title"
+    <figure
+      className="slideshow"
+      aria-roledescription="carousel"
+      aria-label="Photos of Shaswati"
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+      onFocus={() => setPaused(true)}
+      onBlur={() => setPaused(false)}
     >
-      {object && (
-        <article className="object-card">
-          <header className="object-card__head">
-            <p className="eyebrow">{object.object}</p>
-            <h2 id="object-dialog-title">{object.title}</h2>
-            <button type="button" className="object-card__close" onClick={onClose} aria-label="Put it back">
-              ×
-            </button>
-          </header>
-          <ChapterBody id={object.id} />
-        </article>
-      )}
-    </dialog>
+      <div className="slideshow__frame">
+        {photos.map((item, i) => (
+          <img
+            key={item.src}
+            className={`slideshow__img${i === index ? ' is-current' : ''}`}
+            src={item.src}
+            alt={item.alt}
+            aria-hidden={i !== index}
+            decoding="async"
+          />
+        ))}
+      </div>
+      <figcaption className="slideshow__bar">
+        <button type="button" onClick={() => step(-1)} aria-label="Previous photo">
+          ←
+        </button>
+        <span className="slideshow__caption" aria-live="polite">
+          {photos[index].caption}
+        </span>
+        <span className="slideshow__dots" aria-hidden="true">
+          {photos.map((item, i) => (
+            <span key={item.src} className={i === index ? 'is-current' : ''} />
+          ))}
+        </span>
+        <button type="button" onClick={() => step(1)} aria-label="Next photo">
+          →
+        </button>
+      </figcaption>
+    </figure>
   );
 }
 
 export function Studio() {
-  const { state } = useMuseum();
-  const { speak } = useGuideVoice();
-  const guide = state.guide ? guides[state.guide] : null;
-  const [open, setOpen] = useState<StudioObject | null>(null);
+  const { calm } = useMuseum();
+  const placesRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
     window.scrollTo(0, 0);
-    if (guide) speak('studio', guide.dialogue.studio);
-  }, [guide, speak]);
+  }, []);
+
+  // The golden-hour room warms from dusk blue to sunset orange as you scroll through it.
+  useEffect(() => {
+    const el = placesRef.current;
+    if (!el) return;
+    if (calm) {
+      el.style.setProperty('--glow', '0.7');
+      return;
+    }
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const r = el.getBoundingClientRect();
+      const t = Math.max(0, Math.min(1, (window.innerHeight - r.top) / (r.height + window.innerHeight * 0.6)));
+      el.style.setProperty('--glow', t.toFixed(3));
+    };
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      cancelAnimationFrame(frame);
+    };
+  }, [calm]);
+
+  const { linkedin, portfolio, email } = curator.links;
+  const [sunset, ...otherPlaces] = curator.places;
 
   return (
     <main id="main" className="studio">
@@ -300,8 +143,7 @@ export function Studio() {
               type="button"
               className={`studio-object studio-object--${item.label ?? 'above'}`}
               style={item.rect}
-              onClick={() => setOpen(item)}
-              aria-haspopup="dialog"
+              onClick={() => goTo(item.id, calm)}
             >
               <span className="studio-object__dot" aria-hidden="true">{index + 1}</span>
               <span className="studio-object__label">
@@ -316,15 +158,13 @@ export function Studio() {
       <header className="studio__intro">
         <p className="eyebrow">{curator.role}</p>
         <h1 className="studio__title">The Curator&apos;s Studio</h1>
-        <p className="studio__name">{curator.name}</p>
         <p className="studio__hint">
-          This is where the museum is made. Pick up anything on the desk or the walls to look closer, or read the studio straight through
-          below.
+          This is my corner of the museum, a place to get to know me. Pick up anything in the room, or wander down the page.
         </p>
         <ul className="studio__index">
           {OBJECTS.map((item, index) => (
             <li key={item.id}>
-              <button type="button" onClick={() => setOpen(item)} aria-haspopup="dialog">
+              <button type="button" onClick={() => goTo(item.id, calm)}>
                 <span aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
                 <strong>{item.title}</strong>
                 <em>{item.object}</em>
@@ -334,20 +174,116 @@ export function Studio() {
         </ul>
       </header>
 
-      <div className="studio__chapters">
-        {OBJECTS.map((item, index) => (
-          <section key={item.id} className="studio__chapter" id={`studio-${item.id}`} aria-labelledby={`studio-${item.id}-title`}>
-            <p className="studio__chapter-num" aria-hidden="true">{String(index + 1).padStart(2, '0')}</p>
-            <div>
-              <p className="eyebrow">{item.object}</p>
-              <h2 className="studio__h" id={`studio-${item.id}-title`}>{item.title}</h2>
-              <ChapterBody id={item.id} />
-            </div>
-          </section>
-        ))}
-      </div>
+      {/* 01 About me, beside a slideshow of photos */}
+      <section className="meet" id="studio-about" aria-labelledby="studio-about-title">
+        <Slideshow photos={curator.portraits} />
+        <div className="meet__text">
+          <p className="eyebrow">01 · About me</p>
+          <h2 className="meet__name" id="studio-about-title">
+            {curator.name}
+          </h2>
+          <p className="studio__lede">{curator.introduction[0]}</p>
+          {curator.introduction.slice(1).map((paragraph) => (
+            <p key={paragraph}>{paragraph}</p>
+          ))}
+          <dl className="studio__facts">
+            {curator.facts.map((fact) => (
+              <div key={fact.label}>
+                <dt>{fact.label}</dt>
+                <dd>{fact.value}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </section>
 
-      <ObjectDialog object={open} onClose={() => setOpen(null)} />
+      {/* 02 Food, as a pinned moodboard */}
+      <section className="tasting" id="studio-food" aria-labelledby="studio-food-title">
+        <div className="tasting__head">
+          <p className="eyebrow">02 · Things I love</p>
+          <h2 className="tasting__title" id="studio-food-title">
+            Exploring new food
+          </h2>
+          <p>I love trying dishes I haven&apos;t had before. This is my tasting board.</p>
+        </div>
+        <ul className="tasting__board">
+          {curator.food.map((item, i) => (
+            <li key={item.src} className={`pin pin--${i + 1}`}>
+              <figure>
+                <img src={item.src} alt={item.alt} decoding="async" loading="lazy" />
+                <figcaption>{item.caption}</figcaption>
+              </figure>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      {/* 03 Places and sunsets, a room that turns golden as you scroll */}
+      <section className="golden" id="studio-places" ref={placesRef} aria-labelledby="studio-places-title">
+        <div className="golden__head">
+          <p className="eyebrow">03 · Things I love</p>
+          <h2 className="golden__title" id="studio-places-title">
+            Beautiful places, <em>and sunsets</em>
+          </h2>
+        </div>
+        <div className="golden__wall">
+          <figure className="golden__hero">
+            <img src={sunset.src} alt={sunset.alt} decoding="async" loading="lazy" />
+            <figcaption>{sunset.caption}</figcaption>
+          </figure>
+          {otherPlaces.map((item) => (
+            <figure key={item.src} className="golden__frame">
+              <img src={item.src} alt={item.alt} decoding="async" loading="lazy" />
+              <figcaption>{item.caption}</figcaption>
+            </figure>
+          ))}
+        </div>
+      </section>
+
+      {/* 04 Learning, and 05 contact */}
+      <div className="studio__chapters">
+        <section className="studio__chapter" id="studio-learning" aria-labelledby="studio-learning-title">
+          <p className="studio__chapter-num" aria-hidden="true">04</p>
+          <div>
+            <p className="eyebrow">Bookshelf</p>
+            <h2 className="studio__h" id="studio-learning-title">How I learn</h2>
+            {curator.approachToLearning ? (
+              curator.approachToLearning.map((paragraph) => <p key={paragraph}>{paragraph}</p>)
+            ) : (
+              <Gap>How she approaches learning, and what she reads or follows.</Gap>
+            )}
+          </div>
+        </section>
+        <section className="studio__chapter" id="studio-letters" aria-labelledby="studio-letters-title">
+          <p className="studio__chapter-num" aria-hidden="true">05</p>
+          <div>
+            <p className="eyebrow">Letter tray</p>
+            <h2 className="studio__h" id="studio-letters-title">Say hello</h2>
+            {(linkedin || portfolio || email) && (
+              <ul className="letters">
+                {linkedin && (
+                  <li>
+                    <a href={linkedin.href} target="_blank" rel="noreferrer">{linkedin.label}</a>
+                  </li>
+                )}
+                {portfolio && (
+                  <li>
+                    <a href={portfolio.href} target="_blank" rel="noreferrer">{portfolio.label}</a>
+                  </li>
+                )}
+                {email && (
+                  <li>
+                    <a href={`mailto:${email}`}>{email}</a>
+                  </li>
+                )}
+              </ul>
+            )}
+            {(!linkedin || !portfolio || !email) && (
+              <Gap>{[!linkedin && 'LinkedIn link', !portfolio && 'portfolio link', !email && 'contact email'].filter(Boolean).join(', ')}.</Gap>
+            )}
+          </div>
+        </section>
+      </div>
     </main>
   );
 }
