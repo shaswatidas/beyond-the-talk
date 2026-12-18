@@ -70,6 +70,7 @@ export function Corridor() {
   const wallRef = useRef<HTMLDivElement>(null);
   const phaseRef = useRef(0);
   const [size, setSize] = useState({ s: 1, vw: 1200, vh: 900 });
+  const speedRef = useRef(930);
   const [walk, setWalk] = useState<{ moving: boolean; facing: 1 | -1 }>({ moving: false, facing: 1 });
   const [near, setNear] = useState<number | null>(null);
   const guide = state.guide ? guides[state.guide] : null;
@@ -114,7 +115,10 @@ export function Corridor() {
     let moving = false;
     let facing: 1 | -1 = 1;
     let nearIndex: number | null = null;
+    let lastNow = 0;
     const tick = (now: number) => {
+      const dtMs = lastNow ? Math.max(1, now - lastNow) : 16;
+      lastNow = now;
       const section = sectionRef.current;
       if (section) {
         const local = window.scrollY - section.offsetTop;
@@ -128,6 +132,8 @@ export function Corridor() {
         const total = cam + off;
         if (lastCam < 0) lastCam = total;
         const delta = total - lastCam;
+        const inst = (Math.abs(delta) * size.s * 1000) / dtMs;
+        speedRef.current += (Math.min(inst, 2000) - speedRef.current) * 0.12;
         if (Math.abs(delta) > 0.2) {
           phaseRef.current += Math.min(Math.abs(delta), 60) * 0.045;
           lastMove = now;
@@ -302,7 +308,7 @@ export function Corridor() {
 
             {guide && state.prefs.guideVisible && (
               <div className="corridor__guide" style={{ left: `${(size.vw / size.s) * GUIDE_SCREEN + guideOff}px`, top: `${PHOTO.floorY * WORLD_H + 4}px`, transform: 'translate(-50%, -100%)' }}>
-                <GuideFigure guide={guide.id} state={guideState} facing={walk.facing} calm={calm} height={400} />
+                <GuideFigure guide={guide.id} state={guideState} facing={walk.facing} calm={calm} height={400} speedRef={speedRef} />
               </div>
             )}
             {guide && state.prefs.guideVisible && bubbleText && (
