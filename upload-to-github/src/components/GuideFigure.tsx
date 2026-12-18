@@ -15,7 +15,7 @@ const WALK_FRAMES: Record<GuideId, number> = { hazel: 5, asha: 6, ren: 5 };
 /** Steps in one walk sheet: every sheet covers one step. */
 const WALK_CYCLE: Record<GuideId, number> = { hazel: 1, asha: 1, ren: 1 };
 /** Seconds per step where it differs from the stylesheet default. Asha steps quicker so her feet keep up with the floor. */
-const WALK_STEP: Partial<Record<GuideId, string>> = { asha: '0.36s' };
+const WALK_STEP: Partial<Record<GuideId, string>> = { asha: '0.28s' };
 /** Ground speed (px per second) at which a guide's own step time looks right. */
 const NOMINAL_SPEED = 930;
 
